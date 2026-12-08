@@ -7,19 +7,28 @@
 	import { Switch } from '$lib/components/ui/switch/index.js';
 	import { Slider } from '$lib/components/ui/slider/index.js';
 
+	import GeneratedList from './GeneratedList.svelte';
+	import { loadPrefs, savePrefs } from './prefs';
 	import wordlistRaw from './words.txt?raw';
 
-	const wordlist = wordlistRaw
-		.split('\n')
-		.map((w) => w.trim())
-		.filter((w) => w && !w.startsWith('#'));
+	const wordSections: Record<string, string[]> = {};
+	let currentSection = 'Base';
+	for (const line of wordlistRaw.split('\n')) {
+		const word = line.trim();
+		if (!word) continue;
+		if (word.startsWith('# ')) {
+			currentSection = word.slice(2);
+		} else {
+			(wordSections[currentSection] ??= []).push(word);
+		}
+	}
 
-	function pickRandomWords(count: number): string[] {
+	function pickRandomWords(count: number, pool: string[]): string[] {
 		const words: string[] = [];
 		const arr = new Uint32Array(count);
 		crypto.getRandomValues(arr);
 		for (let i = 0; i < count; i++) {
-			words.push(wordlist[arr[i] % wordlist.length]);
+			words.push(pool[arr[i] % pool.length]);
 		}
 		return words;
 	}
@@ -42,13 +51,19 @@
 		{ value: 'lowercase', label: 'Lowercase' }
 	];
 
-	function generatePassphrase(
-		count: number,
+	type PassphrasePick = { words: string[]; punctuation: string };
+
+	function pickPassphrase(count: number, pool: string[]): PassphrasePick {
+		return { words: pickRandomWords(count, pool), punctuation: pickPunctuation() };
+	}
+
+	function formatPassphrase(
+		pick: PassphrasePick,
 		cap: Capitalization,
 		usePunctuation: boolean,
 		separator: string
 	): string {
-		let words = pickRandomWords(count);
+		let words = pick.words;
 
 		if (cap === 'lowercase' || cap === 'first_only') {
 			words = words.map((w) => w.toLowerCase());
@@ -65,7 +80,7 @@
 		}
 
 		if (usePunctuation) {
-			result += pickPunctuation();
+			result += pick.punctuation;
 		}
 
 		return result;
@@ -80,41 +95,85 @@
 		{ label: 'None', value: '' }
 	];
 
-	let wordCount = $state(5);
-	let capitalization: Capitalization = $state('first');
-	let wordSeparator = $state(' ');
-	let includePunctuation = $state(true);
-	let includePokemon = $state(false);
-	let includeMemes = $state(false);
-	let otaku = $state(false);
+	const PREFS_KEY = 'password-generators:passphrase';
+	const prefs = loadPrefs(PREFS_KEY, {
+		count: 1,
+		wordCount: 5,
+		capitalization: 'first',
+		wordSeparator: ' ',
+		includePunctuation: true,
+		includePokemon: false,
+		includeMemes: false,
+		otaku: false,
+		includeTaboo: false
+	});
+
+	let count = $state(prefs.count);
+	let wordCount = $state(prefs.wordCount);
+	let capitalization = $state<Capitalization>(prefs.capitalization as Capitalization);
+	let wordSeparator = $state(prefs.wordSeparator);
+	let includePunctuation = $state(prefs.includePunctuation);
+	let includePokemon = $state(prefs.includePokemon);
+	let includeMemes = $state(prefs.includeMemes);
+	let otaku = $state(prefs.otaku);
+	let includeTaboo = $state(prefs.includeTaboo);
 	let regenerateKey = $state(0);
+
+	$effect(() => {
+		savePrefs(PREFS_KEY, {
+			count,
+			wordCount,
+			capitalization,
+			wordSeparator,
+			includePunctuation,
+			includePokemon,
+			includeMemes,
+			otaku,
+			includeTaboo
+		});
+	});
 
 	const triggerContent = $derived(
 		capitalizationOptions.find((o) => o.value === capitalization)?.label ?? 'Capitalization'
 	);
 
-	let passphrase = $derived.by(() => {
-		void regenerateKey;
-		return generatePassphrase(wordCount, capitalization, includePunctuation, wordSeparator);
+	// Sections not listed here are always included; the rest are opt-in via toggles.
+	let wordPool = $derived.by(() => {
+		const optIn: Record<string, boolean> = {
+			Pokemon: includePokemon,
+			Meme: includeMemes,
+			Otaku: otaku,
+			Taboo: includeTaboo
+		};
+		const pool = Object.entries(wordSections)
+			.filter(([name]) => !(name in optIn) || optIn[name])
+			.flatMap(([, words]) => words);
+		return [...new Set(pool)];
 	});
+
+	// Words and punctuation are only re-picked when the count, word count, word pool or
+	// regenerate changes. Separator, capitalization and punctuation just reformat them.
+	let picks = $derived.by(() => {
+		void regenerateKey;
+		return Array.from({ length: count }, () => pickPassphrase(wordCount, wordPool));
+	});
+
+	let passphrases = $derived(
+		picks.map((pick) => formatPassphrase(pick, capitalization, includePunctuation, wordSeparator))
+	);
 
 	function setSeparator(value: string) {
 		wordSeparator = value;
-		regenerate();
 	}
 
 	function evalEntropy(): number {
-		return Math.floor(wordCount * Math.log2(wordlist.length));
+		return Math.floor(wordCount * Math.log2(wordPool.length));
 	}
 
 	let entropy = $derived(evalEntropy());
 
 	function regenerate() {
 		regenerateKey++;
-	}
-
-	async function copyToClipboard() {
-		await navigator.clipboard.writeText(passphrase);
 	}
 </script>
 
@@ -141,7 +200,6 @@
 						id="word_separator"
 						type="text"
 						bind:value={wordSeparator}
-						oninput={() => regenerate()}
 						placeholder="empty"
 						class="max-w-20"
 					/>
@@ -165,7 +223,7 @@
 
 			<div class="flex gap-3 items-center">
 				<Label>Capitalization</Label>
-				<Select.Root type="single" bind:value={capitalization} onValueChange={() => regenerate()}>
+				<Select.Root type="single" bind:value={capitalization}>
 					<Select.Trigger class="w-[180px]">
 						{triggerContent}
 					</Select.Trigger>
@@ -182,11 +240,7 @@
 			</div>
 
 			<div class="flex gap-3">
-				<Switch
-					id="punctuation"
-					bind:checked={includePunctuation}
-					onCheckedChange={() => regenerate()}
-				/>
+				<Switch id="punctuation" bind:checked={includePunctuation} />
 				<Label for="punctuation">Include Punctuation</Label>
 			</div>
 
@@ -204,14 +258,30 @@
 				<Switch id="otaku" bind:checked={otaku} onCheckedChange={() => regenerate()} />
 				<Label for="otaku">Otaku</Label>
 			</div>
+
+			<div class="flex gap-3">
+				<Switch id="taboo" bind:checked={includeTaboo} onCheckedChange={() => regenerate()} />
+				<Label for="taboo">Include Taboo</Label>
+			</div>
+
+			<div class="mt-2 grid gap-3">
+				<Label for="count">
+					<span class="text-nowrap">Count</span>
+					<Slider
+						type="single"
+						id="count"
+						bind:value={count}
+						min={1}
+						max={10}
+						onValueChange={() => regenerate()}
+					/>
+					{count}
+				</Label>
+			</div>
 		</div>
 	</Card.Content>
 	<Card.Footer class="block text-left">
-		<div class="flex gap-1">
-			<Input value={passphrase} readonly />
-			<Button onclick={regenerate}>&#8635;</Button>
-			<Button onclick={copyToClipboard}>Copy</Button>
-		</div>
+		<GeneratedList values={passphrases} onRegenerate={regenerate} />
 		<small>
 			Entropy: <span class:text-pink-300={entropy < 80} class:text-green-700={entropy > 128}>
 				{entropy}

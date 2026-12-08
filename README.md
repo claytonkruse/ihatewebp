@@ -40,7 +40,7 @@ Ever downloaded an image only to find it's a `.webp` that your software refuses 
     <td width="50%"><a href="https://ihatewebp.com/flip/"><img src="docs/screenshots/flip.png" alt="Flipping an image"></a><br><b>Flip</b>: mirror an image horizontally or vertically.</td>
   </tr>
   <tr>
-    <td width="50%"><a href="https://ihatewebp.com/password-generator/"><img src="docs/screenshots/password-generator.png" alt="Passphrase generator with separator, word count and capitalization options"></a><br><b>Password Generator</b>: passphrases, passcodes and PINs from <code>crypto.getRandomValues</code>.</td>
+    <td width="50%"><a href="https://ihatewebp.com/password-generators/"><img src="docs/screenshots/password-generator.png" alt="Passphrase generator with separator, word count and capitalization options"></a><br><b>Password Generator</b>: passphrases, passcodes and PINs from <code>crypto.getRandomValues</code>.</td>
     <td width="50%"></td>
   </tr>
 </table>
@@ -76,7 +76,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 
 | Tool                   | Route                  | What it does                                                                                                                                                                                         |
 | ---------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Password Generator** | `/password-generator/` | Three modes: **Passphrase** (random words from a curated list, with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
+| **Password Generator** | `/password-generators/` | Three modes: **Passphrase** (random words from a curated list, with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
 
 ### Quality-of-Life
 
@@ -177,7 +177,7 @@ The project has no automated test suite yet. Use `pnpm check` and `pnpm lint` be
 │       ├── letterbox/
 │       ├── rasterize/
 │       ├── replace-transparency/
-│       ├── password-generator/           # Passphrase, Passcode & PIN generators + words.txt
+│       ├── password-generators/          # Passphrase, Passcode & PIN generators + words.txt
 │       └── zip/                          # Work in progress (not linked yet)
 ├── static/                       # Favicons & web manifest
 ├── components.json               # shadcn-svelte config
