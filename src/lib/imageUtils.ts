@@ -5,6 +5,8 @@ export type ImageSource = string | File;
 
 export type CaptionStyle = 'polaroid' | 'bar';
 
+export type RoundShape = 'rounded' | 'squircle' | 'circle';
+
 export class ImageUtils {
 	static loadURL(url: URL | string): Promise<HTMLImageElement> {
 		return new Promise((res, rej) => {
@@ -178,6 +180,31 @@ export class ImageUtils {
 		return ImageUtils.finish(canvas, img, 'image/png');
 	}
 
+	// Clips the image to a rounded shape and returns a PNG with transparent corners.
+	// The radius is a fraction (0 to 0.5) of the shorter side and only applies to the
+	// rounded style.
+	static async round(oldURL: string, shape: RoundShape, radius: number = 0.2): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+		const w = canvas.width;
+		const h = canvas.height;
+
+		ctx.beginPath();
+		if (shape === 'circle') {
+			ctx.ellipse(w / 2, h / 2, w / 2, h / 2, 0, 0, 2 * Math.PI);
+		} else if (shape === 'squircle') {
+			ImageUtils.superellipsePath(ctx, w, h, 5);
+		} else {
+			ctx.roundRect(0, 0, w, h, Math.min(w, h) * radius);
+		}
+		ctx.closePath();
+		ctx.clip();
+
+		ctx.drawImage(img, 0, 0);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
 	private static createCanvas(width: number, height: number) {
 		const canvas = document.createElement('canvas');
 		canvas.width = width;
@@ -186,6 +213,24 @@ export class ImageUtils {
 	}
 
 	// Sets the largest font size, up to maxSize, at which the text fits in maxWidth.
+	// A superellipse with exponent n fills the box like a rounded rectangle, but its
+	// corners curve more gently. Higher n gives a squarer shape. Around 5 is the usual
+	// "squircle".
+	private static superellipsePath(ctx: CanvasRenderingContext2D, w: number, h: number, n: number) {
+		const steps = 360;
+		const a = w / 2;
+		const b = h / 2;
+		for (let i = 0; i <= steps; i++) {
+			const t = (i / steps) * 2 * Math.PI;
+			const cos = Math.cos(t);
+			const sin = Math.sin(t);
+			const x = a + a * Math.sign(cos) * Math.abs(cos) ** (2 / n);
+			const y = b + b * Math.sign(sin) * Math.abs(sin) ** (2 / n);
+			if (i === 0) ctx.moveTo(x, y);
+			else ctx.lineTo(x, y);
+		}
+	}
+
 	private static fitText(
 		ctx: CanvasRenderingContext2D,
 		text: string,

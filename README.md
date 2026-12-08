@@ -72,6 +72,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                     |
 | **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                         |
 | **Add Caption**          | `/caption/`            | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
+| **Image Rounder**        | `/round/`              | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                  |
 
 ### Misc.
 
@@ -250,10 +251,10 @@ pnpm preview   # sanity-check the build locally
 - [x] Password / passphrase / PIN generator
 - [x] Image caption adder
   - [x] Polaroid style
-- [ ] Image rounder
-  - [ ] Squircle / superellipse (maybe also as an SVG rasterizer option)
-  - [ ] Regular rounded corners
-  - [ ] Circle
+- [x] Image rounder
+  - [x] Squircle / superellipse (maybe also as an SVG rasterizer option)
+  - [x] Regular rounded corners
+  - [x] Circle
 - [x] Only create selection preview when requested via a prop
 - [ ] File zipper (for people who can't install 7-Zip on their hardware)
 - [ ] File unzipper

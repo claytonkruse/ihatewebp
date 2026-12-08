@@ -60,7 +60,7 @@
 				<li><Button variant="outline" href="/flip/">Flip Tool</Button></li>
 				<li><Button variant="outline" href="/rotate/">Rotate Tool</Button></li>
 				<li><Button variant="outline" href="/caption/">Add Caption</Button></li>
-				<!-- <li><Button variant="default" href="/round/">Image Rounder</Button></li> -->
+				<li><Button variant="outline" href="/round/">Image Rounder</Button></li>
 				<li>
 					<Tooltip.Root>
 						<Tooltip.Trigger>
