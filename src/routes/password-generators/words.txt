@@ -386,7 +386,6 @@ winter
 without
 yet
 zen
-Zenith
 
 # Colors
 black
@@ -609,6 +608,7 @@ two
 twos
 
 # Otaku
+Zenith
 Ai
 Aisha
 Akane
@@ -642,6 +642,8 @@ kuudere
 Lalatina
 Lilia
 Loid
+loli
+lolisho
 Megumin
 Memcho
 Miyako
@@ -657,6 +659,7 @@ Saito
 Saitou
 Senpai
 Sensei
+shota
 Subaru
 Sylphie
 Sylphiette
@@ -728,8 +731,7 @@ neutrons
 nickel
 nova
 nuclear
-octane
-octave
+octane octave
 Orsted
 oxygen
 piston
@@ -756,6 +758,7 @@ zinc
 
 # Taboo
 Adolf
+Adolf Hitler
 asshole
 bastard
 bitch
@@ -807,3 +810,4 @@ prince
 Queen
 Sovereign
 Sultan
+Baron
