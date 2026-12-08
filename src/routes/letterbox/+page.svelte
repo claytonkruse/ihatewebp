@@ -8,6 +8,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 
 	let w = $state(4);
@@ -133,6 +134,8 @@
 		</div>
 	</div>
 
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton dataURL={src} filename={'letterbox_' + files![0].name.split('.')[0] + '.png'} />
 {/if}

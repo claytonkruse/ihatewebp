@@ -1,6 +1,7 @@
 <script lang="ts">
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 
 	let files: FileList | undefined = $state();
 
@@ -46,6 +47,8 @@
 </FileSelector>
 
 {#if src}
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<div class="text-center">
 		<Button

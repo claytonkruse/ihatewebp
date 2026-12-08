@@ -2,6 +2,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
 
@@ -39,6 +40,8 @@
 		>
 	</div>
 
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton dataURL={src} filename={'flip_' + files![0].name} thing="PNG" />
 {/if}

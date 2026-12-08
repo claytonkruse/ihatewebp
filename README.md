@@ -85,6 +85,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 - Image previews in the file selector
 - Light/dark mode via [`mode-watcher`](https://github.com/svecosystem/mode-watcher)
 - **Offline support:** a service worker caches the app, so it keeps working after the first visit
+- **Copy to clipboard:** a Copy Image button on every result, plus an optional setting to copy each new result automatically
 - Fully prerendered static site with SEO-friendly per-tool pages
 
 ---
@@ -255,7 +256,7 @@ pnpm preview   # sanity-check the build locally
 - [x] Only create selection preview when requested via a prop
 - [ ] File zipper (for people who can't install 7-Zip on their hardware)
 - [ ] File unzipper
-- [ ] Automatically copy final image to clipboard
+- [x] Automatically copy final image to clipboard
 - [x] Reimplement `imageUtils` as a class
 - [ ] Offline use
   - [x] Service worker

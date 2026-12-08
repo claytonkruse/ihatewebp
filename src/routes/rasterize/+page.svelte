@@ -3,6 +3,7 @@
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import ResolutionSelector from '$lib/components/ResolutionSelector.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 
@@ -56,6 +57,8 @@
 		<Button {...P('#000')}>Black</Button>
 	</div>
 
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton
 		thing="as PNG"

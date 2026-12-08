@@ -2,6 +2,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import ResolutionSelector from '$lib/components/ResolutionSelector.svelte';
@@ -112,6 +113,8 @@
 	<h2 class="font-bold">New File Size</h2>
 	<p>{fileSize}</p>
 
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton
 		dataURL={src}

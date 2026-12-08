@@ -116,6 +116,23 @@ export class ImageUtils {
 		return ImageUtils.finish(canvas, img, 'image/png');
 	}
 
+	// Copies the image to the clipboard. Browsers only accept PNG for image clipboard
+	// writes, so the image is re-encoded first.
+	static async copy(dataURL: string): Promise<void> {
+		const img = await ImageUtils.loadURL(dataURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+
+		ctx.drawImage(img, 0, 0);
+
+		const blob = await new Promise<Blob | null>((res) => canvas.toBlob(res, 'image/png'));
+
+		img.remove();
+		canvas.remove();
+
+		if (!blob) throw new Error('Could not encode the image as PNG.');
+		await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+	}
+
 	private static createCanvas(width: number, height: number) {
 		const canvas = document.createElement('canvas');
 		canvas.width = width;

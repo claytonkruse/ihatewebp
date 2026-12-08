@@ -2,6 +2,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 
 	let files: FileList | undefined = $state();
@@ -47,6 +48,8 @@
 	<br />
 	<img {src} alt="Transparecy Removed" class="m-auto outline-dotted outline-1" />
 
+	<br />
+	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton
 		dataURL={src}
