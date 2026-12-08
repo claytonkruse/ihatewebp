@@ -71,6 +71,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Replace Transparency** | `/replace-transparency/` | Flatten transparent areas onto a solid background color and export as JPEG                                |
 | **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                     |
 | **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                         |
+| **Add Caption**          | `/caption/`            | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
 
 ### Misc.
 
@@ -247,8 +248,8 @@ pnpm preview   # sanity-check the build locally
 - [x] File selector image previews
 - [x] Flip image tool
 - [x] Password / passphrase / PIN generator
-- [ ] Image caption adder
-  - [ ] Polaroid style
+- [x] Image caption adder
+  - [x] Polaroid style
 - [ ] Image rounder
   - [ ] Squircle / superellipse (maybe also as an SVG rasterizer option)
   - [ ] Regular rounded corners

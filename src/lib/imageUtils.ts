@@ -3,6 +3,8 @@
 
 export type ImageSource = string | File;
 
+export type CaptionStyle = 'polaroid' | 'bar';
+
 export class ImageUtils {
 	static loadURL(url: URL | string): Promise<HTMLImageElement> {
 		return new Promise((res, rej) => {
@@ -133,11 +135,69 @@ export class ImageUtils {
 		await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
 	}
 
+	// Adds a caption. The polaroid style adds a white frame with the text below the photo.
+	// The bar style puts a dark strip with white text over the bottom of the photo.
+	static async caption(oldURL: string, text: string, style: CaptionStyle): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const short = Math.min(img.width, img.height);
+
+		if (style === 'polaroid') {
+			const border = Math.round(short * 0.05);
+			const bottom = Math.round(short * 0.22);
+			const { canvas, ctx } = ImageUtils.createCanvas(
+				img.width + 2 * border,
+				img.height + border + bottom
+			);
+
+			ImageUtils.fill(ctx, canvas, '#fff');
+			ctx.drawImage(img, border, border);
+
+			ImageUtils.fitText(ctx, text, canvas.width - 2 * border, Math.round(bottom * 0.4));
+			ctx.fillStyle = '#111';
+			ctx.textAlign = 'center';
+			ctx.textBaseline = 'middle';
+			ctx.fillText(text, canvas.width / 2, img.height + border + bottom / 2);
+
+			return ImageUtils.finish(canvas, img, 'image/png');
+		}
+
+		const bar = Math.round(short * 0.14);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+
+		ctx.drawImage(img, 0, 0);
+
+		ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
+		ctx.fillRect(0, canvas.height - bar, canvas.width, bar);
+
+		ImageUtils.fitText(ctx, text, canvas.width - bar, Math.round(bar * 0.5));
+		ctx.fillStyle = '#fff';
+		ctx.textAlign = 'center';
+		ctx.textBaseline = 'middle';
+		ctx.fillText(text, canvas.width / 2, canvas.height - bar / 2);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
 	private static createCanvas(width: number, height: number) {
 		const canvas = document.createElement('canvas');
 		canvas.width = width;
 		canvas.height = height;
 		return { canvas, ctx: canvas.getContext('2d')! };
+	}
+
+	// Sets the largest font size, up to maxSize, at which the text fits in maxWidth.
+	private static fitText(
+		ctx: CanvasRenderingContext2D,
+		text: string,
+		maxWidth: number,
+		maxSize: number
+	) {
+		let size = maxSize;
+		ctx.font = `${size}px sans-serif`;
+		while (size > 8 && ctx.measureText(text).width > maxWidth) {
+			size--;
+			ctx.font = `${size}px sans-serif`;
+		}
 	}
 
 	private static fill(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, color: string) {
