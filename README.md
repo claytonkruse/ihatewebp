@@ -81,6 +81,12 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Password Generator** | `/password-generators/` | Three modes: **Passphrase** (random words from a curated list, with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
 | **Dice Roller**        | `/dice/`               | Roll up to 20 dice with d4, d6, d8, d10, d12, d20 or d100, with a total. Uses `crypto.getRandomValues`.                                                                                             |
 
+### General Utilities
+
+| Tool               | Route      | What it does                                                                                              |
+| ------------------ | ---------- | --------------------------------------------------------------------------------------------------------- |
+| **File Zipper**    | `/zip/`    | Bundle any files into one ZIP archive. Files stay in your browser.                                       |
+
 ### Quality-of-Life
 
 - **Drag & drop** or **paste from clipboard** (Ctrl/Cmd+V) into any file selector
@@ -182,7 +188,7 @@ The project has no automated test suite yet. Use `pnpm check` and `pnpm lint` be
 │       ├── rasterize/
 │       ├── replace-transparency/
 │       ├── password-generators/          # Passphrase, Passcode & PIN generators + words.txt
-│       └── zip/                          # Work in progress (not linked yet)
+│       └── zip/                          # ZIP archive creation (zip.js)
 ├── static/                       # Favicons & web manifest
 ├── components.json               # shadcn-svelte config
 ├── svelte.config.js
@@ -256,7 +262,7 @@ pnpm preview   # sanity-check the build locally
   - [x] Regular rounded corners
   - [x] Circle
 - [x] Only create selection preview when requested via a prop
-- [ ] File zipper (for people who can't install 7-Zip on their hardware)
+- [x] File zipper (for people who can't install 7-Zip on their hardware)
 - [ ] File unzipper
 - [x] Automatically copy final image to clipboard
 - [x] Reimplement `imageUtils` as a class

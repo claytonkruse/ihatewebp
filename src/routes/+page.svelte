@@ -103,13 +103,12 @@
 			</ul>
 		</nav>
 
-		<!-- <br />
-	<nav>
-		<h3 class="text-lg font-bold">General Utilities</h3>
-		<ul>
-			<li><Button variant="default" href="/zip/">File Zipper</Button></li>
-		</ul>
-	</nav> -->
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">General Utilities</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/zip/">File Zipper</Button></li>
+			</ul>
+		</nav>
 
 		<!-- <br /><br />
 	<h3 class="mb-0 text-lg font-bold">External Tools (not associated with iHATEWebP)</h3>
