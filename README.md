@@ -77,6 +77,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | Tool                   | Route                  | What it does                                                                                                                                                                                         |
 | ---------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Password Generator** | `/password-generators/` | Three modes: **Passphrase** (random words from a curated list, with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
+| **Dice Roller**        | `/dice/`               | Roll up to 20 dice with d4, d6, d8, d10, d12, d20 or d100, with a total. Uses `crypto.getRandomValues`.                                                                                             |
 
 ### Quality-of-Life
 
@@ -263,6 +264,7 @@ pnpm preview   # sanity-check the build locally
 - [ ] Video compressor
 - [ ] Image metadata viewer
 - [ ] Image metadata remover
+- [x] Dice roller
 
 ---
 

@@ -1,0 +1,71 @@
+<script lang="ts">
+	import { Button } from '$lib/components/ui/button';
+	import { Input } from '$lib/components/ui/input';
+	import { rollDice } from './roll';
+
+	const SIDES = [4, 6, 8, 10, 12, 20, 100];
+
+	let sides = $state(6);
+	let count = $state(2);
+	let results: number[] = $state([]);
+	let total = $derived(results.reduce((sum, n) => sum + n, 0));
+
+	function roll() {
+		const n = Math.min(Math.max(Math.trunc(Number(count)) || 1, 1), 20);
+		count = n;
+		results = rollDice(n, sides);
+	}
+</script>
+
+<svelte:head>
+	<title>Dice Roller - iHATEWebP</title>
+	<meta
+		name="description"
+		content="A free dice roller for tabletop games. Roll any number of d4, d6, d8, d10, d12, d20 or d100 dice in your browser."
+	/>
+	<meta name="keywords" content="dice,roller,d20,d6,dice roller,random,tabletop" />
+</svelte:head>
+
+<hgroup>
+	<h1 class="text-3xl font-bold">Dice Roller</h1>
+	<p>
+		Roll up to 20 dice at once. Results come from your browser's secure random number generator.
+	</p>
+</hgroup>
+
+<br />
+<h2 class="font-bold">Sides</h2>
+<div class="flex flex-wrap justify-center gap-1">
+	{#each SIDES as s (s)}
+		<Button variant={s === sides ? 'default' : 'outline'} onclick={() => (sides = s)}>
+			d{s}
+		</Button>
+	{/each}
+</div>
+
+<br />
+<h2 class="font-bold">Number of Dice</h2>
+<div class="flex justify-center gap-1">
+	<Input type="number" min="1" max="20" bind:value={count} class="inline-block w-20" />
+</div>
+
+<br />
+<Button class="gap-1" onclick={roll}>Roll {count}d{sides}</Button>
+
+{#if results.length}
+	<br />
+	<ul class="flex flex-wrap justify-center gap-2">
+		{#each results as result, i (i)}
+			<li
+				class="flex h-16 w-16 items-center justify-center rounded-lg border bg-secondary text-2xl font-bold"
+			>
+				{result}
+			</li>
+		{/each}
+	</ul>
+
+	<br />
+	<p class="text-lg">
+		Total: <span class="font-bold">{total}</span>
+	</p>
+{/if}
