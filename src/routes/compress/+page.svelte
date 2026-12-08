@@ -71,7 +71,7 @@
 <p class:hidden={files?.length}>Is your picture too large to send? Compress it quickly!</p>
 
 <br />
-<FileSelector accept="image/*" bind:files>
+<FileSelector accept="image/*" preview bind:files>
 	{#if files?.length}
 		<br />
 		<ImagePreview {src} />

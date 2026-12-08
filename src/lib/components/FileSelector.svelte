@@ -12,12 +12,14 @@
 		files = $bindable(),
 		onchange: pOnChange,
 		multiple = false,
+		preview = false,
 		children,
 		accept
 	}: {
 		files?: FileList;
 		onchange?: Function;
 		multiple?: true | false | undefined | null;
+		preview?: boolean;
 		children?: any;
 		accept?: string;
 	} = $props();
@@ -103,7 +105,7 @@
 
 		if (files.length !== 1) inputMessage += ' +' + (files.length - 1) + ' more';
 
-		renderPreview();
+		if (preview) renderPreview();
 
 		if (pOnChange) pOnChange();
 	}
@@ -172,7 +174,7 @@
 		>
 			{inputMessage}
 		</Button>
-	{:else if accept?.startsWith('image/')}
+	{:else if preview && accept?.startsWith('image/')}
 		<!-- It might be worth remaking this with HTML instead of a canvas. -->
 		<!-- I don't know why I didn't think of that in the first place. -->
 		<figure class="hidden last:block">

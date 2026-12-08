@@ -21,7 +21,7 @@
 <h1 class="text-3xl font-bold">Flip Image</h1>
 
 <br />
-<FileSelector accept="image/*" bind:files>
+<FileSelector accept="image/*" preview bind:files>
 	{#if src}
 		<figure>
 			<ImagePreview {src} />

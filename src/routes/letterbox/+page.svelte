@@ -66,7 +66,7 @@
 </hgroup>
 
 <br />
-<FileSelector accept="image/*" bind:files {onchange}>
+<FileSelector accept="image/*" preview bind:files {onchange}>
 	{#if files?.length}
 		<br />
 		<ImagePreview {src}></ImagePreview>

@@ -252,7 +252,7 @@ pnpm preview   # sanity-check the build locally
   - [ ] Squircle / superellipse (maybe also as an SVG rasterizer option)
   - [ ] Regular rounded corners
   - [ ] Circle
-- [ ] Only create selection preview when requested via a prop
+- [x] Only create selection preview when requested via a prop
 - [ ] File zipper (for people who can't install 7-Zip on their hardware)
 - [ ] File unzipper
 - [ ] Automatically copy final image to clipboard
