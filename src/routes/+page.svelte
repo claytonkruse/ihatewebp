@@ -107,6 +107,7 @@
 			<h2 class="text-lg font-bold">General Utilities</h2>
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/zip/">File Zipper</Button></li>
+				<li><Button variant="outline" href="/unzip/">File Unzipper</Button></li>
 			</ul>
 		</nav>
 

@@ -86,6 +86,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | Tool               | Route      | What it does                                                                                              |
 | ------------------ | ---------- | --------------------------------------------------------------------------------------------------------- |
 | **File Zipper**    | `/zip/`    | Bundle any files into one ZIP archive. Files stay in your browser.                                       |
+| **File Unzipper**  | `/unzip/`  | Open a ZIP archive, then save any file inside it or all of them.                                         |
 
 ### Quality-of-Life
 
@@ -188,7 +189,8 @@ The project has no automated test suite yet. Use `pnpm check` and `pnpm lint` be
 │       ├── rasterize/
 │       ├── replace-transparency/
 │       ├── password-generators/          # Passphrase, Passcode & PIN generators + words.txt
-│       └── zip/                          # ZIP archive creation (zip.js)
+│       ├── zip/                          # ZIP archive creation (zip.js)
+│       └── unzip/                        # ZIP archive extraction
 ├── static/                       # Favicons & web manifest
 ├── components.json               # shadcn-svelte config
 ├── svelte.config.js
@@ -263,7 +265,7 @@ pnpm preview   # sanity-check the build locally
   - [x] Circle
 - [x] Only create selection preview when requested via a prop
 - [x] File zipper (for people who can't install 7-Zip on their hardware)
-- [ ] File unzipper
+- [x] File unzipper
 - [x] Automatically copy final image to clipboard
 - [x] Reimplement `imageUtils` as a class
 - [ ] Offline use
