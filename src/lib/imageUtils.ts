@@ -205,6 +205,28 @@ export class ImageUtils {
 		return ImageUtils.finish(canvas, img, 'image/png');
 	}
 
+	// Center-crops the image to a square and scales it to size by size pixels.
+	static async squareResize(oldURL: string, size: number): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const side = Math.min(img.width, img.height);
+		const { canvas, ctx } = ImageUtils.createCanvas(size, size);
+
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(
+			img,
+			(img.width - side) / 2,
+			(img.height - side) / 2,
+			side,
+			side,
+			0,
+			0,
+			size,
+			size
+		);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
 	private static createCanvas(width: number, height: number) {
 		const canvas = document.createElement('canvas');
 		canvas.width = width;

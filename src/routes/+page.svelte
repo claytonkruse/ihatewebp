@@ -100,6 +100,7 @@
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/password-generators/">Password Generator</Button></li>
 				<li><Button variant="outline" href="/dice/">Dice Roller</Button></li>
+				<li><Button variant="outline" href="/favicon/">Icon Maker</Button></li>
 			</ul>
 		</nav>
 
