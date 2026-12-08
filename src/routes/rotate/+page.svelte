@@ -6,10 +6,10 @@
 
 	let src: string | undefined = $state();
 
-	import { getDataURLFromFile, rotate, save } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 	async function onchange() {
 		if (!files) return;
-		src = await getDataURLFromFile(files[0]);
+		src = await ImageUtils.readDataURL(files[0]);
 	}
 
 	let loading = $state(false);
@@ -19,7 +19,7 @@
 
 		loading = true;
 		// TODO: Make 180 and 270 deg rotations faster.
-		for (let i = 0; i < n; i++) src = await rotate(src);
+		for (let i = 0; i < n; i++) src = await ImageUtils.rotate(src);
 		loading = false;
 	}
 
@@ -50,7 +50,7 @@
 	<div class="text-center">
 		<Button
 			class="gap-1"
-			onclick={() => save(src!, 'rotated_' + files![0].name.split('.')[0] + '.png')}
+			onclick={() => ImageUtils.save(src!, 'rotated_' + files![0].name.split('.')[0] + '.png')}
 			><Save /> Save Image</Button
 		>
 	</div>

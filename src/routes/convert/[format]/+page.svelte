@@ -7,7 +7,7 @@
 	import { onMount } from 'svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Save } from '$lib/icons';
-	import { createImgFromFile, save } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 
 	let { data }: { data: PageData } = $props();
 	let { name: format, aliases = [], ext = format.toLowerCase() } = data.format;
@@ -39,7 +39,7 @@
 		const canvas = document.createElement('canvas');
 		const ctx = canvas.getContext('2d')!;
 
-		const img = await createImgFromFile(file);
+		const img = await ImageUtils.loadFile(file);
 
 		canvas.width = img.width;
 		canvas.height = img.height;
@@ -90,11 +90,11 @@
 			);
 
 			await Promise.all(promises);
-			save(URL.createObjectURL(await zipWriter.close()), `${numFiles}_to_${format}`);
+			ImageUtils.save(URL.createObjectURL(await zipWriter.close()), `${numFiles}_to_${format}`);
 		} else {
 			const promises = [];
 			for (const file of files) {
-				promises.push(getDataUrl(file).then((url) => save(url, rename(file))));
+				promises.push(getDataUrl(file).then((url) => ImageUtils.save(url, rename(file))));
 			}
 			await Promise.all(promises);
 		}

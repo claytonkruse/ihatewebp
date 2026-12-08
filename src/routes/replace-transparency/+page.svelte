@@ -1,6 +1,6 @@
 <script lang="ts">
 	import FileSelector from '$lib/components/FileSelector.svelte';
-	import { rmTransparency, save } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 
@@ -9,7 +9,7 @@
 	let bgColor = $state('#FFF');
 
 	async function onchange() {
-		src = await rmTransparency(files![0], bgColor);
+		src = await ImageUtils.rmTransparency(files![0], bgColor);
 	}
 
 	function setBg(c: string) {

@@ -6,7 +6,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import FileSelector from '$lib/components/FileSelector.svelte';
-	import { getDataURLFromFile, letterbox } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 
@@ -46,12 +46,12 @@
 	let originalSrc = $state('');
 	let src = $state('');
 	$effect(() => {
-		(async () => (src = await letterbox(originalSrc, w / h, color)))();
+		(async () => (src = await ImageUtils.letterbox(originalSrc, w / h, color)))();
 	});
 
 	async function onchange() {
 		if (!files) return;
-		originalSrc = await getDataURLFromFile(files[0]);
+		originalSrc = await ImageUtils.readDataURL(files[0]);
 	}
 </script>
 

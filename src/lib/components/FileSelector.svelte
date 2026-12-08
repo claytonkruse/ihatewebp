@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { Label } from './ui/label';
 
-	import { createImgFromFile } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 
 	let inputMessage = $state('Loading...');
 	let fileInput: HTMLInputElement | undefined = $state();
@@ -35,7 +35,7 @@
 		console.log(num);
 		for (let i = num - 1; i >= 0; i--) {
 			const file = files[i];
-			const img = await createImgFromFile(file);
+			const img = await ImageUtils.loadFile(file);
 
 			const nR = 4 / 3;
 

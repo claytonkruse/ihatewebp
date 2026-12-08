@@ -2,7 +2,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
-	import { createImgFromURL, getDataURLFromFile, scaleV } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import ResolutionSelector from '$lib/components/ResolutionSelector.svelte';
 
@@ -14,9 +14,9 @@
 	let newFmt = $state('JPEG');
 	$effect(() => {
 		(async () => {
-			const dataURL = await getDataURLFromFile(files![0]);
+			const dataURL = await ImageUtils.readDataURL(files![0]);
 			// src = dataURL;
-			const img = await createImgFromURL(dataURL);
+			const img = await ImageUtils.loadURL(dataURL);
 			oldRes = img.height;
 			newRes = img.height;
 			img.remove();
@@ -24,7 +24,7 @@
 	});
 	$effect(() => {
 		(async () => {
-			src = await scaleV(files![0], newRes, undefined, newFmt.toLowerCase());
+			src = await ImageUtils.scaleV(files![0], newRes, undefined, newFmt.toLowerCase());
 		})();
 	});
 

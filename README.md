@@ -155,7 +155,7 @@ The project has no automated test suite yet. Use `pnpm check` and `pnpm lint` be
 │   ├── app.css                   # Tailwind + theme tokens
 │   ├── service-worker.js         # Offline caching of build + static assets
 │   ├── lib/
-│   │   ├── imageUtils.ts         # Canvas helpers: load, flip, rotate, scale, flatten, save
+│   │   ├── imageUtils.ts         # Canvas helpers as the static ImageUtils class: load, flip, rotate, scale, flatten, save
 │   │   ├── icons.ts              # Shared icon exports
 │   │   ├── utils.ts              # `cn()` class-merging helper (shadcn)
 │   │   └── components/
@@ -256,7 +256,7 @@ pnpm preview   # sanity-check the build locally
 - [ ] File zipper (for people who can't install 7-Zip on their hardware)
 - [ ] File unzipper
 - [ ] Automatically copy final image to clipboard
-- [ ] Reimplement `imageUtils` as a class
+- [x] Reimplement `imageUtils` as a class
 - [ ] Offline use
   - [x] Service worker
   - [ ] Downloadable version (Ctrl+S saveable?)

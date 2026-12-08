@@ -1,181 +1,140 @@
-export function createImgFromURL(url: URL | string): Promise<HTMLImageElement> {
-	return new Promise((res, rej) => {
-		const img = new Image();
-		img.addEventListener('error', () => rej());
-		img.addEventListener('load', () => res(img));
+// Canvas helpers for the image tools. Every transform loads its input, draws it onto
+// an off-screen canvas, and returns a data URL.
 
-		img.src = new URL(url).href;
-	});
-}
+export type ImageSource = string | File;
 
-export function getDataURLFromFile(file: File): Promise<string> {
-	return new Promise((res, rej) => {
-		const reader = new FileReader();
-		reader.addEventListener('error', () => rej());
-		reader.addEventListener('load', () => {
-			res(reader.result as string);
+export class ImageUtils {
+	static loadURL(url: URL | string): Promise<HTMLImageElement> {
+		return new Promise((res, rej) => {
+			const img = new Image();
+			img.addEventListener('error', () => rej());
+			img.addEventListener('load', () => res(img));
+
+			img.src = new URL(url).href;
 		});
-		reader.readAsDataURL(file);
-	});
-}
-
-export async function createImgFromFile(file: File) {
-	return await createImgFromURL(await getDataURLFromFile(file));
-}
-
-export async function createImg(old: string | File) {
-	if (old instanceof File) {
-		return await createImgFromFile(old);
-	} else {
-		return await createImgFromURL(old);
-	}
-}
-
-export function save(url: string, name: string) {
-	const a = document.createElement('a');
-	a.href = url;
-	a.download = name;
-	a.click();
-	a.remove();
-}
-
-export async function flipYaw(oldURL: string): Promise<string> {
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-	const img = await createImgFromURL(oldURL);
-
-	canvas.width = img.width;
-	canvas.height = img.height;
-
-	ctx.translate(canvas.width, 0);
-	ctx.scale(-1, 1);
-	ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-	const url = canvas.toDataURL('image/png');
-
-	img.remove();
-	canvas.remove();
-
-	return url;
-}
-
-export async function flipPitch(oldURL: string): Promise<string> {
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-	const img = await createImgFromURL(oldURL);
-
-	canvas.width = img.width;
-	canvas.height = img.height;
-
-	ctx.translate(0, canvas.height);
-	ctx.scale(1, -1);
-	ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-	const url = canvas.toDataURL('image/png');
-
-	img.remove();
-	canvas.remove();
-
-	return url;
-}
-
-export async function rotate(oldURL: string): Promise<string> {
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-
-	const img = await createImgFromURL(oldURL);
-
-	canvas.width = img.height;
-	canvas.height = img.width;
-	ctx.rotate(Math.PI / 2);
-	ctx.translate(0, 0 - canvas.width);
-	ctx.drawImage(img, 0, 0);
-
-	const url = canvas.toDataURL('image/png');
-
-	img.remove();
-	canvas.remove();
-
-	return url;
-}
-
-export async function rmTransparency(old: string | File, bgColor: string = '#000') {
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-
-	const img = await createImg(old);
-
-	canvas.width = img.width;
-	canvas.height = img.height;
-
-	// Set background color
-	ctx.fillStyle = bgColor;
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-	ctx.drawImage(img, 0, 0);
-
-	const url = canvas.toDataURL('image/jpeg');
-
-	img.remove();
-	canvas.remove();
-
-	return url;
-}
-
-// Scale Vertically
-export async function scaleV(
-	old?: string | File,
-	height: number = 1080,
-	bgColor: string = '#00000000',
-	fmt: string = 'png'
-) {
-	if (!old) return '';
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-
-	const img = await createImg(old);
-
-	canvas.width = (height / img.height) * img.width;
-	canvas.height = height;
-
-	// Set background color
-	ctx.fillStyle = bgColor;
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-	ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-	const url = canvas.toDataURL('image/' + fmt);
-
-	img.remove();
-	canvas.remove();
-
-	return url;
-}
-
-export async function letterbox(oldURL: string, ratio: number, color: string = '#000') {
-	const canvas = document.createElement('canvas');
-	const ctx = canvas.getContext('2d')!;
-
-	const img = await createImgFromURL(oldURL);
-
-	if (img.width / img.height > ratio) {
-		canvas.width = img.width;
-		canvas.height = img.width / ratio;
-	} else {
-		canvas.width = img.height * ratio;
-		canvas.height = img.height;
 	}
 
-	// Set background color
-	ctx.fillStyle = color;
-	ctx.fillRect(0, 0, canvas.width, canvas.height);
+	static readDataURL(file: File): Promise<string> {
+		return new Promise((res, rej) => {
+			const reader = new FileReader();
+			reader.addEventListener('error', () => rej());
+			reader.addEventListener('load', () => {
+				res(reader.result as string);
+			});
+			reader.readAsDataURL(file);
+		});
+	}
 
-	ctx.drawImage(img, (canvas.width - img.width) / 2, (canvas.height - img.height) / 2);
+	static async loadFile(file: File): Promise<HTMLImageElement> {
+		return await ImageUtils.loadURL(await ImageUtils.readDataURL(file));
+	}
 
-	const url = canvas.toDataURL('image/png');
+	static async load(source: ImageSource): Promise<HTMLImageElement> {
+		if (source instanceof File) return await ImageUtils.loadFile(source);
+		return await ImageUtils.loadURL(source);
+	}
 
-	img.remove();
-	canvas.remove();
+	static save(url: string, name: string) {
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = name;
+		a.click();
+		a.remove();
+	}
 
-	return url;
+	static async flipYaw(oldURL: string): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+
+		ctx.translate(canvas.width, 0);
+		ctx.scale(-1, 1);
+		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
+	static async flipPitch(oldURL: string): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+
+		ctx.translate(0, canvas.height);
+		ctx.scale(1, -1);
+		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
+	static async rotate(oldURL: string): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.height, img.width);
+
+		ctx.rotate(Math.PI / 2);
+		ctx.translate(0, 0 - canvas.width);
+		ctx.drawImage(img, 0, 0);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
+	static async rmTransparency(old: ImageSource, bgColor: string = '#000'): Promise<string> {
+		const img = await ImageUtils.load(old);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+
+		ImageUtils.fill(ctx, canvas, bgColor);
+		ctx.drawImage(img, 0, 0);
+
+		return ImageUtils.finish(canvas, img, 'image/jpeg');
+	}
+
+	// Scale Vertically
+	static async scaleV(
+		old?: ImageSource,
+		height: number = 1080,
+		bgColor: string = '#00000000',
+		fmt: string = 'png'
+	): Promise<string> {
+		if (!old) return '';
+		const img = await ImageUtils.load(old);
+		const { canvas, ctx } = ImageUtils.createCanvas((height / img.height) * img.width, height);
+
+		ImageUtils.fill(ctx, canvas, bgColor);
+		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+		return ImageUtils.finish(canvas, img, 'image/' + fmt);
+	}
+
+	static async letterbox(oldURL: string, ratio: number, color: string = '#000'): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { width, height } =
+			img.width / img.height > ratio
+				? { width: img.width, height: img.width / ratio }
+				: { width: img.height * ratio, height: img.height };
+		const { canvas, ctx } = ImageUtils.createCanvas(width, height);
+
+		ImageUtils.fill(ctx, canvas, color);
+		ctx.drawImage(img, (canvas.width - img.width) / 2, (canvas.height - img.height) / 2);
+
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
+	private static createCanvas(width: number, height: number) {
+		const canvas = document.createElement('canvas');
+		canvas.width = width;
+		canvas.height = height;
+		return { canvas, ctx: canvas.getContext('2d')! };
+	}
+
+	private static fill(ctx: CanvasRenderingContext2D, canvas: HTMLCanvasElement, color: string) {
+		ctx.fillStyle = color;
+		ctx.fillRect(0, 0, canvas.width, canvas.height);
+	}
+
+	// Encodes the canvas and removes the temporary elements.
+	private static finish(canvas: HTMLCanvasElement, img: HTMLImageElement, type: string): string {
+		const url = canvas.toDataURL(type);
+
+		img.remove();
+		canvas.remove();
+
+		return url;
+	}
 }

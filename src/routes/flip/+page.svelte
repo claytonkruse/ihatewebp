@@ -3,7 +3,7 @@
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
-	import { flipPitch, flipYaw, getDataURLFromFile } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 
 	// icons
 	import Yaw from '~icons/solar/flip-horizontal-bold';
@@ -13,7 +13,7 @@
 	let src = $state('');
 	$effect(() => {
 		(async () => {
-			if (files?.length) src = await getDataURLFromFile(files[0]);
+			if (files?.length) src = await ImageUtils.readDataURL(files[0]);
 		})();
 	});
 </script>
@@ -33,8 +33,10 @@
 {#if src}
 	<br />
 	<div class="flex justify-center gap-1">
-		<Button onclick={async () => (src = await flipYaw(src))}><Yaw /> Flip Yaw</Button>
-		<Button onclick={async () => (src = await flipPitch(src))}><Pitch /> Flip Pitch</Button>
+		<Button onclick={async () => (src = await ImageUtils.flipYaw(src))}><Yaw /> Flip Yaw</Button>
+		<Button onclick={async () => (src = await ImageUtils.flipPitch(src))}
+			><Pitch /> Flip Pitch</Button
+		>
 	</div>
 
 	<br />

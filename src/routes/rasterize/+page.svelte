@@ -4,14 +4,14 @@
 	import ResolutionSelector from '$lib/components/ResolutionSelector.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import { scaleV } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 
 	let files: FileList | undefined = $state();
 	let bgColor = $state('#00000000');
 	let vRes = $state(1080);
 	let src = $state('');
 	$effect(() => {
-		(async () => (src = await scaleV(files?.[0], vRes, bgColor)))();
+		(async () => (src = await ImageUtils.scaleV(files?.[0], vRes, bgColor)))();
 	});
 
 	function P(bg: string) {

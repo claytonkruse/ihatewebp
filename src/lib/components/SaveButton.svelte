@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Button } from './ui/button';
 	import { Save } from '$lib/icons';
-	import { save } from '$lib/imageUtils';
+	import { ImageUtils } from '$lib/imageUtils';
 	let { dataURL, thing = 'Image', filename, promise = new Promise(() => {}) } = $props();
 
 	function onclick() {
-		if (dataURL) save(dataURL, filename);
+		if (dataURL) ImageUtils.save(dataURL, filename);
 	}
 </script>
 
