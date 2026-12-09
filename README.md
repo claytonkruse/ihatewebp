@@ -383,14 +383,14 @@ Each unchecked line is one tool or one change. Everything runs in the browser, b
 
 These need a PDF library, such as pdf-lib or pdf.js.
 
-- [ ] Merge PDFs
-- [ ] Split a PDF
-- [ ] Compress a PDF
-- [ ] Sign a PDF
-- [ ] Add a watermark
-- [ ] Password-protect a PDF
-- [ ] PDF to images
-- [ ] PDF to text
+- [x] Merge PDFs
+- [x] Split a PDF
+- [x] Compress a PDF
+- [x] Sign a PDF
+- [x] Add a watermark
+- [x] Password-protect a PDF
+- [x] PDF to images
+- [x] PDF to text
 
 ### QR codes
 
@@ -440,9 +440,9 @@ These need a PDF library, such as pdf-lib or pdf.js.
 
 ### Business
 
-- [ ] Invoice generator (PDF)
-- [ ] Receipt generator (PDF)
-- [ ] Expense report
+- [x] Invoice generator (PDF)
+- [x] Receipt generator (PDF)
+- [x] Expense report
 
 ### Utilities
 
