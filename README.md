@@ -250,86 +250,152 @@ pnpm preview   # sanity-check the build locally
 
 ## Roadmap
 
-- [x] Bulk download archive option
-- [x] Progress bars for bulk actions
-- [x] Paste images from clipboard
-- [x] Image rotator (90° increments)
-- [x] Aspect ratio tool (letterboxing)
-- [x] Remove transparency (JPEG converter with background color selector)
-- [x] SVG rasterizer
+Each unchecked line is one tool or one change. Everything runs in the browser, because the site has no server. Items marked _(needs a model)_ depend on a machine-learning model that runs in the browser, and may turn out not to be feasible.
+
+### Done
+
+- [x] Convert images to PNG, JPEG, WebP and AVIF, in bulk, with a ZIP download option and progress bars
+- [x] Paste images from the clipboard into any file selector
+- [x] Rotate (90° steps), flip, and letterbox images
+- [x] Replace transparency with a solid background color
+- [x] Rasterize SVGs to PNG
 - [x] Image compressor
-- [x] File selector image previews
-- [x] Flip image tool
-- [x] Password / passphrase / PIN generator
-- [x] Image caption adder
-  - [x] Polaroid style
-- [x] Image rounder
-  - [x] Squircle / superellipse (maybe also as an SVG rasterizer option)
-  - [x] Regular rounded corners
-  - [x] Circle
-- [x] Only create selection preview when requested via a prop
-- [x] File zipper (for people who can't install 7-Zip on their hardware)
-- [x] File unzipper
-- [x] Automatically copy final image to clipboard
-- [x] Reimplement `imageUtils` as a class
-- [x] Offline use
-  - [x] Service worker
-  - [x] Downloadable version: an installable app, see below (Ctrl+S saveable?)
-- [x] Website icon maker
+- [x] Image caption adder (Polaroid and bar styles)
+- [x] Image rounder (rounded corners, squircle, circle)
+- [x] Copy result images to the clipboard, with optional auto-copy
+- [x] Website icon maker (favicon pack)
+- [x] Image metadata viewer and remover
 - [x] Video compressor
-- [x] Image metadata viewer
-- [x] Image metadata remover
+- [x] File zipper and unzipper
+- [x] Password, passphrase and PIN generator
 - [x] Dice roller
+- [x] Offline use: every page is cached, and the app can be installed
+- [x] Code: file selector only renders a preview when the `preview` prop is set
+- [x] Code: `imageUtils` rewritten as the `ImageUtils` class
 
-### From jellykit.site
+### Images
 
-- [ ] "Drop anything" box on the home page that routes any file to a matching tool
-- [ ] Photo editor (crop, adjust, filter, annotate)
-- [ ] Image cropper
-- [ ] Standalone image resizer and batch resize
-- [ ] Image optimizer with WebP output
-- [ ] Screenshot framing
-- [ ] Audio trimmer, volume, fade, waveform, and extract audio from video
-- [ ] Video trim, crop, thumbnails, and video to GIF
-- [ ] GIF frame extractor
-- [ ] Text redactor (emails, phone numbers, card numbers)
-- [ ] Secret key generator (256-bit, hex and Base64)
-- [ ] JWT token inspector
-- [ ] File type detection by contents, not extension
-- [ ] Regex tester, diff checker, hash generator, UUID and Nano ID generators
-- [ ] Base64, URL, and HTML encoders; JSON, YAML, and SQL formatters
-- [ ] Markdown editor with live preview
-- [ ] Text cleaner, word counter, and extract URLs or emails
-- [ ] Color picker (HEX, RGB, HSL, OKLCH), gradient, shadow, and border-radius generators
-- [ ] Contrast checker (WCAG) and palette generator
-- [ ] PDF tools: merge, split, compress, sign, watermark, protect, PDF to image or text
-- [ ] CSV and JSON viewers and cleaners with charts
-- [ ] Invoice and receipt generators, expense report
-- [ ] Calculator, unit converters, QR code generator, compound interest
-
-### From imgops.com
-
-- [ ] Reverse image search links (Google, TinEye, and specialist engines)
-- [ ] Find a larger version of an image
-- [ ] Upscaling (needs an in-browser model, since a server is not an option)
-- [ ] Error level analysis for spotting edited JPEGs and PNGs
-- [ ] Annotation with text, arrows, and boxes
-- [ ] GIF crop, optimize, and split
+- [ ] Cropper: free-form crop and fixed aspect ratios
+- [ ] Resizer: set width and height in pixels or percent (the compressor only sets height)
+- [ ] Batch resizer: resize many images at once and download them as a ZIP
+- [ ] Adjustments: brightness, contrast, and saturation
+- [ ] Filters: grayscale, sepia, blur, and sharpen
+- [ ] Annotate: draw text, arrows, and boxes on an image
+- [ ] Screenshot framer: place a screenshot on a background with padding, rounded corners, and a shadow
+- [ ] Compression comparison: show one image at several quality levels side by side, with file sizes
+- [ ] Color palette extractor: list the main colors in an image
+- [ ] Squircle shape as an option in the SVG rasterizer
+- [ ] More output formats: BMP, TIFF, and TGA (browsers cannot encode these, so each needs its own encoder)
 - [ ] ASCII art from an image
-- [ ] Font identification
-- [ ] OCR (text from images)
-- [ ] QR code decoding
-- [ ] Color palette extraction
-- [ ] Side-by-side comparison of compression levels
-- [ ] More conversion formats (BMP, TIFF, TGA)
+- [ ] Error level analysis: re-save a JPEG at a known quality and highlight the areas that change differently, which shows likely edits
+- [ ] Upscaler _(needs a model)_
+- [ ] OCR, copying text out of an image _(needs a model)_
+- [ ] Font identifier _(needs a model and a font database)_
 
-### From vid-crush.com
+### Reverse image search
 
-- [ ] Compress video to a target file size (bitrate calculated from duration)
-- [ ] Platform presets (Discord, Telegram, WhatsApp, Gmail, and others)
-- [ ] MP4 output option, since some platforms reject WebM
-- [ ] Light, medium, and maximum compression levels
-- [ ] Video format conversion (MOV, AVI, MKV, WebM, and others)
+- [ ] Reverse image search page: paste an image URL and get one link per engine: Google, Bing, Yandex, TinEye, Baidu, KarmaDecay (Reddit), RepostSleuth (Reddit), iqdb, SauceNAO, ascii2d, trace.moe (anime), PicTriev (faces), and Alamy (stock). TinEye and Google also list larger copies of the same image. A local file cannot be passed to an engine by link, so the page should tell the member to upload it on the engine's own site.
+
+### GIFs
+
+- [ ] Video to GIF
+- [ ] GIF frame extractor: save every frame as a PNG
+- [ ] GIF cropper
+- [ ] GIF optimizer: reduce the file size
+
+### Video
+
+- [ ] Target file size: enter a size in MB, and the bitrate is calculated from the video's length
+- [ ] Platform presets that set the target size: Discord, Telegram, WhatsApp, Gmail, Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Slack, and Reddit (check each platform's current limit when building this)
+- [ ] MP4 output wherever the browser can record MP4, because several platforms reject WebM
+- [ ] Trimmer: keep only part of a video
+- [ ] Cropper: crop the video frame
+- [ ] Thumbnail grabber: save a frame as an image
+- [ ] Format converter: MOV, MKV, and other formats the browser can play, to MP4 or WebM
+
+### Audio
+
+- [ ] Trimmer
+- [ ] Volume changer
+- [ ] Fade in and fade out
+- [ ] Waveform viewer
+- [ ] Extract the audio track from a video
+
+### Files
+
+- [ ] "Drop anything" box on the home page: detect the dropped file's type and open the matching tool, or ask which tool when several fit
+- [ ] File type detector: name a file's real type from its first bytes, not its extension
+
+### PDF
+
+These need a PDF library, such as pdf-lib or pdf.js.
+
+- [ ] Merge PDFs
+- [ ] Split a PDF
+- [ ] Compress a PDF
+- [ ] Sign a PDF
+- [ ] Add a watermark
+- [ ] Password-protect a PDF
+- [ ] PDF to images
+- [ ] PDF to text
+
+### QR codes
+
+- [ ] QR code generator (PNG and SVG)
+- [ ] QR code reader
+
+### Security
+
+- [ ] Secret key generator: 256-bit keys in hex, Base64, and Base64URL
+- [ ] Text redactor: hide emails, phone numbers, and card numbers in pasted text
+- [ ] JWT inspector: decode a token and show its claims and expiry
+
+### Developer
+
+- [ ] Regex tester
+- [ ] Diff checker
+- [ ] Hash generator (SHA-1, SHA-256, SHA-512, and HMAC)
+- [ ] UUID generator (v4 and v7)
+- [ ] Nano ID generator
+- [ ] Base64 encoder and decoder
+- [ ] URL encoder and decoder
+- [ ] HTML entity encoder and decoder
+- [ ] JSON formatter
+- [ ] YAML formatter and YAML-to-JSON converter
+- [ ] SQL formatter
+
+### Text
+
+- [ ] Markdown editor with live preview
+- [ ] Text cleaner: remove extra spaces and empty lines, remove duplicate lines, sort lines
+- [ ] Word and character counter
+- [ ] Extract URLs and email addresses from text
+
+### Design
+
+- [ ] Color converter: HEX, RGB, HSL, and OKLCH
+- [ ] Gradient generator
+- [ ] CSS shadow generator
+- [ ] Border radius generator
+- [ ] Contrast checker (WCAG 2)
+- [ ] Palette generator: build a color scheme from one color
+
+### Data
+
+- [ ] CSV viewer: sort, clean, and chart a CSV file
+- [ ] JSON viewer: browse a JSON file as a tree
+
+### Business
+
+- [ ] Invoice generator (PDF)
+- [ ] Receipt generator (PDF)
+- [ ] Expense report
+
+### Utilities
+
+- [ ] Calculator
+- [ ] Unit converter
+- [ ] Compound interest calculator
 
 ---
 
