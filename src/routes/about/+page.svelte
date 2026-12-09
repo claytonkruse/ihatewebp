@@ -25,7 +25,7 @@
 	<hgroup class="mt-6 mb-10">
 		<p class="mb-2 text-sm font-semibold tracking-widest text-primary uppercase">About</p>
 		<h1 class="text-5xl sm:text-6xl"><Wordmark /></h1>
-		<p class="mx-auto mt-4 max-w-xl text-lg text-balance text-muted-foreground">
+		<p class="mx-auto mt-8 max-w-xl text-lg text-balance text-muted-foreground">
 			A free toolbox of {TOOLS.length} small tools for the file chores nobody wants to deal with. It started
 			as a way to turn stubborn <code class="text-foreground">.webp</code> files into something your software
 			will actually open.

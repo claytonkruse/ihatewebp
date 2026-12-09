@@ -4,6 +4,8 @@
 @import '@fontsource-variable/jetbrains-mono';
 @import '@fontsource-variable/inter';
 @import '@fontsource-variable/manrope';
+@import '@fontsource-variable/sora';
+@import '@fontsource-variable/unbounded';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -256,39 +258,6 @@ h1 {
 	background: repeating-conic-gradient(#5050501b 0% 25%, transparent 0% 50%) 50% / 20px 20px;
 }
 
-/* The iHATEWebP wordmark. */
-.wordmark {
-	@apply font-extrabold tracking-tight;
-}
-.wordmark .hate {
-	@apply text-primary relative inline-block;
-	/* A slight tilt; a small side margin keeps the rotated corners off the neighbouring letters. */
-	margin-inline: 0.03em;
-	transform: rotate(-3deg);
-	transform-origin: 50% 60%;
-	transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-.wordmark:hover .hate,
-.wordmark:focus-visible .hate {
-	transform: rotate(-6deg) scale(1.04);
-}
-.wordmark .webp {
-	@apply relative inline-block;
-}
-.wordmark .webp::after {
-	content: '';
-	@apply bg-primary absolute left-[-0.04em] h-[0.08em] w-[calc(100%+0.08em)] rounded-full;
-	/* Sits through the middle of the capitals rather than the lowercase letters. */
-	top: 0.52em;
-	transform: rotate(-4deg) scaleX(0);
-	transform-origin: left center;
-	transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.wordmark:hover .webp::after,
-.wordmark:focus-visible .webp::after {
-	transform: rotate(-4deg) scaleX(1);
-}
-
 /* Page transitions between routes. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -300,10 +269,6 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wordmark .hate,
-	.wordmark .webp::after {
-		transition: none;
-	}
 	::view-transition-group(*),
 	::view-transition-old(*),
 	::view-transition-new(*) {

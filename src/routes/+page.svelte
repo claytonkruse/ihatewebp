@@ -128,7 +128,7 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col">
 	<hgroup class="mt-6 mb-8 text-center sm:mt-10">
 		<h1 class="text-6xl sm:text-7xl"><Wordmark /></h1>
-		<p class="mt-3 text-lg text-balance text-muted-foreground">
+		<p class="mt-8 text-lg text-balance text-muted-foreground">
 			The file-format grudge toolbox. <span class="text-foreground"
 				>Nothing leaves your browser.</span
 			>
