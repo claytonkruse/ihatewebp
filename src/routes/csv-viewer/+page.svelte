@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -60,20 +61,31 @@
 		table ? chartPoints(table, valueCol, labelCol < 0 ? null : labelCol) : []
 	);
 	const maxAbs = $derived(Math.max(...points.map((p) => Math.abs(p.value)), 1));
+
+	const faqItems = [
+		{
+			q: 'Can I chart columns?',
+			a: 'Yes. Numeric columns can be charted after the file is parsed locally.'
+		},
+		{
+			q: 'Is my spreadsheet uploaded?',
+			a: 'No. The CSV is read in your browser and never sent to a server.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>CSV Viewer - iHATEWebP</title>
+	<title>CSV Viewer and Chart Tool - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Open a CSV in your browser: sort columns, clean empty rows, and chart numeric data."
+		content="Open a CSV to sort, clean empty rows, and chart numbers in your browser. Free, no upload."
 	/>
-	<meta name="keywords" content="csv,viewer,sort,chart,spreadsheet" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">CSV Viewer</h1>
-	<p class:hidden={!!table}>Sort, clean, and chart a CSV file. Nothing is uploaded.</p>
+	<p class:hidden={!!table}>Sort columns, clean empty rows, and chart numeric data from a CSV.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -173,3 +185,5 @@
 		<p class="mt-2 text-muted-foreground">No numeric values in the selected column.</p>
 	{/if}
 {/if}
+
+<ToolFaq items={faqItems} />

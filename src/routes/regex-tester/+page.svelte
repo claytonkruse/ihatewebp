@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
@@ -15,17 +16,31 @@
 
 	let flags = $derived(`${flagI ? 'i' : ''}${flagM ? 'm' : ''}${flagS ? 's' : ''}g`);
 	let result = $derived(testRegex(pattern, flags, input));
+
+	const faqItems = [
+		{
+			q: 'Are matches updated live?',
+			a: 'Yes. Changing the pattern or sample text refreshes matches immediately.'
+		},
+		{
+			q: 'Does my sample text leave the device?',
+			a: 'No. Testing runs in your browser with nothing uploaded.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Regex Tester - iHATEWebP</title>
-	<meta name="description" content="Test a regular expression against text in your browser." />
-	<meta name="keywords" content="regex,regular expression,tester" />
+	<title>Regex Tester Online - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Test a regular expression against sample text and see matches live in your browser. No upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Regex Tester</h1>
-	<p>Try a pattern against sample text and see every match.</p>
+	<p>Try a pattern against sample text and see every match as you type.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -59,3 +74,5 @@
 		</ul>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

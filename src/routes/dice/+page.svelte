@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { rollDice } from './roll';
@@ -15,22 +16,27 @@
 		count = n;
 		results = rollDice(n, sides);
 	}
+
+	const faqItems = [
+		{
+			q: 'Which dice are supported?',
+			a: 'd4, d6, d8, d10, d12, d20, and d100, up to 20 dice per roll.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Dice Roller - iHATEWebP</title>
+	<title>Dice Roller d4 to d100 - iHATEWebP</title>
 	<meta
 		name="description"
-		content="A free dice roller for tabletop games. Roll any number of d4, d6, d8, d10, d12, d20 or d100 dice in your browser."
+		content="Roll d4–d100 dice for tabletop games in your browser using secure randomness. Free, no upload."
 	/>
-	<meta name="keywords" content="dice,roller,d20,d6,dice roller,random,tabletop" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Dice Roller</h1>
-	<p>
-		Roll up to 20 dice at once. Results come from your browser's secure random number generator.
-	</p>
+	<p>Roll up to 20 dice at once, from d4 to d100, using your browser's secure random generator.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -69,3 +75,5 @@
 		Total: <span class="font-bold">{total}</span>
 	</p>
 {/if}
+
+<ToolFaq items={faqItems} />

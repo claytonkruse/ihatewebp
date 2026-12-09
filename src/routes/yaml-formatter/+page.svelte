@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatYaml, yamlToJson } from '$lib/dev/formatters';
@@ -26,17 +27,28 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Can I convert YAML to JSON?',
+			a: 'Yes. Format YAML or emit an equivalent JSON document.'
+		},
+		{ q: 'Does YAML leave my device?', a: 'No. Parsing and conversion stay local.' }
+	];
 </script>
 
 <svelte:head>
-	<title>YAML Formatter - iHATEWebP</title>
-	<meta name="description" content="Format YAML or convert YAML to JSON in your browser." />
-	<meta name="keywords" content="yaml,formatter,json,converter" />
+	<title>YAML Formatter and YAML to JSON - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pretty-print YAML or convert YAML to JSON in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">YAML Formatter</h1>
-	<p>Pretty-print YAML or convert it to JSON.</p>
+	<p>Pretty-print YAML or convert it to JSON without leaving your browser.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -56,3 +68,5 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolFaq items={faqItems} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { renderMarkdown } from '$lib/text/markdown';
 
@@ -7,17 +8,25 @@
 
 	let source = $state('# Hello\n\nWrite **Markdown** on the left.\n\n- item one\n- item two\n');
 	let html = $derived(renderMarkdown(source));
+
+	const faqItems = [
+		{ q: 'Is there a live preview?', a: 'Yes. The rendered HTML updates as you edit.' },
+		{ q: 'Is Markdown uploaded?', a: 'No. Editing and preview stay in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Markdown Editor - iHATEWebP</title>
-	<meta name="description" content="Edit Markdown with a live HTML preview in your browser." />
-	<meta name="keywords" content="markdown,editor,preview,gfm" />
+	<title>Markdown Editor with Live Preview - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Write Markdown with a live HTML preview in your browser. Free, private, and no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Markdown Editor</h1>
-	<p>Write Markdown and see a live preview. Nothing leaves your browser.</p>
+	<p>Write Markdown and see a live HTML preview as you type.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -33,3 +42,5 @@
 		</article>
 	</div>
 </div>
+
+<ToolFaq items={faqItems} />

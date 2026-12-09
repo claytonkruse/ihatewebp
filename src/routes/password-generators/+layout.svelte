@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import * as Tabs from '$lib/components/ui/tabs/index.js';
@@ -11,24 +12,39 @@
 			label: 'Passphrase',
 			title: 'Passphrase Generator - iHATEWebP',
 			description:
-				'Generate strong passphrases from random words in your browser. Free, private, and no uploads.'
+				'Generate strong passphrases from random words in your browser. Free, private, no upload.'
 		},
 		{
 			href: '/password-generators/passcode/',
 			label: 'Passcode',
 			title: 'Passcode Generator - iHATEWebP',
 			description:
-				'Generate random passcodes in your browser with crypto.getRandomValues. Free and private.'
+				'Generate random passcodes with crypto.getRandomValues in your browser. Free, no upload.'
 		},
 		{
 			href: '/password-generators/pin/',
 			label: 'PIN',
 			title: 'PIN Generator - iHATEWebP',
-			description: 'Generate random PINs in your browser. Free, private, and no uploads.'
+			description: 'Generate random numeric PINs in your browser. Free, private, and no upload.'
 		}
 	];
 
 	const active = $derived(types.find((type) => type.href === page.url.pathname) ?? types[0]);
+
+	const faqItems = [
+		{
+			q: 'Which password type should I use?',
+			a: 'Passphrases are memorable word sequences; passcodes are random character strings; PINs are numeric-only.'
+		},
+		{
+			q: 'Are passwords uploaded?',
+			a: 'No. Generation uses Web Crypto in your browser and nothing is sent to a server.'
+		},
+		{
+			q: 'Is the randomness secure?',
+			a: 'Yes. Values come from crypto.getRandomValues rather than Math.random.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -36,7 +52,14 @@
 	<meta name="description" content={active.description} />
 </svelte:head>
 
-<h1>Password Generator</h1>
+<hgroup>
+	<h1 class="text-3xl font-bold">Password Generator</h1>
+	<p>
+		Create passphrases, passcodes, or PINs with your browser's secure randomness — pick a tab to get
+		started.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
+</hgroup>
 
 <div class="m-auto mt-10 max-w-sm">
 	<Tabs.Root value={page.url.pathname} onValueChange={(href) => goto(href)}>
@@ -51,3 +74,5 @@
 		{@render children()}
 	</div>
 </div>
+
+<ToolFaq items={faqItems} />

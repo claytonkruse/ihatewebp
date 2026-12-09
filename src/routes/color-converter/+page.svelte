@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -78,20 +79,31 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Which color formats are supported?',
+			a: 'HEX, RGB, HSL, and OKLCH. Changing any field updates the others.'
+		},
+		{
+			q: 'Is my palette uploaded?',
+			a: 'No. Color values stay in your browser and are never sent to a server.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Color Converter - iHATEWebP</title>
+	<title>Convert HEX RGB HSL OKLCH Colors - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Convert colors between HEX, RGB, HSL, and OKLCH in your browser."
+		content="Convert colors between HEX, RGB, HSL, and OKLCH in your browser. Free, private, no upload."
 	/>
-	<meta name="keywords" content="color,converter,hex,rgb,hsl,oklch" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Color Converter</h1>
-	<p>Convert between HEX, RGB, HSL, and OKLCH. Everything stays in your browser.</p>
+	<p>Convert between HEX, RGB, HSL, and OKLCH with a live preview.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -149,3 +161,5 @@
 		</div>
 	</div>
 </div>
+
+<ToolFaq items={faqItems} />

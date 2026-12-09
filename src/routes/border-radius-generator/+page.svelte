@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
 	import { Slider } from '$lib/components/ui/slider';
@@ -29,17 +30,28 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Can I edit corners independently?',
+			a: 'Yes. Unlink the corners to set each radius on its own.'
+		},
+		{ q: 'Does this upload anything?', a: 'No. The preview and CSS stay on your device.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Border Radius Generator - iHATEWebP</title>
-	<meta name="description" content="Generate CSS border-radius values with a live preview." />
-	<meta name="keywords" content="border-radius,css,rounded corners" />
+	<title>CSS Border Radius Generator - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Shape CSS border-radius corners visually and copy the code. Free, private, in your browser."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Border Radius Generator</h1>
-	<p>Set each corner (or keep them linked) and copy the CSS.</p>
+	<p>Set each corner (or keep them linked) and copy the border-radius CSS.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -54,9 +66,8 @@
 <div class="mx-auto max-w-md space-y-4 text-left">
 	<div class="flex flex-wrap justify-center gap-2">
 		{#each ['px', '%', 'rem'] as u (u)}
-			<Button
-				variant={unit === u ? 'default' : 'outline'}
-				onclick={() => (unit = u as typeof unit)}>{u}</Button
+			<Button variant={unit === u ? 'default' : 'outline'} onclick={() => (unit = u as typeof unit)}
+				>{u}</Button
 			>
 		{/each}
 	</div>
@@ -69,31 +80,32 @@
 	{#if linked}
 		<div>
 			<Label>Radius: {tl}{unit}</Label>
-			<Slider type="single" min={0} max={max} step={1} bind:value={tl} />
+			<Slider type="single" min={0} {max} step={1} bind:value={tl} />
 		</div>
 	{:else}
 		<div>
 			<Label>Top left: {tl}{unit}</Label>
-			<Slider type="single" min={0} max={max} step={1} bind:value={tl} />
+			<Slider type="single" min={0} {max} step={1} bind:value={tl} />
 		</div>
 		<div>
 			<Label>Top right: {tr}{unit}</Label>
-			<Slider type="single" min={0} max={max} step={1} bind:value={tr} />
+			<Slider type="single" min={0} {max} step={1} bind:value={tr} />
 		</div>
 		<div>
 			<Label>Bottom right: {br}{unit}</Label>
-			<Slider type="single" min={0} max={max} step={1} bind:value={br} />
+			<Slider type="single" min={0} {max} step={1} bind:value={br} />
 		</div>
 		<div>
 			<Label>Bottom left: {bl}{unit}</Label>
-			<Slider type="single" min={0} max={max} step={1} bind:value={bl} />
+			<Slider type="single" min={0} {max} step={1} bind:value={bl} />
 		</div>
 	{/if}
 
 	<div class="flex justify-center">
 		<Button onclick={copy}>Copy CSS</Button>
 	</div>
-	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code
-			>border-radius: {css};</code
+	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code>border-radius: {css};</code
 		></pre>
 </div>
+
+<ToolFaq items={faqItems} />

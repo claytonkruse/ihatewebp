@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeUrl, encodeUrl } from '$lib/dev/codecs';
@@ -26,17 +27,28 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Encode vs decode — which do I need?',
+			a: 'Encode before putting text in a URL; decode to read percent-encoded values.'
+		},
+		{ q: 'Does text leave my device?', a: 'No. Encoding runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>URL Encoder / Decoder - iHATEWebP</title>
-	<meta name="description" content="Encode or decode URL components in your browser." />
-	<meta name="keywords" content="url,encode,decode,percent encoding" />
+	<title>URL Encode and Decode - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Percent-encode or decode URL components in your browser. Free, private, and no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">URL Encoder / Decoder</h1>
-	<p>Percent-encode or decode text for use in URLs.</p>
+	<p>Percent-encode or decode text for safe use in URLs and query strings.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -56,3 +68,5 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolFaq items={faqItems} />

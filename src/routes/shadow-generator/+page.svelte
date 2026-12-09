@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -40,21 +41,34 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'What CSS does this produce?',
+			a: 'A standard box-shadow declaration you can paste into your stylesheet.'
+		},
+		{ q: 'Is this private?', a: 'Yes. No files or values are uploaded — it runs in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>CSS Shadow Generator - iHATEWebP</title>
-	<meta name="description" content="Tune a CSS box-shadow and copy the code." />
-	<meta name="keywords" content="box-shadow,css,shadow generator" />
+	<title>CSS Box Shadow Generator - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Tune offset, blur, spread, and color to generate a CSS box-shadow. Free in your browser."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">CSS Shadow Generator</h1>
-	<p>Adjust offset, blur, spread and color, then copy the <code>box-shadow</code> rule.</p>
+	<p>Adjust offset, blur, spread, and color, then copy the box-shadow rule.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
-<div class="mx-auto mb-6 flex h-48 w-full max-w-lg items-center justify-center rounded-lg border bg-muted/40">
+<div
+	class="mx-auto mb-6 flex h-48 w-full max-w-lg items-center justify-center rounded-lg border bg-muted/40"
+>
 	<div
 		class="h-24 w-40 rounded-lg bg-background"
 		style:box-shadow={css}
@@ -98,7 +112,8 @@
 	<div class="flex justify-center">
 		<Button onclick={copy}>Copy CSS</Button>
 	</div>
-	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code
-			>box-shadow: {css};</code
+	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code>box-shadow: {css};</code
 		></pre>
 </div>
+
+<ToolFaq items={faqItems} />

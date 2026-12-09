@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
@@ -23,20 +24,28 @@
 			sortDescending
 		})
 	);
+
+	const faqItems = [
+		{
+			q: 'Can I dedupe and sort?',
+			a: 'Yes. Remove duplicates and sort lines after cleaning whitespace.'
+		},
+		{ q: 'Is text uploaded?', a: 'No. Cleaning runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Text Cleaner - iHATEWebP</title>
+	<title>Clean and Dedupe Text Lines - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Remove extra spaces and empty lines, drop duplicate lines, and sort text."
+		content="Trim spaces, remove empty or duplicate lines, and sort text in your browser. No upload."
 	/>
-	<meta name="keywords" content="text,cleaner,dedupe,sort,whitespace" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Text Cleaner</h1>
-	<p>Trim extra spaces, remove empty or duplicate lines, and optionally sort.</p>
+	<p>Trim extra spaces, remove empty or duplicate lines, and optionally sort the result.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -64,3 +73,5 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} />
 </div>
+
+<ToolFaq items={faqItems} />

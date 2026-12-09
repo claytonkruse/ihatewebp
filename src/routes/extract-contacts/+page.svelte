@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { extractContacts } from '$lib/text/extract';
 
@@ -9,17 +10,25 @@
 		'Reach us at hello@ihatewebp.com or support@example.org.\nAlso see https://ihatewebp.com/ and www.example.com/docs.'
 	);
 	let result = $derived(extractContacts(input));
+
+	const faqItems = [
+		{ q: 'Are results unique?', a: 'Yes. Duplicates are removed so you get a clean list.' },
+		{ q: 'Is pasted text uploaded?', a: 'No. Extraction runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Extract URLs and Emails - iHATEWebP</title>
-	<meta name="description" content="Pull unique URLs and email addresses out of pasted text." />
-	<meta name="keywords" content="extract,email,url,parser" />
+	<title>Extract Emails and URLs from Text - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pull unique emails and URLs out of pasted text in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Extract URLs and Emails</h1>
-	<p>Find unique email addresses and URLs in pasted text.</p>
+	<p>Find unique email addresses and URLs in pasted text and copy what you need.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -54,3 +63,5 @@
 		{/if}
 	</section>
 </div>
+
+<ToolFaq items={faqItems} />

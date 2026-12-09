@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -30,20 +31,31 @@
 		{ id: 'monthly', label: 'Monthly' },
 		{ id: 'daily', label: 'Daily' }
 	];
+
+	const faqItems = [
+		{
+			q: 'What inputs do I need?',
+			a: 'Principal, interest rate, compounding frequency, and time horizon.'
+		},
+		{
+			q: 'Are my numbers stored?',
+			a: 'No. Calculations stay in your browser and are not uploaded.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Compound Interest Calculator - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Calculate compound interest with optional recurring contributions."
+		content="Project savings growth from principal, rate, and compounding in your browser. Free, private."
 	/>
-	<meta name="keywords" content="compound interest,calculator,savings,investment" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Compound Interest</h1>
+	<h1 class="text-3xl font-bold">Compound Interest Calculator</h1>
 	<p>Project growth from a principal, rate, and compounding schedule.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -100,3 +112,5 @@
 		<p class="text-destructive">Enter valid non-negative numbers.</p>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

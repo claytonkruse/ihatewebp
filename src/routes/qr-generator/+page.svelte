@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -53,17 +54,25 @@
 		void level;
 		generate();
 	});
+
+	const faqItems = [
+		{ q: 'Can I download PNG and SVG?', a: 'Yes. Generate once, then save either format.' },
+		{ q: 'Is the QR content uploaded?', a: 'No. Encoding happens entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>QR Code Generator - iHATEWebP</title>
-	<meta name="description" content="Generate QR codes as PNG or SVG in your browser. No uploads." />
-	<meta name="keywords" content="qr,qr code,generator,png,svg" />
+	<title>QR Code Generator PNG SVG - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Generate QR codes as PNG or SVG from any text or URL in your browser. Free, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">QR Code Generator</h1>
-	<p>Encode any text or URL as a PNG or SVG QR code. Everything stays in your browser.</p>
+	<p>Encode any text or URL as a PNG or SVG QR code with adjustable error correction.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -101,3 +110,5 @@
 		</div>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

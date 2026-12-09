@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeHtmlEntities, encodeHtmlEntities } from '$lib/dev/codecs';
@@ -13,17 +14,28 @@
 	$effect(() => {
 		output = mode === 'encode' ? encodeHtmlEntities(input) : decodeHtmlEntities(input);
 	});
+
+	const faqItems = [
+		{
+			q: 'Which entities are handled?',
+			a: 'Common ones including ampersand, angle brackets, double quotes, and apostrophes.'
+		},
+		{ q: 'Is markup uploaded?', a: 'No. Escaping and unescaping happen in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>HTML Entity Encoder / Decoder - iHATEWebP</title>
-	<meta name="description" content="Encode or decode common HTML entities in your browser." />
-	<meta name="keywords" content="html,entities,encode,decode" />
+	<title>HTML Entity Encoder Decoder - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Escape or unescape HTML entities in your browser. Free, private, and nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">HTML Entity Encoder / Decoder</h1>
-	<p>Escape or unescape <code>&amp; &lt; &gt; &quot; &#39;</code> in text.</p>
+	<p>Escape or unescape common HTML entities such as &amp;, &lt;, &gt;, quotes, and apostrophes.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -40,3 +52,5 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolFaq items={faqItems} />

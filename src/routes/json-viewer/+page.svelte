@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { buildJsonTree, parseJsonText, type JsonTreeNode } from '$lib/data/jsonTree';
@@ -31,17 +32,31 @@
 		}
 		tree = buildJsonTree(parsed.value);
 	}
+
+	const faqItems = [
+		{
+			q: 'Paste or file — which works?',
+			a: 'Both. Paste JSON or open a .json file from your device.'
+		},
+		{
+			q: 'Does JSON leave my browser?',
+			a: 'No. Parsing and tree rendering happen entirely on your device.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>JSON Viewer - iHATEWebP</title>
-	<meta name="description" content="Browse a JSON file as an expandable tree in your browser." />
-	<meta name="keywords" content="json,viewer,tree,parse" />
+	<title>JSON Tree Viewer - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Browse JSON as an expandable tree in your browser. Paste or open a file — nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">JSON Viewer</h1>
-	<p>Open a JSON file or paste JSON and browse it as a tree.</p>
+	<p>Open a JSON file or paste JSON and browse it as an expandable tree.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -51,8 +66,7 @@
 <textarea
 	class="mx-auto block h-40 w-full max-w-2xl rounded-md border bg-transparent p-3 font-mono text-sm"
 	placeholder="Or paste JSON here…"
-	bind:value={text}
-></textarea>
+	bind:value={text}></textarea>
 
 <br />
 <div class="flex justify-center gap-2">
@@ -79,3 +93,5 @@
 		<JsonNode node={tree} depth={0} />
 	</div>
 {/if}
+
+<ToolFaq items={faqItems} />

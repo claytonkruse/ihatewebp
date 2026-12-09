@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { parseHex, rgbToHex, type RGB } from '$lib/design/color';
@@ -16,20 +17,28 @@
 		if (level === 'AA') return 'bg-emerald-600 text-white';
 		return 'bg-destructive text-destructive-foreground';
 	}
+
+	const faqItems = [
+		{
+			q: 'What do AA and AAA mean?',
+			a: 'They are WCAG 2 contrast levels. AAA is stricter than AA for normal and large text.'
+		},
+		{ q: 'Are colors sent to a server?', a: 'No. Ratios are calculated locally in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Contrast Checker (WCAG 2) - iHATEWebP</title>
+	<title>WCAG Contrast Checker - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Check foreground and background color contrast against WCAG 2 AA and AAA."
+		content="Check text and background contrast against WCAG 2 AA and AAA in your browser. No upload."
 	/>
-	<meta name="keywords" content="contrast,wcag,accessibility,aa,aaa" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Contrast Checker</h1>
-	<p>Check text contrast against WCAG 2 AA and AAA thresholds.</p>
+	<p>Check foreground and background contrast against WCAG 2 AA and AAA thresholds.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -81,3 +90,5 @@
 		</li>
 	</ul>
 </div>
+
+<ToolFaq items={faqItems} />

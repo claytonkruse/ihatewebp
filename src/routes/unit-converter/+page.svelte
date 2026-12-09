@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -32,20 +33,31 @@
 		fromId = toId;
 		toId = f;
 	}
+
+	const faqItems = [
+		{
+			q: 'Which unit types are included?',
+			a: 'Common length, mass, temperature, volume, and related everyday units.'
+		},
+		{
+			q: 'Is conversion done online on a server?',
+			a: 'No. All math runs in your browser with nothing uploaded.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Unit Converter - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Convert length, mass, temperature, volume, speed, and digital storage units."
+		content="Convert length, mass, temperature, volume, and more in your browser. Free and private."
 	/>
-	<meta name="keywords" content="unit converter,length,mass,temperature,volume" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Unit Converter</h1>
-	<p>Convert common units without leaving your browser.</p>
+	<p>Convert common units for length, mass, temperature, volume, and more.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -109,3 +121,5 @@
 		{units.find((u) => u.id === toId)?.label ?? ''}
 	</p>
 </div>
+
+<ToolFaq items={faqItems} />

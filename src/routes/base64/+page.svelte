@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeBase64, encodeBase64 } from '$lib/dev/codecs';
@@ -26,17 +27,28 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Is UTF-8 supported?',
+			a: 'Yes. Non-ASCII text is handled safely when encoding and decoding.'
+		},
+		{ q: 'Is my text uploaded?', a: 'No. Conversion stays in your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Base64 Encoder / Decoder - iHATEWebP</title>
-	<meta name="description" content="Encode or decode Base64 text in your browser." />
-	<meta name="keywords" content="base64,encode,decode" />
+	<title>Base64 Encode and Decode - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Encode or decode Base64 text with UTF-8 support in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Base64 Encoder / Decoder</h1>
-	<p>Convert text to Base64 and back. UTF-8 safe.</p>
+	<p>Convert text to Base64 and back with UTF-8-safe encoding and decoding.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -56,3 +68,5 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolFaq items={faqItems} />
