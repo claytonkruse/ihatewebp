@@ -1,28 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import {
-	normalizeAnalyticsDashboardUrl,
-	normalizeAnalyticsProviderLabel
-} from './analyticsConfig';
+import { hasAnalyticsStoreEnv, resolveAnalyticsPublicConfig } from './analyticsConfig';
 
 describe('analyticsConfig', () => {
-	it('returns empty when dashboard URL is unset', () => {
-		expect(normalizeAnalyticsDashboardUrl(undefined)).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('')).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('   ')).toBe('');
+	it('enables collection by default', () => {
+		expect(resolveAnalyticsPublicConfig({}).collectEnabled).toBe(true);
 	});
 
-	it('accepts https dashboard URLs', () => {
-		const url = 'https://plausible.io/share/example.com?auth=placeholder&embed=true';
-		expect(normalizeAnalyticsDashboardUrl(url)).toBe(url);
+	it('disables collection when PUBLIC_ANALYTICS_ENABLED is falsey', () => {
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: 'false' }).collectEnabled).toBe(
+			false
+		);
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: '0' }).collectEnabled).toBe(
+			false
+		);
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: 'off' }).collectEnabled).toBe(
+			false
+		);
 	});
 
-	it('rejects non-https and invalid URLs', () => {
-		expect(normalizeAnalyticsDashboardUrl('http://example.com/share')).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('not-a-url')).toBe('');
-	});
-
-	it('trims provider labels', () => {
-		expect(normalizeAnalyticsProviderLabel(undefined)).toBe('');
-		expect(normalizeAnalyticsProviderLabel('  Plausible  ')).toBe('Plausible');
+	it('requires https Redis REST URL and token', () => {
+		expect(hasAnalyticsStoreEnv({})).toBe(false);
+		expect(
+			hasAnalyticsStoreEnv({
+				ANALYTICS_UPSTASH_REDIS_REST_URL: 'https://example.upstash.io',
+				ANALYTICS_UPSTASH_REDIS_REST_TOKEN: 'tok'
+			})
+		).toBe(true);
+		expect(
+			hasAnalyticsStoreEnv({
+				ANALYTICS_UPSTASH_REDIS_REST_URL: 'http://insecure.example',
+				ANALYTICS_UPSTASH_REDIS_REST_TOKEN: 'tok'
+			})
+		).toBe(false);
 	});
 });

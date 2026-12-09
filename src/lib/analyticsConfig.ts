@@ -1,28 +1,44 @@
 /**
- * Optional public analytics dashboard helpers.
+ * First-party public analytics configuration.
  *
- * Bind at build/host time (Vercel env / Cursor app secrets). Do not commit real
- * share URLs or site IDs — the site owner owns the analytics account.
+ * Counters are owned by this app (pageviews + tool-page views). Aggregates only —
+ * no visitor IDs, cookies, or fingerprints. Durable storage needs a small Redis
+ * REST backend (Upstash) because a pure static host cannot share writeable state.
  *
- * Env vars (documented in `.env.example`):
- * - PUBLIC_ANALYTICS_DASHBOARD_URL — https share/embed URL (Plausible, Fathom, …)
- * - PUBLIC_ANALYTICS_PROVIDER — short label shown on /analytics/ (e.g. "Plausible")
+ * Server env (Vercel / hosting secrets — never PUBLIC_):
+ * - ANALYTICS_UPSTASH_REDIS_REST_URL
+ * - ANALYTICS_UPSTASH_REDIS_REST_TOKEN
+ *
+ * Optional public:
+ * - PUBLIC_ANALYTICS_ENABLED — set to "false" to disable client beacons
  */
 
-/** Absolute https URL for an iframe-able public analytics share page, if valid. */
-export function normalizeAnalyticsDashboardUrl(raw: string | undefined): string {
-	const url = raw?.trim() ?? '';
-	if (!url) return '';
-	try {
-		const parsed = new URL(url);
-		if (parsed.protocol !== 'https:') return '';
-		return parsed.toString();
-	} catch {
-		return '';
-	}
+export type AnalyticsPublicConfig = {
+	/** Client may send pageview beacons. */
+	collectEnabled: boolean;
+};
+
+export function resolveAnalyticsPublicConfig(env: {
+	PUBLIC_ANALYTICS_ENABLED?: string;
+}): AnalyticsPublicConfig {
+	const raw = env.PUBLIC_ANALYTICS_ENABLED?.trim().toLowerCase();
+	// Default on: beacons are harmless no-ops when the store is unconfigured.
+	const collectEnabled = raw !== '0' && raw !== 'false' && raw !== 'off';
+	return { collectEnabled };
 }
 
-/** Human label for the configured provider. */
-export function normalizeAnalyticsProviderLabel(raw: string | undefined): string {
-	return raw?.trim() ?? '';
+/** True when Redis REST credentials are present (server-only). */
+export function hasAnalyticsStoreEnv(env: {
+	ANALYTICS_UPSTASH_REDIS_REST_URL?: string;
+	ANALYTICS_UPSTASH_REDIS_REST_TOKEN?: string;
+}): boolean {
+	const url = env.ANALYTICS_UPSTASH_REDIS_REST_URL?.trim() ?? '';
+	const token = env.ANALYTICS_UPSTASH_REDIS_REST_TOKEN?.trim() ?? '';
+	if (!url || !token) return false;
+	try {
+		const parsed = new URL(url);
+		return parsed.protocol === 'https:';
+	} catch {
+		return false;
+	}
 }
