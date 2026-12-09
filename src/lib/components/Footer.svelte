@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from '$lib/components/ui/button/button.svelte';
 	import Github from '~icons/akar-icons/github-fill';
+	import InstallButton from '$lib/components/InstallButton.svelte';
 </script>
 
 <footer class="pt-8 text-center">
@@ -38,6 +39,7 @@
 		</ul>
 
 		<ul class="flex gap-4 align-baseline">
+			<li><InstallButton /></li>
 			<li>
 				<Button variant="link" class="px-0 text-muted-foreground" href="/about/"
 					>About iHATEWebP</Button

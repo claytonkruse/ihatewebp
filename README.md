@@ -97,7 +97,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 - **Drag & drop** or **paste from clipboard** (Ctrl/Cmd+V) into any file selector
 - Image previews in the file selector
 - Light/dark mode via [`mode-watcher`](https://github.com/svecosystem/mode-watcher)
-- **Offline support:** a service worker caches the app, so it keeps working after the first visit
+- **Offline support:** a service worker caches every page and asset on the first visit, so the app keeps working without a connection. In Chromium-based browsers an **Install App** link in the footer adds it to your desktop or home screen.
 - **Copy to clipboard:** a Copy Image button on every result, plus an optional setting to copy each new result automatically
 - Fully prerendered static site with SEO-friendly per-tool pages
 
@@ -272,9 +272,9 @@ pnpm preview   # sanity-check the build locally
 - [x] File unzipper
 - [x] Automatically copy final image to clipboard
 - [x] Reimplement `imageUtils` as a class
-- [ ] Offline use
+- [x] Offline use
   - [x] Service worker
-  - [ ] Downloadable version (Ctrl+S saveable?)
+  - [x] Downloadable version: an installable app, see below (Ctrl+S saveable?)
 - [x] Website icon maker
 - [x] Video compressor
 - [x] Image metadata viewer
