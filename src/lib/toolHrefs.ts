@@ -40,6 +40,7 @@ export const TOOL_HREFS: string[] = [
   '/gradient-generator/',
   '/hash-generator/',
   '/html-entities/',
+  '/image-editor/',
   '/invoice/',
   '/json-formatter/',
   '/json-viewer/',

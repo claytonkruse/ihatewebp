@@ -12,6 +12,11 @@ const IMAGE_TOOLS: ToolOption[] = [
 	{ href: '/convert/png/', label: 'Convert to PNG', description: 'Save as PNG' },
 	{ href: '/convert/jpeg/', label: 'Convert to JPEG', description: 'Save as JPEG' },
 	{ href: '/compress/', label: 'Compress', description: 'Shrink the file size' },
+	{
+		href: '/image-editor/',
+		label: 'Image Editor',
+		description: 'Draw, erase, rotate, and flip'
+	},
 	{ href: '/crop/', label: 'Crop', description: 'Free-form or fixed-ratio crop' },
 	{ href: '/resize/', label: 'Resize', description: 'Set width and height' },
 	{ href: '/batch-resize/', label: 'Batch Resize', description: 'Resize many images to a ZIP' },
