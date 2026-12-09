@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatSql } from '$lib/dev/formatters';
 
@@ -20,13 +19,6 @@
 		}
 	});
 
-	const faqItems = [
-		{
-			q: 'Does this run my SQL?',
-			a: 'No. It only formats the text — nothing is executed against a database.'
-		},
-		{ q: 'Is my query uploaded?', a: 'No. Formatting happens in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -53,4 +45,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

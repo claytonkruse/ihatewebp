@@ -42,18 +42,7 @@
 			working = false;
 		}
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'How do I get the results?',
-			a: 'Every resized image is packed into one ZIP download when you finish.'
-		},
-		{
-			q: 'Do batch jobs upload my photos?',
-			a: 'No. Each image is resized in your browser before the ZIP is built.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -63,8 +52,6 @@
 		content="Resize many images at once and download a ZIP in your browser. Free, private, no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Batch Resize Images</h1>
@@ -105,4 +92,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

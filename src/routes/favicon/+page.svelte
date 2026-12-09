@@ -4,19 +4,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { buildIco, buildManifest, dataURLToBytes } from './pack';
-
-	const faqItems = [
-		{
-			q: 'What is in the favicon pack?',
-			a: 'A multi-size favicon.ico, PNG icons for browsers, Apple, and Android, plus a site.webmanifest — downloaded as a ZIP.'
-		},
-		{
-			q: 'Does icon generation upload my image?',
-			a: 'No. Resizing and packing run entirely in your browser.'
-		}
-	];
 
 	// The PNG icons in the pack. The file names match the ones in static/.
 	const PNG_ICONS = [
@@ -109,4 +97,3 @@
 	<SaveButton label="Save Icon Pack" busy={working} busyLabel="Creating..." onsave={savePack} />
 {/if}
 
-<ToolFaq items={faqItems} />

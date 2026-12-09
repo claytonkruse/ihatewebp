@@ -6,7 +6,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { passwordProtectPdf } from '$lib/pdf/ops';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let password = $state('');
@@ -32,14 +31,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'What encryption is used?', a: 'AES-256 via a browser-side PDF library.' },
-		{ q: 'Do you see my password?', a: 'No. Encryption happens locally; nothing is uploaded.' },
-		{
-			q: 'Can I open the file later?',
-			a: 'Yes, with the same password in any PDF reader that supports the encryption.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -93,4 +84,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

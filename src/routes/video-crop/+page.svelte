@@ -7,7 +7,6 @@
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 	import { clampCrop } from '$lib/video/size';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -69,17 +68,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'How do crop coordinates work?',
-			a: 'Values are normalized from 0–1 relative to the video width and height.'
-		},
-		{ q: 'Is the file uploaded?', a: 'No. Cropping and re-encoding run entirely in your browser.' },
-		{
-			q: 'Will audio stay?',
-			a: 'The re-encoded result keeps the soundtrack when the browser pipeline supports it.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -154,4 +142,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
 
-<ToolFaq items={faqItems} />

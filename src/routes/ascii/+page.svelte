@@ -42,18 +42,7 @@
 		copied = true;
 		setTimeout(() => (copied = false), 1500);
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'Can I change detail?',
-			a: 'Yes. Adjust the column count to make denser or coarser ASCII art.'
-		},
-		{
-			q: 'Does ASCII conversion upload my image?',
-			a: 'No. Conversion runs entirely in your browser.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -63,8 +52,6 @@
 		content="Turn an image into ASCII art in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">ASCII Art from Image</h1>
@@ -97,4 +84,3 @@
 	<Button onclick={copy}>{copied ? 'Copied' : 'Copy ASCII'}</Button>
 {/if}
 
-<ToolFaq items={faqItems} />

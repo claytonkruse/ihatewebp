@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -80,16 +79,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Which color formats are supported?',
-			a: 'HEX, RGB, HSL, and OKLCH. Changing any field updates the others.'
-		},
-		{
-			q: 'Is my palette uploaded?',
-			a: 'No. Color values stay in your browser and are never sent to a server.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -162,4 +151,3 @@
 	</div>
 </div>
 
-<ToolFaq items={faqItems} />

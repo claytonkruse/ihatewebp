@@ -16,7 +16,6 @@ export function collectIndexablePaths(toolHrefs: string[]): string[] {
 		'/',
 		'/about/',
 		'/analytics/',
-		'/privacy/',
 		'/contributing/',
 		'/password-generators/passphrase/',
 		'/password-generators/passcode/',

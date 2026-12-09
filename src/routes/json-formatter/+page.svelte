@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatJson, minifyJson } from '$lib/dev/formatters';
@@ -34,13 +33,6 @@
 		pretty();
 	});
 
-	const faqItems = [
-		{
-			q: 'What if my JSON is invalid?',
-			a: 'The tool shows a clear error so you can fix the syntax.'
-		},
-		{ q: 'Is JSON uploaded?', a: 'No. Formatting runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -71,4 +63,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

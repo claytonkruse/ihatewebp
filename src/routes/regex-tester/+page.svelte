@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
@@ -17,16 +16,6 @@
 	let flags = $derived(`${flagI ? 'i' : ''}${flagM ? 'm' : ''}${flagS ? 's' : ''}g`);
 	let result = $derived(testRegex(pattern, flags, input));
 
-	const faqItems = [
-		{
-			q: 'Are matches updated live?',
-			a: 'Yes. Changing the pattern or sample text refreshes matches immediately.'
-		},
-		{
-			q: 'Does my sample text leave the device?',
-			a: 'No. Testing runs in your browser with nothing uploaded.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -75,4 +64,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

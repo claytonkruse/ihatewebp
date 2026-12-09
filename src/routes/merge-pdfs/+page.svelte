@@ -4,7 +4,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { mergePdfs } from '$lib/pdf/ops';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -29,17 +28,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'How many PDFs can I merge?',
-			a: 'Pick two or more files; they are joined in the order you select them.'
-		},
-		{ q: 'Do you upload my documents?', a: 'No. Merging runs with pdf-lib in your browser.' },
-		{
-			q: 'Are bookmarks preserved?',
-			a: 'Page content is combined; advanced PDF features may not carry over.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -76,4 +64,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

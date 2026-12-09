@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -15,13 +14,6 @@
 		values = generateUuids(count, version);
 	}
 
-	const faqItems = [
-		{
-			q: 'What is the difference between v4 and v7?',
-			a: 'v4 is random; v7 is time-ordered, which can sort better in databases.'
-		},
-		{ q: 'Are UUIDs logged?', a: 'No. They are generated locally and never uploaded.' }
-	];
 </script>
 
 <svelte:head>
@@ -65,4 +57,3 @@
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
 
-<ToolFaq items={faqItems} />

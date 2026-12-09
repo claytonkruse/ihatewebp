@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -62,16 +61,6 @@
 	);
 	const maxAbs = $derived(Math.max(...points.map((p) => Math.abs(p.value)), 1));
 
-	const faqItems = [
-		{
-			q: 'Can I chart columns?',
-			a: 'Yes. Numeric columns can be charted after the file is parsed locally.'
-		},
-		{
-			q: 'Is my spreadsheet uploaded?',
-			a: 'No. The CSV is read in your browser and never sent to a server.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -186,4 +175,3 @@
 	{/if}
 {/if}
 
-<ToolFaq items={faqItems} />

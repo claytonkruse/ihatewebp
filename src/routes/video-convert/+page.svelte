@@ -6,7 +6,6 @@
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 	import { canRecordMp4 } from '$lib/video/mime';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -64,14 +63,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Which inputs are supported?',
-			a: 'Formats your browser can decode (MOV, MKV, WebM, MP4, and similar).'
-		},
-		{ q: 'What can I export?', a: 'MP4 or WebM, re-encoded on your device.' },
-		{ q: 'Is conversion private?', a: 'Yes. Nothing is uploaded to a server.' }
-	];
 </script>
 
 <svelte:head>
@@ -136,4 +127,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
 
-<ToolFaq items={faqItems} />

@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { formats } from './formats';
 	import { Button } from '$lib/components/ui/button';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	type SC = {
 		name: string;
@@ -27,16 +26,6 @@
 	}
 	scs = scs.sort((a, b) => a.name.localeCompare(b.name)); // sort alphabetically
 
-	const faqItems = [
-		{
-			q: 'Do my images get uploaded when I convert?',
-			a: 'No. Conversion runs entirely in your browser. Files never touch a server.'
-		},
-		{
-			q: 'Which formats can I convert between?',
-			a: 'PNG, JPEG, WebP, and AVIF (when your browser can encode AVIF). Pick a destination format below.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -84,4 +73,3 @@
 	</nav>
 </section>
 
-<ToolFaq items={faqItems} />

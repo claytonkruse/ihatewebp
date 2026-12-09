@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
 	import { Slider } from '$lib/components/ui/slider';
@@ -31,13 +30,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Can I edit corners independently?',
-			a: 'Yes. Unlink the corners to set each radius on its own.'
-		},
-		{ q: 'Does this upload anything?', a: 'No. The preview and CSS stay on your device.' }
-	];
 </script>
 
 <svelte:head>
@@ -108,4 +100,3 @@
 		></pre>
 </div>
 
-<ToolFaq items={faqItems} />

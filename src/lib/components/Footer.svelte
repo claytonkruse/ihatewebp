@@ -58,8 +58,10 @@
 						>
 					</li>
 					<li>
-						<Button variant="link" class="h-auto px-0 py-0.5 text-muted-foreground" href="/privacy/"
-							>Privacy</Button
+						<Button
+							variant="link"
+							class="h-auto px-0 py-0.5 text-muted-foreground"
+							href="/about/#privacy">Privacy</Button
 						>
 					</li>
 					<li>
@@ -101,7 +103,7 @@
 
 		<p class="text-center text-xs text-muted-foreground">
 			English-only for now. Tools run in your browser — see
-			<a class="underline underline-offset-2 hover:text-foreground" href="/privacy/">Privacy</a>.
+			<a class="underline underline-offset-2 hover:text-foreground" href="/about/#privacy">Privacy</a>.
 		</p>
 	</nav>
 </footer>

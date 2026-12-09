@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { parseHex, rgbToHex, type RGB } from '$lib/design/color';
@@ -18,13 +17,6 @@
 		return 'bg-destructive text-destructive-foreground';
 	}
 
-	const faqItems = [
-		{
-			q: 'What do AA and AAA mean?',
-			a: 'They are WCAG 2 contrast levels. AAA is stricter than AA for normal and large text.'
-		},
-		{ q: 'Are colors sent to a server?', a: 'No. Ratios are calculated locally in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -91,4 +83,3 @@
 	</ul>
 </div>
 
-<ToolFaq items={faqItems} />

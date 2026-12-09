@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { evaluateExpression, formatResult } from '$lib/utilities/calculator';
@@ -53,13 +52,6 @@
 		else append(key);
 	}
 
-	const faqItems = [
-		{
-			q: 'What operations are supported?',
-			a: 'Addition, subtraction, multiplication, division, percent, exponents, and parentheses.'
-		},
-		{ q: 'Does it send expressions anywhere?', a: 'No. Evaluation runs locally in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -107,4 +99,3 @@
 	</div>
 </div>
 
-<ToolFaq items={faqItems} />

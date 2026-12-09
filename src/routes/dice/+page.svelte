@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { rollDice } from './roll';
@@ -17,12 +16,6 @@
 		results = rollDice(n, sides);
 	}
 
-	const faqItems = [
-		{
-			q: 'Which dice are supported?',
-			a: 'd4, d6, d8, d10, d12, d20, and d100, up to 20 dice per roll.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -76,4 +69,3 @@
 	</p>
 {/if}
 
-<ToolFaq items={faqItems} />

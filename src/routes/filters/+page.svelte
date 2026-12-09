@@ -59,18 +59,7 @@
 			canvas.remove();
 		})();
 	});
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'Which filters are included?',
-			a: 'Grayscale, sepia, blur, and sharpen, plus the original for comparison.'
-		},
-		{
-			q: 'Are filtered images uploaded?',
-			a: 'No. Filters apply locally in your browser.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -80,8 +69,6 @@
 		content="Apply grayscale, sepia, blur, or sharpen in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Image Filters</h1>
@@ -123,4 +110,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

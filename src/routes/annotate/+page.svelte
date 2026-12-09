@@ -59,18 +59,7 @@
 		out = canvas.toDataURL('image/png');
 		canvas.remove();
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What can I draw?',
-			a: 'Text labels, arrows, and boxes with a color picker — useful for quick markups.'
-		},
-		{
-			q: 'Is annotation private?',
-			a: 'Yes. Drawing stays in your browser. Nothing is uploaded.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -80,8 +69,6 @@
 		content="Draw text, arrows, and boxes on an image in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Annotate Image</h1>
@@ -134,4 +121,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

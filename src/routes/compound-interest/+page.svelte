@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -32,16 +31,6 @@
 		{ id: 'daily', label: 'Daily' }
 	];
 
-	const faqItems = [
-		{
-			q: 'What inputs do I need?',
-			a: 'Principal, interest rate, compounding frequency, and time horizon.'
-		},
-		{
-			q: 'Are my numbers stored?',
-			a: 'No. Calculations stay in your browser and are not uploaded.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -113,4 +102,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

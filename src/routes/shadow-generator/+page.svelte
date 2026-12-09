@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -42,13 +41,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'What CSS does this produce?',
-			a: 'A standard box-shadow declaration you can paste into your stylesheet.'
-		},
-		{ q: 'Is this private?', a: 'Yes. No files or values are uploaded — it runs in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -116,4 +108,3 @@
 		></pre>
 </div>
 
-<ToolFaq items={faqItems} />

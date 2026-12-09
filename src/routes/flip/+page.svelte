@@ -5,20 +5,8 @@
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import Yaw from '~icons/solar/flip-horizontal-bold';
 	import Pitch from '~icons/solar/flip-vertical-bold';
-
-	const faqItems = [
-		{
-			q: 'What does flip yaw vs pitch mean?',
-			a: 'Yaw mirrors left–right. Pitch mirrors top–bottom. Both run in your browser.'
-		},
-		{
-			q: 'Are flipped images uploaded?',
-			a: 'No. Mirroring happens locally. Nothing leaves your device.'
-		}
-	];
 
 	let files: FileList | undefined = $state();
 	let src = $state('');
@@ -28,7 +16,6 @@
 		})();
 	});
 </script>
-
 
 <svelte:head>
 	<title>Flip Image - iHATEWebP</title>
@@ -70,4 +57,3 @@
 	<SaveButton dataURL={src} filename={'flip_' + files![0].name} thing="PNG" />
 {/if}
 
-<ToolFaq items={faqItems} />

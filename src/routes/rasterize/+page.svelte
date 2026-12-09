@@ -5,19 +5,7 @@
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
-
-	const faqItems = [
-		{
-			q: 'Does SVG to PNG upload my file?',
-			a: 'No. The SVG is rendered to a canvas in your browser and never leaves your device.'
-		},
-		{
-			q: 'Can I pick the PNG size?',
-			a: 'Yes. Set the vertical resolution and optionally clip the result to a squircle.'
-		}
-	];
 
 	let files: FileList | undefined = $state();
 	let bgColor = $state('#00000000');
@@ -106,4 +94,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

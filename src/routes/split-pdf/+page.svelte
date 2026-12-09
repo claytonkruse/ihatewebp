@@ -8,7 +8,6 @@
 	import { downloadBlob, downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { extractPages, getPageCount, splitIntoFiles } from '$lib/pdf/ops';
 	import { chunkPages, parsePageRanges } from '$lib/pdf/ranges';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -61,14 +60,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Can I extract a page range?',
-			a: 'Yes. Choose which pages to keep or how to split the document.'
-		},
-		{ q: 'Is the PDF uploaded?', a: 'No. Splitting happens locally in your browser.' },
-		{ q: 'What do I download?', a: 'One or more PDF files based on the split options you choose.' }
-	];
 </script>
 
 <svelte:head>
@@ -123,4 +114,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

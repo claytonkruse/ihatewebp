@@ -5,7 +5,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import { buildReceiptPdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let businessName = $state('');
 	let businessAddress = $state('');
@@ -52,14 +51,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'Do receipts upload anywhere?', a: 'No. Generation stays on your device.' },
-		{ q: 'What can I include?', a: 'Business info, items, totals, and notes for the PDF.' },
-		{
-			q: 'Is this for tax filing?',
-			a: 'It produces a simple receipt PDF; check local rules for official records.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -162,4 +153,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

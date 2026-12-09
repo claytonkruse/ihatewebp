@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeQrFromFile } from '$lib/qr/read';
@@ -28,16 +27,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Which image types work?',
-			a: 'Common browser-decodable images such as PNG, JPEG, and WebP.'
-		},
-		{
-			q: 'Does the image get uploaded?',
-			a: 'No. Decoding runs locally — the file never leaves your device.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -78,4 +67,3 @@
 	</div>
 {/if}
 
-<ToolFaq items={faqItems} />

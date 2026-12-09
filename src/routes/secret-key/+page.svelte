@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { generateSecretKey, type SecretKeyFormats } from '$lib/security/secret-key';
@@ -10,16 +9,6 @@
 		key = generateSecretKey();
 	}
 
-	const faqItems = [
-		{
-			q: 'How is the key generated?',
-			a: 'With the Web Crypto API crypto.getRandomValues for strong randomness.'
-		},
-		{
-			q: 'Do you store generated keys?',
-			a: 'No. Keys are created in your browser and never uploaded.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -52,4 +41,3 @@
 	{/each}
 </div>
 
-<ToolFaq items={faqItems} />

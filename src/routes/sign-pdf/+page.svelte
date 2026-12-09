@@ -6,7 +6,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { getPageCount, signPdf } from '$lib/pdf/ops';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -44,14 +43,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Is this a legal e-signature service?',
-			a: 'It stamps typed text onto the PDF locally. It is not a certificate-based signing platform.'
-		},
-		{ q: 'Does the PDF leave my device?', a: 'No. Signing runs entirely in your browser.' },
-		{ q: 'Can I pick the page?', a: 'Yes. Choose which page receives the signature stamp.' }
-	];
 </script>
 
 <svelte:head>
@@ -93,4 +84,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

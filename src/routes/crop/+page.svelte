@@ -68,18 +68,7 @@
 		height = rect.height;
 		out = await ImageUtils.crop(src, rect.x, rect.y, rect.width, rect.height);
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'Can I lock the crop aspect ratio?',
-			a: 'Yes. Choose free-form or common ratios like 1:1, 16:9, 4:3, and 9:16.'
-		},
-		{
-			q: 'Is cropping private?',
-			a: 'Yes. Cropping happens in your browser. Nothing is uploaded.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -89,8 +78,6 @@
 		content="Crop an image free-form or to a fixed ratio in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Crop Image</h1>
@@ -139,4 +126,3 @@
 	<SaveButton dataURL={out} filename={'crop_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'} />
 {/if}
 
-<ToolFaq items={faqItems} />

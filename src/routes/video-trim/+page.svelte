@@ -6,7 +6,6 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -66,14 +65,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Is trimming lossless?',
-			a: 'This tool re-encodes the selected range in your browser rather than cutting without re-encode.'
-		},
-		{ q: 'Can I set exact times?', a: 'Yes. Choose start and end times after the video loads.' },
-		{ q: 'Do you keep a copy?', a: 'No. Your video never leaves this tab.' }
-	];
 </script>
 
 <svelte:head>
@@ -137,4 +128,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
 
-<ToolFaq items={faqItems} />

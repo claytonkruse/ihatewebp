@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { extractContacts } from '$lib/text/extract';
 
@@ -11,10 +10,6 @@
 	);
 	let result = $derived(extractContacts(input));
 
-	const faqItems = [
-		{ q: 'Are results unique?', a: 'Yes. Duplicates are removed so you get a clean list.' },
-		{ q: 'Is pasted text uploaded?', a: 'No. Extraction runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -64,4 +59,3 @@
 	</section>
 </div>
 
-<ToolFaq items={faqItems} />

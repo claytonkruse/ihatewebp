@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { diffText, summarizeDiff } from '$lib/dev/diff';
 
@@ -11,13 +10,6 @@
 	let lines = $derived(diffText(left, right));
 	let summary = $derived(summarizeDiff(lines));
 
-	const faqItems = [
-		{
-			q: 'How is the diff shown?',
-			a: 'Changes are highlighted line by line so you can scan differences quickly.'
-		},
-		{ q: 'Is compared text uploaded?', a: 'No. Diffing runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -55,4 +47,3 @@
 		>{/each}
 </pre>
 
-<ToolFaq items={faqItems} />

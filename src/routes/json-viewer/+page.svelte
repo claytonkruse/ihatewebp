@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { buildJsonTree, parseJsonText, type JsonTreeNode } from '$lib/data/jsonTree';
@@ -33,16 +32,6 @@
 		tree = buildJsonTree(parsed.value);
 	}
 
-	const faqItems = [
-		{
-			q: 'Paste or file — which works?',
-			a: 'Both. Paste JSON or open a .json file from your device.'
-		},
-		{
-			q: 'Does JSON leave my browser?',
-			a: 'No. Parsing and tree rendering happen entirely on your device.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -94,4 +83,3 @@
 	</div>
 {/if}
 
-<ToolFaq items={faqItems} />

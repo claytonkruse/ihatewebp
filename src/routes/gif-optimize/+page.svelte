@@ -6,7 +6,6 @@
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
 	import { optimizeHints } from '$lib/gif/optimize';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	type Level = 'light' | 'medium' | 'heavy';
 
@@ -61,17 +60,6 @@
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
 
-	const faqItems = [
-		{
-			q: 'How does optimization work?',
-			a: 'It lowers color count, scale, and frame rate, then re-encodes the GIF locally.'
-		},
-		{
-			q: 'Will quality drop?',
-			a: 'Heavier presets shrink more and look softer. Start with medium and compare.'
-		},
-		{ q: 'Do you store my GIF?', a: 'No. Processing stays in your browser with nothing uploaded.' }
-	];
 </script>
 
 <svelte:head>
@@ -134,4 +122,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}
 
-<ToolFaq items={faqItems} />

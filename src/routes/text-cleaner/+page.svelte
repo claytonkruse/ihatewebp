@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
@@ -25,13 +24,6 @@
 		})
 	);
 
-	const faqItems = [
-		{
-			q: 'Can I dedupe and sort?',
-			a: 'Yes. Remove duplicates and sort lines after cleaning whitespace.'
-		},
-		{ q: 'Is text uploaded?', a: 'No. Cleaning runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -74,4 +66,3 @@
 	<CopyTextButton text={output} />
 </div>
 
-<ToolFaq items={faqItems} />

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -34,16 +33,6 @@
 		toId = f;
 	}
 
-	const faqItems = [
-		{
-			q: 'Which unit types are included?',
-			a: 'Common length, mass, temperature, volume, and related everyday units.'
-		},
-		{
-			q: 'Is conversion done online on a server?',
-			a: 'No. All math runs in your browser with nothing uploaded.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -122,4 +111,3 @@
 	</p>
 </div>
 
-<ToolFaq items={faqItems} />
