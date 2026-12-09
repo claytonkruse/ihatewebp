@@ -103,68 +103,78 @@
 <AnalyticsBeacon />
 
 <TooltipProvider>
-	<div class="flex min-h-svh flex-col px-5">
-		<header class="relative z-40 flex h-14 items-center gap-3" class:mb-4={!isHome}>
-			{#if !isHome}
-				<Wordmark href="/" class="shrink-0 text-2xl" />
-				{#if tool}
-					<span class="text-muted-foreground/50" aria-hidden="true">/</span>
-					<a
-						href={tool.href}
-						class="flex min-w-0 items-center gap-2 text-sm font-semibold"
-						aria-current="page"
-					>
-						<span
-							class="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
-							style:view-transition-name="tool-{toolSlug(tool)}"
+	<div class="px-5">
+		<!-- Header + main fill the viewport so the footer starts just below the fold on short pages. -->
+		<div class="flex min-h-svh flex-col">
+			<header class="relative z-40 flex h-14 shrink-0 items-center gap-3" class:mb-4={!isHome}>
+				{#if !isHome}
+					<Wordmark href="/" class="shrink-0 text-2xl" />
+					{#if tool}
+						<span class="text-muted-foreground/50" aria-hidden="true">/</span>
+						<a
+							href={tool.href}
+							class="flex min-w-0 items-center gap-2 text-sm font-semibold"
+							aria-current="page"
 						>
-							<tool.icon class="size-4" />
-						</span>
-						<span class="truncate">{tool.name}</span>
-					</a>
-				{/if}
-			{/if}
-
-			<nav class="ml-auto flex items-center gap-1">
-				<Button
-					variant="outline"
-					size="sm"
-					class="gap-2 bg-background/60 text-muted-foreground"
-					onclick={openCommandPalette}
-					aria-label="Search tools"
-				>
-					<SearchIcon class="size-4" />
-					<span class="hidden sm:inline">Search tools</span>
-					<kbd class="hidden rounded border px-1 text-[0.7rem] sm:inline"
-						>{isMac ? '⌘' : 'Ctrl'} K</kbd
-					>
-				</Button>
-				<Tooltip.Root>
-					<Tooltip.Trigger>
-						{#snippet child({ props })}
-							<Button
-								{...props}
-								variant="ghost"
-								size="icon"
-								onclick={toggleMode}
-								aria-label={modeLabel}
+							<span
+								class="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-primary-foreground"
+								style:view-transition-name="tool-{toolSlug(tool)}"
 							>
-								{#if mode.current === 'light'}
-									<Sun />
-								{:else}
-									<Moon />
-								{/if}
-							</Button>
-						{/snippet}
-					</Tooltip.Trigger>
-					<Tooltip.Content side="bottom" sideOffset={6}>{modeLabel}</Tooltip.Content>
-				</Tooltip.Root>
-			</nav>
-		</header>
+								<tool.icon class="size-4" />
+							</span>
+							<span class="truncate">{tool.name}</span>
+						</a>
+					{/if}
+				{/if}
 
-		<main class="flex-1 text-center" id="main">
-			{@render children()}
-		</main>
+				<nav class="ml-auto flex items-center gap-1">
+					<Button
+						variant="outline"
+						size="sm"
+						class="gap-2 bg-background/60 text-muted-foreground"
+						onclick={openCommandPalette}
+						aria-label="Search tools"
+					>
+						<SearchIcon class="size-4" />
+						<span class="hidden sm:inline">Search tools</span>
+						<kbd class="hidden rounded border px-1 text-[0.7rem] sm:inline"
+							>{isMac ? '⌘' : 'Ctrl'} K</kbd
+						>
+					</Button>
+					<Tooltip.Root>
+						<Tooltip.Trigger>
+							{#snippet child({ props })}
+								<Button
+									{...props}
+									variant="ghost"
+									size="icon"
+									onclick={toggleMode}
+									aria-label={modeLabel}
+								>
+									{#if mode.current === 'light'}
+										<Sun />
+									{:else}
+										<Moon />
+									{/if}
+								</Button>
+							{/snippet}
+						</Tooltip.Trigger>
+						<Tooltip.Content side="bottom" sideOffset={6}>{modeLabel}</Tooltip.Content>
+					</Tooltip.Root>
+				</nav>
+			</header>
+
+			<main class="flex flex-1 flex-col text-center" id="main">
+				<!--
+					flex-1 fills the viewport under the header on short pages so the footer
+					starts just below the fold. Bottom padding adds breathing room before
+					the footer when page content is already long enough to scroll.
+				-->
+				<div class="flex-1 pb-24 sm:pb-32">
+					{@render children()}
+				</div>
+			</main>
+		</div>
 
 		<Footer />
 	</div>
