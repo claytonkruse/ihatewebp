@@ -32,7 +32,7 @@
 				kind === 'bmp' ? encodeBmp(imageData) : kind === 'tiff' ? encodeTiff(imageData) : encodeTga(imageData);
 			const mime =
 				kind === 'bmp' ? 'image/bmp' : kind === 'tiff' ? 'image/tiff' : 'image/x-targa';
-			const blob = new Blob([buffer], { type: mime });
+			const blob = new Blob([new Uint8Array(buffer)], { type: mime });
 			const name = files[0].name.replace(/\.[^.]+$/, '') + '.' + kind;
 			ImageUtils.save(URL.createObjectURL(blob), name);
 			canvas.remove();

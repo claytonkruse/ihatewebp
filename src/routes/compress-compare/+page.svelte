@@ -62,13 +62,14 @@
 				<figcaption class="mt-2 font-bold">
 					JPEG q={v.quality} · {v.size}
 				</figcaption>
-				<br />
+			</figure>
+			<div class="text-center">
 				<SaveButton
 					dataURL={v.dataURL}
 					thing={`q${v.quality}`}
 					filename={`compare_q${v.quality}_` + files![0].name.replace(/\.[^.]+$/, '') + '.jpg'}
 				/>
-			</figure>
+			</div>
 		{/each}
 	</div>
 {/if}
