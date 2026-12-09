@@ -281,6 +281,56 @@ pnpm preview   # sanity-check the build locally
 - [x] Image metadata remover
 - [x] Dice roller
 
+### From jellykit.site
+
+- [ ] "Drop anything" box on the home page that routes any file to a matching tool
+- [ ] Photo editor (crop, adjust, filter, annotate)
+- [ ] Image cropper
+- [ ] Standalone image resizer and batch resize
+- [ ] Image optimizer with WebP output
+- [ ] Screenshot framing
+- [ ] Audio trimmer, volume, fade, waveform, and extract audio from video
+- [ ] Video trim, crop, thumbnails, and video to GIF
+- [ ] GIF frame extractor
+- [ ] Text redactor (emails, phone numbers, card numbers)
+- [ ] Secret key generator (256-bit, hex and Base64)
+- [ ] JWT token inspector
+- [ ] File type detection by contents, not extension
+- [ ] Regex tester, diff checker, hash generator, UUID and Nano ID generators
+- [ ] Base64, URL, and HTML encoders; JSON, YAML, and SQL formatters
+- [ ] Markdown editor with live preview
+- [ ] Text cleaner, word counter, and extract URLs or emails
+- [ ] Color picker (HEX, RGB, HSL, OKLCH), gradient, shadow, and border-radius generators
+- [ ] Contrast checker (WCAG) and palette generator
+- [ ] PDF tools: merge, split, compress, sign, watermark, protect, PDF to image or text
+- [ ] CSV and JSON viewers and cleaners with charts
+- [ ] Invoice and receipt generators, expense report
+- [ ] Calculator, unit converters, QR code generator, compound interest
+
+### From imgops.com
+
+- [ ] Reverse image search links (Google, TinEye, and specialist engines)
+- [ ] Find a larger version of an image
+- [ ] Upscaling (needs an in-browser model, since a server is not an option)
+- [ ] Error level analysis for spotting edited JPEGs and PNGs
+- [ ] Annotation with text, arrows, and boxes
+- [ ] GIF crop, optimize, and split
+- [ ] ASCII art from an image
+- [ ] Font identification
+- [ ] OCR (text from images)
+- [ ] QR code decoding
+- [ ] Color palette extraction
+- [ ] Side-by-side comparison of compression levels
+- [ ] More conversion formats (BMP, TIFF, TGA)
+
+### From vid-crush.com
+
+- [ ] Compress video to a target file size (bitrate calculated from duration)
+- [ ] Platform presets (Discord, Telegram, WhatsApp, Gmail, and others)
+- [ ] MP4 output option, since some platforms reject WebM
+- [ ] Light, medium, and maximum compression levels
+- [ ] Video format conversion (MOV, AVI, MKV, WebM, and others)
+
 ---
 
 Made by [Clayton Kruse](https://claytonkruse.com/).
