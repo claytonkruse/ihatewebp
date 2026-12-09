@@ -19,7 +19,6 @@ module.exports = {
     "/compress-pdf/",
     "/compress/",
     "/contrast-checker/",
-    "/contributing/",
     "/convert/",
     "/convert/avif/",
     "/convert/jpeg/",
