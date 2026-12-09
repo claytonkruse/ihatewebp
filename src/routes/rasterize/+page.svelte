@@ -5,10 +5,10 @@
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Does SVG to PNG upload my file?',
 			a: 'No. The SVG is rendered to a canvas in your browser and never leaves your device.'
@@ -59,6 +59,8 @@
 	<p class:hidden={files?.length}>
 		Rasterize an SVG into a PNG at the size you need — all in your browser.
 	</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -104,4 +106,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="convert" currentHref="/rasterize/" {faqs} />
+<ToolFaq items={faqItems} />

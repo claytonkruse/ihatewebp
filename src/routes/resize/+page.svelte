@@ -62,9 +62,9 @@
 		height = size.height;
 		out = await ImageUtils.resize(src, size.width, size.height, fmt);
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Can I resize by percent?',
 			a: 'Yes. Switch between pixels and percent, and optionally keep the aspect ratio.'
@@ -89,6 +89,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Resize Image</h1>
 	<p>Set width and height in pixels or percent without uploading your file.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
@@ -180,4 +182,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/resize/" {faqs} />
+<ToolFaq items={faqItems} />

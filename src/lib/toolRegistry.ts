@@ -1,7 +1,6 @@
 /** Every tool on the site, in the order the home page lists them. */
 
 import type { Component } from 'svelte';
-import { relatedToolsFromList } from './relatedTools';
 
 import ArrowLeftRight from '@lucide/svelte/icons/arrow-left-right';
 import AudioLines from '@lucide/svelte/icons/audio-lines';
@@ -790,10 +789,6 @@ export const TOOLS: Tool[] = [
 	}
 ];
 
-/** Same-category tools for on-page “Related tools” blocks. */
-export function relatedTools(category: CategoryId, currentHref: string, limit = 6): Tool[] {
-	return relatedToolsFromList(TOOLS, category, currentHref, limit);
-}
 
 /** A stable slug for view-transition names. */
 export function toolSlug(tool: Tool): string {

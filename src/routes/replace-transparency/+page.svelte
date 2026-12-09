@@ -4,9 +4,9 @@
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Why export JPEG after flattening?',
 			a: 'JPEG has no alpha channel, so transparency must be replaced with a solid color first.'
@@ -75,4 +75,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/replace-transparency/" {faqs} />
+<ToolFaq items={faqItems} />

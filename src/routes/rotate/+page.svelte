@@ -26,9 +26,9 @@
 	}
 
 	import RotateIcon from '~icons/tabler/rotate-clockwise-2';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Can I rotate by arbitrary angles?',
 			a: 'This tool rotates in 90° steps (90, 180, or 270). Processing stays in your browser.'
@@ -77,4 +77,4 @@
 	<SaveButton dataURL={src} filename={'rotated_' + files![0].name.split('.')[0] + '.png'} />
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/rotate/" {faqs} />
+<ToolFaq items={faqItems} />

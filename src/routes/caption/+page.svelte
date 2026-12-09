@@ -28,9 +28,9 @@
 			onclick: () => (style = s)
 		};
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What caption styles are available?',
 			a: 'A Polaroid-style frame under the photo, or a caption bar along the bottom edge.'
@@ -86,4 +86,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/caption/" {faqs} />
+<ToolFaq items={faqItems} />

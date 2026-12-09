@@ -4,10 +4,10 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { buildIco, buildManifest, dataURLToBytes } from './pack';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What is in the favicon pack?',
 			a: 'A multi-size favicon.ico, PNG icons for browsers, Apple, and Android, plus a site.webmanifest — downloaded as a ZIP.'
@@ -82,6 +82,8 @@
 	<p class:hidden={files?.length}>
 		Turn one image into a website icon pack. It is cropped to a square from the center.
 	</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -107,4 +109,4 @@
 	<SaveButton label="Save Icon Pack" busy={working} busyLabel="Creating..." onsave={savePack} />
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/favicon/" {faqs} />
+<ToolFaq items={faqItems} />

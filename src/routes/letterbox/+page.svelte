@@ -54,9 +54,9 @@
 		if (!files) return;
 		originalSrc = await ImageUtils.readDataURL(files[0]);
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What is letterboxing?',
 			a: 'Adding bars so an image fits a target aspect ratio without cropping the content.'
@@ -84,6 +84,8 @@
 		>
 		or <a href="https://en.wikipedia.org/wiki/Pillarbox">pillarboxing</a> (adding black bars).
 	</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -160,4 +162,4 @@
 	<SaveButton dataURL={src} filename={'letterbox_' + files![0].name.split('.')[0] + '.png'} />
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/letterbox/" {faqs} />
+<ToolFaq items={faqItems} />

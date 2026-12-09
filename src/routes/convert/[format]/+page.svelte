@@ -7,13 +7,12 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { onMount } from 'svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 
 	let { data }: { data: PageData } = $props();
 	let { name: format, aliases = [], ext = format.toLowerCase() } = data.format;
-	const formatPath = $derived(`/convert/${format.toLowerCase()}/`);
-	const faqs = $derived([
+	const faqItems = $derived([
 		{
 			q: `Is converting to ${format} private?`,
 			a: 'Yes. Images are converted in your browser and are never uploaded.'
@@ -130,7 +129,9 @@
 			Turn common image formats into {format}{#each aliases as alias}/{alias}{/each} without
 			uploading a file.
 		</p>
-	</hgroup>
+	
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
+</hgroup>
 	<br />
 	<form method="GET" action="/no-js/" onsubmit={handleSubmit}>
 		<input type="hidden" name="from" value={page.url.href} />
@@ -178,6 +179,4 @@
 	<Button onclick={reset}>Convert More</Button>
 {/if}
 
-{#if !submitted}
-	<ToolSeoExtras category="convert" currentHref={formatPath} {faqs} />
-{/if}
+<ToolFaq items={faqItems} />

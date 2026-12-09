@@ -42,9 +42,9 @@
 			working = false;
 		}
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'How do I get the results?',
 			a: 'Every resized image is packed into one ZIP download when you finish.'
@@ -69,6 +69,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Batch Resize Images</h1>
 	<p>Resize a whole set of images to one size and download them as a ZIP.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" multiple preview bind:files />
@@ -103,4 +105,4 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/batch-resize/" {faqs} />
+<ToolFaq items={faqItems} />

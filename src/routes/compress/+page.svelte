@@ -82,9 +82,9 @@
 			onclick: () => (newFmt = fmt)
 		};
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Will compressing shrink quality?',
 			a: 'You choose format and resolution (or a platform size preset). Fitting under a limit may reduce dimensions or JPEG/WebP quality.'
@@ -109,6 +109,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Compress Image</h1>
 	<p>Is your picture too large to send? Compress it quickly without uploading.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
@@ -192,4 +194,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/compress/" {faqs} />
+<ToolFaq items={faqItems} />

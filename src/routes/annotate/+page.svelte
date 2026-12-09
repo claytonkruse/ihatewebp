@@ -59,9 +59,9 @@
 		out = canvas.toDataURL('image/png');
 		canvas.remove();
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What can I draw?',
 			a: 'Text labels, arrows, and boxes with a color picker — useful for quick markups.'
@@ -134,4 +134,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/annotate/" {faqs} />
+<ToolFaq items={faqItems} />

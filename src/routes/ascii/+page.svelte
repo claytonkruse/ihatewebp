@@ -42,9 +42,9 @@
 		copied = true;
 		setTimeout(() => (copied = false), 1500);
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Can I change detail?',
 			a: 'Yes. Adjust the column count to make denser or coarser ASCII art.'
@@ -69,6 +69,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">ASCII Art from Image</h1>
 	<p>Convert a photo into text art you can copy — processed only on your device.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
@@ -95,4 +97,4 @@
 	<Button onclick={copy}>{copied ? 'Copied' : 'Copy ASCII'}</Button>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/ascii/" {faqs} />
+<ToolFaq items={faqItems} />

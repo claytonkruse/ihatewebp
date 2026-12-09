@@ -63,9 +63,9 @@
 			canvas.remove();
 		})();
 	});
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What can I customize?',
 			a: 'Padding, corner radius, drop shadow, and background color around the screenshot.'
@@ -90,6 +90,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Screenshot Framer</h1>
 	<p>Place a screenshot on a background with padding, rounded corners, and a shadow.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
@@ -117,4 +119,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/screenshot-frame/" {faqs} />
+<ToolFaq items={faqItems} />

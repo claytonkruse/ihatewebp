@@ -33,9 +33,9 @@
 			canvas.remove();
 		})();
 	});
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What qualities are compared?',
 			a: 'The same image is encoded as JPEG at several quality levels so you can compare size and look.'
@@ -85,4 +85,4 @@
 	</div>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/compress-compare/" {faqs} />
+<ToolFaq items={faqItems} />

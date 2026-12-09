@@ -30,9 +30,9 @@
 			onclick: () => (shape = s)
 		};
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What shapes can I make?',
 			a: 'Rounded corners with a radius slider, or a hard squircle or circle crop. Output is PNG with transparency.'
@@ -57,6 +57,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Round Image Corners</h1>
 	<p>Round corners or crop to a squircle or circle. The result is a PNG with transparent corners.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files {onchange}>
@@ -94,4 +96,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/round/" {faqs} />
+<ToolFaq items={faqItems} />

@@ -42,9 +42,9 @@
 			canvas.remove();
 		})();
 	});
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What can I adjust?',
 			a: 'Brightness, contrast, and saturation with live preview.'
@@ -69,6 +69,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Adjust Image</h1>
 	<p>Tune brightness, contrast, and saturation without uploading your photo.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
@@ -104,4 +106,4 @@
 	/>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/adjust/" {faqs} />
+<ToolFaq items={faqItems} />

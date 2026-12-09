@@ -68,9 +68,9 @@
 		height = rect.height;
 		out = await ImageUtils.crop(src, rect.x, rect.y, rect.width, rect.height);
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Can I lock the crop aspect ratio?',
 			a: 'Yes. Choose free-form or common ratios like 1:1, 16:9, 4:3, and 9:16.'
@@ -139,4 +139,4 @@
 	<SaveButton dataURL={out} filename={'crop_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'} />
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/crop/" {faqs} />
+<ToolFaq items={faqItems} />

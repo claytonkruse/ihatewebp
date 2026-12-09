@@ -29,9 +29,9 @@
 		await navigator.clipboard.writeText(hex);
 		copied = hex;
 	}
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'How are colors chosen?',
 			a: 'Dominant colors are sampled from the image so you can copy hex values for design work.'
@@ -92,4 +92,4 @@
 	</Button>
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/palette/" {faqs} />
+<ToolFaq items={faqItems} />

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { formats } from './formats';
 	import { Button } from '$lib/components/ui/button';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	type SC = {
 		name: string;
@@ -27,7 +27,7 @@
 	}
 	scs = scs.sort((a, b) => a.name.localeCompare(b.name)); // sort alphabetically
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'Do my images get uploaded when I convert?',
 			a: 'No. Conversion runs entirely in your browser. Files never touch a server.'
@@ -52,6 +52,8 @@
 	<p class="text-muted-foreground">
 		Pick a destination format and convert common image types without uploading anything.
 	</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <nav>
@@ -82,4 +84,4 @@
 	</nav>
 </section>
 
-<ToolSeoExtras category="convert" currentHref="/convert/" {faqs} />
+<ToolFaq items={faqItems} />

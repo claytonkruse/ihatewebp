@@ -5,11 +5,11 @@
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import Yaw from '~icons/solar/flip-horizontal-bold';
 	import Pitch from '~icons/solar/flip-vertical-bold';
 
-	const faqs = [
+	const faqItems = [
 		{
 			q: 'What does flip yaw vs pitch mean?',
 			a: 'Yaw mirrors left–right. Pitch mirrors top–bottom. Both run in your browser.'
@@ -41,6 +41,8 @@
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Flip Image</h1>
 	<p>Flip left–right or top–bottom without uploading your photo.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -68,4 +70,4 @@
 	<SaveButton dataURL={src} filename={'flip_' + files![0].name} thing="PNG" />
 {/if}
 
-<ToolSeoExtras category="edit" currentHref="/flip/" {faqs} />
+<ToolFaq items={faqItems} />
