@@ -1,6 +1,12 @@
-import { indexablePaths, SITE_URL } from '$lib/site';
+import { SITE_URL } from '$lib/site';
+import { collectIndexablePaths } from '$lib/seoPaths';
+import { TOOLS } from '$lib/toolRegistry';
 
 export const prerender = true;
+
+function indexablePaths(): string[] {
+	return collectIndexablePaths(TOOLS.map((tool) => tool.href));
+}
 
 function escapeXml(value: string): string {
 	return value

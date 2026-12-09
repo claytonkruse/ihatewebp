@@ -1,5 +1,7 @@
 <script lang="ts">
 	import Wordmark from '$lib/components/Wordmark.svelte';
+	import Seo from '$lib/components/Seo.svelte';
+	import { ABOUT_FAQS, faqPageJsonLd } from '$lib/jsonLd';
 	import { TOOLS } from '$lib/toolRegistry';
 	import CloudOff from '@lucide/svelte/icons/cloud-off';
 	import UserX from '@lucide/svelte/icons/user-x';
@@ -13,13 +15,11 @@
 	];
 </script>
 
-<svelte:head>
-	<title>About iHATEWebP</title>
-	<meta
-		name="description"
-		content="Why iHATEWebP exists, how it keeps your files private, and answers to common questions."
-	/>
-</svelte:head>
+<Seo
+	title="About iHATEWebP"
+	description="Why iHATEWebP exists, how it keeps your files private, and answers to common questions."
+	jsonLd={faqPageJsonLd()}
+/>
 
 <div class="mx-auto max-w-3xl">
 	<hgroup class="mt-6 mb-10">
@@ -47,54 +47,19 @@
 	<section class="mt-14 text-left">
 		<h2 class="mb-4 text-center text-sm font-bold tracking-wider uppercase">FAQ</h2>
 		<div class="divide-y overflow-hidden rounded-xl border bg-card/60 backdrop-blur-sm">
-			<details class="group" open>
-				<summary
-					class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
-				>
-					Do you really hate WebP?
-					<ChevronDown
-						class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-					/>
-				</summary>
-				<p class="px-5 pb-5 text-muted-foreground">
-					No. I just know a lot of people who exasperatedly say they do out of frustration when
-					software does not support WebP. As a web developer, I am actually quite fond of WebP, as
-					the compression is a fantastic upgrade from PNG.
-				</p>
-			</details>
-			<details class="group">
-				<summary
-					class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
-				>
-					Do you store my uploaded files?
-					<ChevronDown
-						class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-					/>
-				</summary>
-				<p class="px-5 pb-5 text-muted-foreground">
-					No. Your files are not even uploaded. All processing is done client-side in the browser.
-					None of your files ever touch my servers.
-				</p>
-			</details>
-			<details class="group">
-				<summary
-					class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
-				>
-					Can I send users of my app here to prepare files before uploading them to my app?
-					<ChevronDown
-						class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-					/>
-				</summary>
-				<p class="px-5 pb-5 text-muted-foreground">Yes.</p>
-			</details>
-			<!-- <details>
-				<summary>Can I use this in a commercial or professional setting?</summary>
-				<p>Yes.</p>
-			</details> -->
-			<!-- <details>
-				<summary>How do I contribute?</summary>
-				<p>Visit the <a href="/contributing/">contributing</a> page for more information.</p>
-			</details> -->
+			{#each ABOUT_FAQS as faq, index (faq.question)}
+				<details class="group" open={index === 0}>
+					<summary
+						class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold hover:bg-muted/50 [&::-webkit-details-marker]:hidden"
+					>
+						{faq.question}
+						<ChevronDown
+							class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
+						/>
+					</summary>
+					<p class="px-5 pb-5 text-muted-foreground">{faq.answer}</p>
+				</details>
+			{/each}
 		</div>
 	</section>
 </div>
