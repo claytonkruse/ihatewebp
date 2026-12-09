@@ -13,16 +13,29 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
+	html {
+		/* Shows in the overscroll area when the page bounces, so it matches the page. */
+		background-color: var(--background);
+	}
 	body {
-		@apply bg-background text-foreground;
-		/* A red glow behind the header over a faint dot grid. */
-		background-image:
-			radial-gradient(ellipse 60% 40% at 50% -5%, var(--glow), transparent 70%),
-			radial-gradient(var(--dots) 1px, transparent 1px);
-		background-size:
-			100% 100%,
-			22px 22px;
+		/* No background colour here: html carries it, so the glow layer below can show through. */
+		@apply text-foreground;
+		/* A faint dot grid. The red glow is its own layer, below. */
+		background-image: radial-gradient(var(--dots) 1px, transparent 1px);
+		background-size: 22px 22px;
 		background-attachment: fixed;
+	}
+	/* The red glow sits on a fixed layer that starts above the top of the screen, so its edge never shows
+	   when the page is pulled down. It fades out fully before reaching that edge. */
+	body::before {
+		content: '';
+		position: fixed;
+		inset: -40vh 0 auto;
+		height: 90vh;
+		/* Same size and position on screen as the original glow: centred just above the top of the screen. */
+		background: radial-gradient(ellipse 60% 44% at 50% 39%, var(--glow), transparent 70%);
+		pointer-events: none;
+		z-index: -1;
 	}
 	html {
 		@apply font-sans;
