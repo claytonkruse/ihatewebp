@@ -16,7 +16,7 @@ export type PublicAnalyticsDay = {
 export type PublicAnalyticsStats = {
 	configured: boolean;
 	durable: boolean;
-	mode: 'redis' | 'memory' | 'unconfigured';
+	mode: 'remote' | 'redis' | 'memory' | 'unconfigured';
 	pageviews: number;
 	toolViews: number;
 	period: string;
@@ -92,7 +92,10 @@ export function normalizePublicAnalyticsStats(raw: unknown): PublicAnalyticsStat
 		: [];
 
 	const mode =
-		data.mode === 'redis' || data.mode === 'memory' || data.mode === 'unconfigured'
+		data.mode === 'remote' ||
+		data.mode === 'redis' ||
+		data.mode === 'memory' ||
+		data.mode === 'unconfigured'
 			? data.mode
 			: 'unconfigured';
 

@@ -93,8 +93,10 @@
 			<h2 class="text-lg font-semibold text-foreground">Live numbers</h2>
 			{#if loadState === 'ready'}
 				<p class="text-xs text-muted-foreground">
-					{#if stats.durable}
-						Durable first-party store
+					{#if stats.mode === 'remote'}
+						Durable HTTPS counter store
+					{:else if stats.mode === 'redis'}
+						Durable Redis store
 					{:else}
 						In-memory / non-durable store
 					{/if}
@@ -138,10 +140,11 @@
 		{#if loadState === 'ready' && !stats.durable}
 			<p class="mt-4 text-sm text-muted-foreground">
 				Counters are running in-process only right now (fine for local dev). For durable public
-				stats on Vercel, set
-				<code class="text-foreground">ANALYTICS_UPSTASH_REDIS_REST_URL</code> and
-				<code class="text-foreground">ANALYTICS_UPSTASH_REDIS_REST_TOKEN</code>
-				to an Upstash Redis REST database that stores integer aggregates only, then redeploy.
+				stats, set
+				<code class="text-foreground">ANALYTICS_STORE_URL</code> and
+				<code class="text-foreground">ANALYTICS_STORE_TOKEN</code>
+				to a first-party HTTPS counter service (see
+				<code class="text-foreground">docs/analytics-store.md</code>), then redeploy.
 			</p>
 		{/if}
 	</section>
@@ -238,7 +241,8 @@
 		<p class="text-sm">
 			Why not pure static hosting? Shared counters need a writeable store. This site keeps tool pages
 			prerendered, and runs small Vercel serverless routes for collect/read. Durable production stats
-			use Upstash Redis REST as an aggregate key-value store—not a third-party analytics product.
+			POST/GET a first-party HTTPS counter service (aggregates only)—not a third-party analytics
+			product.
 		</p>
 	</section>
 </div>

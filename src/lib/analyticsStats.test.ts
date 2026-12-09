@@ -9,7 +9,7 @@ describe('analyticsStats', () => {
 		const stats = normalizePublicAnalyticsStats({
 			configured: true,
 			durable: true,
-			mode: 'redis',
+			mode: 'remote',
 			pageviews: 1200,
 			toolViews: 800,
 			period: 'all time',

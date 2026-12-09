@@ -353,7 +353,7 @@ pnpm build
 pnpm preview   # sanity-check the build locally
 ```
 
-For durable public counters, set `ANALYTICS_UPSTASH_REDIS_REST_URL` and `ANALYTICS_UPSTASH_REDIS_REST_TOKEN` in the Vercel project (see `.env.example`). Without them, counters work in-memory during local `vite dev` only.
+For durable public counters, set `ANALYTICS_STORE_URL` and `ANALYTICS_STORE_TOKEN` in the Vercel project to a first-party HTTPS counter service (API contract in [`docs/analytics-store.md`](docs/analytics-store.md)). Upstash Redis REST remains an optional fallback. Without a durable backend, counters work in-memory during local `vite dev` only.
 
 ---
 

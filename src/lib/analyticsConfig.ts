@@ -2,10 +2,16 @@
  * First-party public analytics configuration.
  *
  * Counters are owned by this app (pageviews + tool-page views). Aggregates only —
- * no visitor IDs, cookies, or fingerprints. Durable storage needs a small Redis
- * REST backend (Upstash) because a pure static host cannot share writeable state.
+ * no visitor IDs, cookies, or fingerprints.
+ *
+ * Durable storage (preferred): a small first-party HTTPS counter service
+ * (e.g. on Clayton's VPS) that the Vercel app POSTs/GETs with a shared token.
  *
  * Server env (Vercel / hosting secrets — never PUBLIC_):
+ * - ANALYTICS_STORE_URL — https base URL of the counter service
+ * - ANALYTICS_STORE_TOKEN — bearer token for that service
+ *
+ * Optional fallback (not required):
  * - ANALYTICS_UPSTASH_REDIS_REST_URL
  * - ANALYTICS_UPSTASH_REDIS_REST_TOKEN
  *
@@ -27,18 +33,46 @@ export function resolveAnalyticsPublicConfig(env: {
 	return { collectEnabled };
 }
 
-/** True when Redis REST credentials are present (server-only). */
-export function hasAnalyticsStoreEnv(env: {
+/** Absolute https URL, or empty if invalid. */
+export function normalizeHttpsBaseUrl(raw: string | undefined): string {
+	const url = raw?.trim() ?? '';
+	if (!url) return '';
+	try {
+		const parsed = new URL(url);
+		if (parsed.protocol !== 'https:') return '';
+		// Drop trailing slash for stable joins.
+		return parsed.toString().replace(/\/$/, '');
+	} catch {
+		return '';
+	}
+}
+
+/** Preferred durable store: generic HTTPS counter API. */
+export function hasRemoteAnalyticsStoreEnv(env: {
+	ANALYTICS_STORE_URL?: string;
+	ANALYTICS_STORE_TOKEN?: string;
+}): boolean {
+	const url = normalizeHttpsBaseUrl(env.ANALYTICS_STORE_URL);
+	const token = env.ANALYTICS_STORE_TOKEN?.trim() ?? '';
+	return url.length > 0 && token.length > 0;
+}
+
+/** Optional Upstash Redis REST fallback. */
+export function hasUpstashAnalyticsStoreEnv(env: {
 	ANALYTICS_UPSTASH_REDIS_REST_URL?: string;
 	ANALYTICS_UPSTASH_REDIS_REST_TOKEN?: string;
 }): boolean {
-	const url = env.ANALYTICS_UPSTASH_REDIS_REST_URL?.trim() ?? '';
+	const url = normalizeHttpsBaseUrl(env.ANALYTICS_UPSTASH_REDIS_REST_URL);
 	const token = env.ANALYTICS_UPSTASH_REDIS_REST_TOKEN?.trim() ?? '';
-	if (!url || !token) return false;
-	try {
-		const parsed = new URL(url);
-		return parsed.protocol === 'https:';
-	} catch {
-		return false;
-	}
+	return url.length > 0 && token.length > 0;
+}
+
+/** True when any durable backend credentials are present. */
+export function hasAnalyticsStoreEnv(env: {
+	ANALYTICS_STORE_URL?: string;
+	ANALYTICS_STORE_TOKEN?: string;
+	ANALYTICS_UPSTASH_REDIS_REST_URL?: string;
+	ANALYTICS_UPSTASH_REDIS_REST_TOKEN?: string;
+}): boolean {
+	return hasRemoteAnalyticsStoreEnv(env) || hasUpstashAnalyticsStoreEnv(env);
 }
