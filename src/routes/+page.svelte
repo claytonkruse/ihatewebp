@@ -128,9 +128,11 @@
 <div class="mx-auto flex w-full max-w-5xl flex-col">
 	<hgroup class="mt-6 mb-8 text-center sm:mt-10">
 		<h1 class="text-6xl sm:text-7xl"><Wordmark playOnLoad /></h1>
-		<p class="mt-8 text-lg text-balance text-muted-foreground">
-			The file-format grudge toolbox. <span class="text-foreground"
-				>Nothing leaves your browser.</span
+		<p class="mt-8 text-lg text-balance">
+			<a
+				href="/about/"
+				class="cursor-help text-muted-foreground"
+				>Free file tools that run in your browser. No uploads, no sign-ups.</a
 			>
 		</p>
 	</hgroup>
