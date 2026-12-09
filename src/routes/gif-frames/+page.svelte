@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { untrack } from 'svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -7,7 +8,6 @@
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { frameToPngBlob } from '$lib/gif/frames-to-png';
 	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -91,10 +91,12 @@
 	<br />
 	<img src={sourceURL} alt="GIF preview" class="checkerboard m-auto max-h-64" />
 	<br />
-	<Button class="gap-1" disabled={working} onclick={extract}>
-		<Save />
-		{working ? 'Extracting...' : 'Extract Frames as ZIP'}
-	</Button>
+	<SaveButton
+		label="Extract Frames as ZIP"
+		busy={working}
+		busyLabel="Extracting..."
+		onsave={extract}
+	/>
 
 	{#if working}
 		<Progress class="mt-2" value={progress} max={1} />

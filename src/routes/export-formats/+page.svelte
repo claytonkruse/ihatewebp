@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import { Button } from '$lib/components/ui/button';
@@ -6,7 +7,6 @@
 	import { encodeBmp } from '$lib/formats/bmp';
 	import { encodeTga } from '$lib/formats/tga';
 	import { encodeTiff } from '$lib/formats/tiff';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let src = $state('');
@@ -29,9 +29,12 @@
 			const { canvas, ctx } = await ImageUtils.toCanvas(src);
 			const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 			const buffer =
-				kind === 'bmp' ? encodeBmp(imageData) : kind === 'tiff' ? encodeTiff(imageData) : encodeTga(imageData);
-			const mime =
-				kind === 'bmp' ? 'image/bmp' : kind === 'tiff' ? 'image/tiff' : 'image/x-targa';
+				kind === 'bmp'
+					? encodeBmp(imageData)
+					: kind === 'tiff'
+						? encodeTiff(imageData)
+						: encodeTga(imageData);
+			const mime = kind === 'bmp' ? 'image/bmp' : kind === 'tiff' ? 'image/tiff' : 'image/x-targa';
 			const blob = new Blob([new Uint8Array(buffer)], { type: mime });
 			const name = files[0].name.replace(/\.[^.]+$/, '') + '.' + kind;
 			ImageUtils.save(URL.createObjectURL(blob), name);
@@ -66,9 +69,9 @@
 {#if src}
 	<br />
 	<div class="flex flex-wrap justify-center gap-1">
-		<Button class="gap-1" onclick={() => exportAs('bmp')}><Save /> BMP</Button>
-		<Button class="gap-1" onclick={() => exportAs('tiff')}><Save /> TIFF</Button>
-		<Button class="gap-1" onclick={() => exportAs('tga')}><Save /> TGA</Button>
+		<SaveButton label="Save BMP" onsave={() => exportAs('bmp')} />
+		<SaveButton label="Save TIFF" onsave={() => exportAs('tiff')} />
+		<SaveButton label="Save TGA" onsave={() => exportAs('tga')} />
 	</div>
 {/if}
 

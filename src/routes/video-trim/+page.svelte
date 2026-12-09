@@ -1,10 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
-	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 
@@ -69,16 +68,15 @@
 
 <svelte:head>
 	<title>Video Trimmer - iHATEWebP</title>
-	<meta
-		name="description"
-		content="Keep only part of a video. Free, private, and no uploads."
-	/>
+	<meta name="description" content="Keep only part of a video. Free, private, and no uploads." />
 	<meta name="keywords" content="video trimmer,trim video,cut video,clip video" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Video Trimmer</h1>
-	<p class:hidden={files?.length}>Keep only a slice of a video. Re-encoding happens on your device.</p>
+	<p class:hidden={files?.length}>
+		Keep only a slice of a video. Re-encoding happens on your device.
+	</p>
 </hgroup>
 
 <br />
@@ -123,10 +121,5 @@
 	<video src={result.url} controls class="m-auto max-h-64"></video>
 	<p>{formatMegabytes(result.size)}</p>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(result!.url, result!.name)}
-	>
-		<Save /> Save Video
-	</Button>
+	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}

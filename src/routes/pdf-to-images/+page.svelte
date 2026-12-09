@@ -1,11 +1,11 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBlob, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToImages } from '$lib/pdf/render';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let scale = $state('2');
@@ -34,10 +34,7 @@
 			} else {
 				const writer = new zip.ZipWriter(new zip.BlobWriter('application/zip'));
 				for (const image of images) {
-					await writer.add(
-						`${base}-page-${image.page}.png`,
-						new zip.BlobReader(image.blob)
-					);
+					await writer.add(`${base}-page-${image.page}.png`, new zip.BlobReader(image.blob));
 				}
 				downloadBlob(await writer.close(), `${base}-pages.zip`);
 			}
@@ -86,10 +83,7 @@
 	</div>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Rendering...' : 'Save PNGs'}
-	</Button>
+	<SaveButton label="Save PNGs" busy={working} busyLabel="Rendering..." onsave={run} />
 {/if}
 
 {#if previews.length}

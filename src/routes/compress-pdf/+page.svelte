@@ -1,9 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { compressPdf } from '$lib/pdf/ops';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -55,10 +55,7 @@
 
 {#if files?.length}
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Compressing...' : 'Save Compressed PDF'}
-	</Button>
+	<SaveButton label="Save Compressed PDF" busy={working} busyLabel="Compressing..." onsave={run} />
 {/if}
 
 {#if summary}

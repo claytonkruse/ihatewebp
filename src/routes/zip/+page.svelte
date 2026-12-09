@@ -1,9 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -47,14 +47,7 @@
 
 {#if files?.length}
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		disabled={working}
-		onclick={createArchive}
-	>
-		<Save />
-		{working ? 'Creating...' : 'Save ZIP'}
-	</Button>
+	<SaveButton label="Save ZIP" busy={working} busyLabel="Creating..." onsave={createArchive} />
 {/if}
 
 {#if error}

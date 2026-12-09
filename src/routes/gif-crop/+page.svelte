@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
@@ -6,8 +7,6 @@
 	import { cropGifFrames } from '$lib/gif/crop';
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
-	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -91,7 +90,9 @@
 
 <hgroup>
 	<h1 class="text-3xl font-bold">GIF Cropper</h1>
-	<p class:hidden={files?.length}>Crop every frame of a GIF to the same rectangle. Nothing is uploaded.</p>
+	<p class:hidden={files?.length}>
+		Crop every frame of a GIF to the same rectangle. Nothing is uploaded.
+	</p>
 </hgroup>
 
 <br />
@@ -139,10 +140,5 @@
 	<img src={result.url} alt="Cropped GIF" class="checkerboard m-auto max-h-64" />
 	<p>{formatSize(result.size)}</p>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(result!.url, result!.name)}
-	>
-		<Save /> Save GIF
-	</Button>
+	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}

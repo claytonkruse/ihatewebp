@@ -1,11 +1,11 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { getPageCount, signPdf } from '$lib/pdf/ops';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -69,22 +69,12 @@
 		</div>
 		<div>
 			<Label for="page">Page (1–{pageCount})</Label>
-			<Input
-				id="page"
-				class="mt-1"
-				type="number"
-				min="1"
-				max={pageCount}
-				bind:value={pageNumber}
-			/>
+			<Input id="page" class="mt-1" type="number" min="1" max={pageCount} bind:value={pageNumber} />
 		</div>
 	</div>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Signing...' : 'Save Signed PDF'}
-	</Button>
+	<SaveButton label="Save Signed PDF" busy={working} busyLabel="Signing..." onsave={run} />
 {/if}
 
 {#if error}

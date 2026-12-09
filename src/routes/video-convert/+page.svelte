@@ -1,9 +1,8 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Progress } from '$lib/components/ui/progress';
-	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 	import { canRecordMp4 } from '$lib/video/mime';
@@ -77,8 +76,8 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Video Format Converter</h1>
 	<p class:hidden={files?.length}>
-		Convert a video the browser can play (MOV, MKV, WebM, and more) to MP4 or WebM. Re-encoding stays
-		on your device.
+		Convert a video the browser can play (MOV, MKV, WebM, and more) to MP4 or WebM. Re-encoding
+		stays on your device.
 	</p>
 </hgroup>
 
@@ -106,8 +105,7 @@
 	</div>
 
 	<br />
-	<Button disabled={working} onclick={convert}
-		>{working ? 'Converting...' : 'Convert Video'}</Button
+	<Button disabled={working} onclick={convert}>{working ? 'Converting...' : 'Convert Video'}</Button
 	>
 	{#if working}
 		<p class="mt-2 text-sm">Keep this tab visible while it re-encodes in real time.</p>
@@ -126,10 +124,5 @@
 	<video src={result.url} controls class="m-auto max-h-64"></video>
 	<p>{formatMegabytes(files![0].size)} &rarr; {formatMegabytes(result.size)}</p>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(result!.url, result!.name)}
-	>
-		<Save /> Save Video
-	</Button>
+	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}

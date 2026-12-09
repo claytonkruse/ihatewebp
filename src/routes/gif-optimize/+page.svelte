@@ -1,12 +1,11 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Progress } from '$lib/components/ui/progress';
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
 	import { optimizeHints } from '$lib/gif/optimize';
-	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	type Level = 'light' | 'medium' | 'heavy';
 
@@ -43,13 +42,7 @@
 		try {
 			const gif = await decodeGifFile(file);
 			progress = 0.35;
-			const hints = optimizeHints(
-				gif.width,
-				gif.height,
-				gif.frames.length,
-				file.size,
-				level
-			);
+			const hints = optimizeHints(gif.width, gif.height, gif.frames.length, file.size, level);
 			hintText = `${hints.maxColors} colors, ${Math.round(hints.scale * 100)}% scale, keep every ${hints.frameStep} frame(s)`;
 			const blob = encodeGif(gif.frames, hints);
 			progress = 1;
@@ -105,8 +98,7 @@
 	</div>
 
 	<br />
-	<Button disabled={working} onclick={optimize}
-		>{working ? 'Optimizing...' : 'Optimize GIF'}</Button
+	<Button disabled={working} onclick={optimize}>{working ? 'Optimizing...' : 'Optimize GIF'}</Button
 	>
 	{#if working}
 		<Progress class="mt-2" value={progress} max={1} />
@@ -126,10 +118,5 @@
 	<img src={result.url} alt="Optimized GIF" class="checkerboard m-auto max-h-64" />
 	<p>{formatSize(files![0].size)} &rarr; {formatSize(result.size)}</p>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(result!.url, result!.name)}
-	>
-		<Save /> Save GIF
-	</Button>
+	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}

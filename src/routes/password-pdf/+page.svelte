@@ -1,11 +1,11 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { passwordProtectPdf } from '$lib/pdf/ops';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let password = $state('');
@@ -34,10 +34,7 @@
 
 <svelte:head>
 	<title>Password-Protect a PDF - iHATEWebP</title>
-	<meta
-		name="description"
-		content="Encrypt a PDF with AES-256 in your browser. Free, no upload."
-	/>
+	<meta name="description" content="Encrypt a PDF with AES-256 in your browser. Free, no upload." />
 	<meta name="keywords" content="password protect pdf,encrypt pdf,lock pdf" />
 </svelte:head>
 
@@ -53,7 +50,13 @@
 	<div class="mx-auto mt-4 max-w-sm space-y-3 text-left">
 		<div>
 			<Label for="pw">Password</Label>
-			<Input id="pw" class="mt-1" type="password" autocomplete="new-password" bind:value={password} />
+			<Input
+				id="pw"
+				class="mt-1"
+				type="password"
+				autocomplete="new-password"
+				bind:value={password}
+			/>
 		</div>
 		<div>
 			<Label for="pw2">Confirm password</Label>
@@ -68,10 +71,7 @@
 	</div>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Encrypting...' : 'Save Protected PDF'}
-	</Button>
+	<SaveButton label="Save Protected PDF" busy={working} busyLabel="Encrypting..." onsave={run} />
 {/if}
 
 {#if error}

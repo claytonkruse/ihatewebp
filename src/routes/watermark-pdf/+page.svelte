@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
@@ -6,7 +7,6 @@
 	import { Slider } from '$lib/components/ui/slider';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { watermarkPdf } from '$lib/pdf/ops';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let text = $state('DRAFT');
@@ -43,7 +43,9 @@
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Add a Watermark</h1>
-	<p class:hidden={files?.length}>Select a PDF and choose the watermark text to stamp on every page.</p>
+	<p class:hidden={files?.length}>
+		Select a PDF and choose the watermark text to stamp on every page.
+	</p>
 </hgroup>
 
 <br />
@@ -57,23 +59,12 @@
 		</div>
 		<div>
 			<Label for="op">Opacity ({opacity}%)</Label>
-			<Slider
-				id="op"
-				class="mt-3"
-				type="single"
-				min={5}
-				max={80}
-				step={1}
-				bind:value={opacity}
-			/>
+			<Slider id="op" class="mt-3" type="single" min={5} max={80} step={1} bind:value={opacity} />
 		</div>
 	</div>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Working...' : 'Save Watermarked PDF'}
-	</Button>
+	<SaveButton label="Save Watermarked PDF" busy={working} busyLabel="Working..." onsave={run} />
 {/if}
 
 {#if error}

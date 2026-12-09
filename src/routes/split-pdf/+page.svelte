@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
@@ -7,7 +8,6 @@
 	import { downloadBlob, downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { extractPages, getPageCount, splitIntoFiles } from '$lib/pdf/ops';
 	import { chunkPages, parsePageRanges } from '$lib/pdf/ranges';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -99,21 +99,12 @@
 	{:else}
 		<div class="mx-auto mt-4 max-w-sm text-left">
 			<Label for="ppf">Pages per file</Label>
-			<Input
-				id="ppf"
-				class="mt-1"
-				type="number"
-				min="1"
-				bind:value={pagesPerFile}
-			/>
+			<Input id="ppf" class="mt-1" type="number" min="1" bind:value={pagesPerFile} />
 		</div>
 	{/if}
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? 'Working...' : 'Save'}
-	</Button>
+	<SaveButton label="Save" busy={working} busyLabel="Working..." onsave={run} />
 {/if}
 
 {#if error}

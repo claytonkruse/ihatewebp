@@ -1,8 +1,7 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
-	import { Save } from '$lib/icons';
-	import { ImageUtils } from '$lib/imageUtils';
 	import { encodeWav } from '$lib/audioProcess';
 
 	let files: FileList | undefined = $state();
@@ -108,12 +107,7 @@
 	</p>
 	<audio class="m-auto w-full max-w-xl" controls src={resultURL}></audio>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(resultURL, resultName)}
-	>
-		<Save /> Save WAV
-	</Button>
+	<SaveButton dataURL={resultURL} filename={resultName} thing="WAV" />
 {/if}
 
 {#if error}

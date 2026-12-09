@@ -1,11 +1,11 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
 	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let width = $state(800);
@@ -64,8 +64,7 @@
 	<br />
 	<div class="mx-auto grid max-w-md grid-cols-2 gap-2 text-left">
 		<label class="text-sm">Width <Input type="number" bind:value={width} /></label>
-		<label class="text-sm"
-			>Height <Input type="number" bind:value={height} disabled={lock} /></label
+		<label class="text-sm">Height <Input type="number" bind:value={height} disabled={lock} /></label
 		>
 	</div>
 	<br />
@@ -74,10 +73,12 @@
 	</Button>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-		<Save />
-		{working ? `Resizing ${done}/${files.length}…` : 'Resize & Save ZIP'}
-	</Button>
+	<SaveButton
+		label="Resize & Save ZIP"
+		busy={working}
+		busyLabel={`Resizing ${done}/${files.length}…`}
+		onsave={run}
+	/>
 
 	{#if working}
 		<br />

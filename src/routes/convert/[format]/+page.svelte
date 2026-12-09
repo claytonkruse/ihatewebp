@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import type { PageData } from './$types';
 	import * as zip from '@zip.js/zip.js';
 	import { page } from '$app/state';
@@ -6,7 +7,6 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { onMount } from 'svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
-	import { Save } from '$lib/icons';
 	import { ImageUtils } from '$lib/imageUtils';
 
 	let { data }: { data: PageData } = $props();
@@ -133,12 +133,12 @@
 					Archive Files
 				</label>
 				{#if prefersArchive}
-					<Button type="submit" class="gap-1"><Save /> Save Archive</Button>
+					<SaveButton type="submit" label="Save Archive" />
 				{:else}
-					<Button type="submit" class="gap-1"><Save /> Save All</Button>
+					<SaveButton type="submit" label="Save All" />
 				{/if}
 			{:else}
-				<Button type="submit" class="gap-1"><Save /> Save Image</Button>
+				<SaveButton type="submit" label="Save Image" />
 			{/if}
 		{/if}
 		{#if error}

@@ -1,11 +1,10 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
 	import { videoToGif } from '$lib/gif/from-video';
-	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -116,11 +115,6 @@
 		<img src={result.url} alt="GIF preview" class="checkerboard m-auto max-h-64" />
 		<p>{formatSize(result.size)}</p>
 		<br />
-		<Button
-			class="gap-1 bg-green-700 text-primary-foreground"
-			onclick={() => ImageUtils.save(result!.url, result!.name)}
-		>
-			<Save /> Save GIF
-		</Button>
+		<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 	{/if}
 {/if}

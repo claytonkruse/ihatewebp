@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
 	import { celebrate } from '$lib/celebrate';
@@ -34,15 +35,6 @@
 		} finally {
 			busy = false;
 		}
-	}
-
-	function downloadPng() {
-		if (!pngUrl) return;
-		const a = document.createElement('a');
-		a.href = pngUrl;
-		a.download = 'qrcode.png';
-		a.click();
-		celebrate();
 	}
 
 	function downloadSvg() {
@@ -103,8 +95,8 @@
 				height="256"
 			/>
 			<div class="flex flex-wrap justify-center gap-2">
-				<Button onclick={downloadPng} disabled={busy}>Download PNG</Button>
-				<Button variant="outline" onclick={downloadSvg} disabled={busy}>Download SVG</Button>
+				<SaveButton dataURL={pngUrl} filename="qrcode.png" thing="PNG" disabled={busy} />
+				<SaveButton thing="SVG" disabled={busy || !svg} onsave={downloadSvg} />
 			</div>
 		</div>
 	{/if}

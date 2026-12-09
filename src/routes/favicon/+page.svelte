@@ -1,9 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 	import { buildIco, buildManifest, dataURLToBytes } from './pack';
 
 	// The PNG icons in the pack. The file names match the ones in static/.
@@ -97,8 +97,5 @@
 	</ul>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={savePack}>
-		<Save />
-		{working ? 'Creating...' : 'Save Icon Pack'}
-	</Button>
+	<SaveButton label="Save Icon Pack" busy={working} busyLabel="Creating..." onsave={savePack} />
 {/if}

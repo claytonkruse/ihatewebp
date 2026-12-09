@@ -1,9 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let names: string[] = $state([]);
@@ -66,17 +66,13 @@
 		{#each names as name (name)}
 			<li class="flex items-center justify-between gap-2 py-1">
 				<span class="break-all">{name}</span>
-				<Button variant="outline" size="sm" class="gap-1" onclick={() => extract(name)}
-					><Save /> Save</Button
-				>
+				<SaveButton variant="outline" size="sm" label="Save" onsave={() => extract(name)} />
 			</li>
 		{/each}
 	</ul>
 
 	<br />
-	<Button class="gap-1 bg-green-700 text-primary-foreground" onclick={() => extract()}>
-		<Save /> Save All
-	</Button>
+	<SaveButton label="Save All" onsave={() => extract()} />
 {/if}
 
 {#if error}

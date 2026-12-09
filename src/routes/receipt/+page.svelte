@@ -1,15 +1,10 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
-	import {
-		buildReceiptPdf,
-		formatMoney,
-		sumLines,
-		type LineItem
-	} from '$lib/pdf/business';
+	import { buildReceiptPdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
-	import { Save } from '$lib/icons';
 
 	let businessName = $state('');
 	let businessAddress = $state('');
@@ -80,8 +75,7 @@
 				class="border-input bg-background mt-2 w-full rounded-lg border p-2 text-sm"
 				rows="2"
 				placeholder="Address"
-				bind:value={businessAddress}
-			></textarea>
+				bind:value={businessAddress}></textarea>
 		</div>
 		<div class="space-y-3">
 			<div>
@@ -146,15 +140,11 @@
 			id="notes"
 			class="border-input bg-background mt-1 w-full rounded-lg border p-2 text-sm"
 			rows="2"
-			bind:value={notes}
-		></textarea>
+			bind:value={notes}></textarea>
 	</div>
 
 	<div class="text-center">
-		<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-			<Save />
-			{working ? 'Building...' : 'Save Receipt PDF'}
-		</Button>
+		<SaveButton label="Save Receipt PDF" busy={working} busyLabel="Building..." onsave={run} />
 	</div>
 
 	{#if error}

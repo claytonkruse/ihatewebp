@@ -1,9 +1,9 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToText } from '$lib/pdf/render';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let text = $state('');
@@ -39,10 +39,7 @@
 
 <svelte:head>
 	<title>PDF to Text - iHATEWebP</title>
-	<meta
-		name="description"
-		content="Extract text from a PDF in your browser. Free, no upload."
-	/>
+	<meta name="description" content="Extract text from a PDF in your browser. Free, no upload." />
 	<meta name="keywords" content="pdf to text,extract pdf text,pdf text extractor" />
 </svelte:head>
 
@@ -64,13 +61,10 @@
 {#if text}
 	<div class="mx-auto mt-4 flex max-w-2xl justify-center gap-2">
 		<Button variant="outline" onclick={copy}>Copy</Button>
-		<Button class="gap-1 bg-green-700 text-primary-foreground" onclick={save}>
-			<Save /> Save .txt
-		</Button>
+		<SaveButton label="Save .txt" onsave={save} />
 	</div>
 	<pre
-		class="mx-auto mt-4 max-h-[28rem] max-w-2xl overflow-auto rounded-lg border border-border bg-muted/40 p-4 text-left text-sm whitespace-pre-wrap"
-	>{text}</pre>
+		class="mx-auto mt-4 max-h-[28rem] max-w-2xl overflow-auto rounded-lg border border-border bg-muted/40 p-4 text-left text-sm whitespace-pre-wrap">{text}</pre>
 {/if}
 
 {#if error}

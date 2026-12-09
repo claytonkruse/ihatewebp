@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import CopyButton from '$lib/components/CopyButton.svelte';
@@ -25,7 +26,6 @@
 	}
 
 	import RotateIcon from '~icons/tabler/rotate-clockwise-2';
-	import { Save } from '$lib/icons';
 </script>
 
 <h1 class="text-xl font-bold">Rotate Image</h1>
@@ -50,11 +50,5 @@
 	<br />
 	<CopyButton dataURL={src} />
 	<br />
-	<div class="text-center">
-		<Button
-			class="gap-1"
-			onclick={() => ImageUtils.save(src!, 'rotated_' + files![0].name.split('.')[0] + '.png')}
-			><Save /> Save Image</Button
-		>
-	</div>
+	<SaveButton dataURL={src} filename={'rotated_' + files![0].name.split('.')[0] + '.png'} />
 {/if}

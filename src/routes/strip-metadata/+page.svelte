@@ -1,9 +1,8 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
-	import { ImageUtils } from '$lib/imageUtils';
 	import { readMetadata, stripMetadata, type MetadataReport } from '$lib/metadata';
-	import { Save } from '$lib/icons';
 
 	let files: FileList | undefined = $state();
 	let before: MetadataReport | undefined = $state();
@@ -95,10 +94,5 @@
 	</p>
 
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(cleanURL, cleanName)}
-	>
-		<Save /> Save Clean Image
-	</Button>
+	<SaveButton dataURL={cleanURL} filename={cleanName} thing="Clean Image" />
 {/if}

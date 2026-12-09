@@ -1,15 +1,10 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
-	import {
-		buildInvoicePdf,
-		formatMoney,
-		sumLines,
-		type LineItem
-	} from '$lib/pdf/business';
+	import { buildInvoicePdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
-	import { Save } from '$lib/icons';
 
 	let fromName = $state('');
 	let fromAddress = $state('');
@@ -82,8 +77,7 @@
 				class="border-input bg-background mt-2 w-full rounded-lg border p-2 text-sm"
 				rows="2"
 				placeholder="Address"
-				bind:value={fromAddress}
-			></textarea>
+				bind:value={fromAddress}></textarea>
 		</div>
 		<div>
 			<Label for="to">Bill to</Label>
@@ -92,8 +86,7 @@
 				class="border-input bg-background mt-2 w-full rounded-lg border p-2 text-sm"
 				rows="2"
 				placeholder="Address"
-				bind:value={toAddress}
-			></textarea>
+				bind:value={toAddress}></textarea>
 		</div>
 	</div>
 
@@ -134,8 +127,11 @@
 					<Input class="mt-1" type="number" min="0" step="0.01" bind:value={item.unitPrice} />
 				</div>
 				<div class="col-span-2">
-					<Button variant="outline" class="w-full" onclick={() => removeItem(index)} disabled={items.length === 1}
-						>Remove</Button
+					<Button
+						variant="outline"
+						class="w-full"
+						onclick={() => removeItem(index)}
+						disabled={items.length === 1}>Remove</Button
 					>
 				</div>
 			</div>
@@ -150,15 +146,11 @@
 			id="notes"
 			class="border-input bg-background mt-1 w-full rounded-lg border p-2 text-sm"
 			rows="3"
-			bind:value={notes}
-		></textarea>
+			bind:value={notes}></textarea>
 	</div>
 
 	<div class="text-center">
-		<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-			<Save />
-			{working ? 'Building...' : 'Save Invoice PDF'}
-		</Button>
+		<SaveButton label="Save Invoice PDF" busy={working} busyLabel="Building..." onsave={run} />
 	</div>
 
 	{#if error}

@@ -1,11 +1,10 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Slider } from '$lib/components/ui/slider';
-	import { Save } from '$lib/icons';
-	import { ImageUtils } from '$lib/imageUtils';
 	import {
 		applyEnvelope,
 		clampTrim,
@@ -240,12 +239,7 @@
 	<br />
 	<audio class="m-auto w-full max-w-xl" controls src={resultURL}></audio>
 	<br />
-	<Button
-		class="gap-1 bg-green-700 text-primary-foreground"
-		onclick={() => ImageUtils.save(resultURL, resultName)}
-	>
-		<Save /> Save WAV
-	</Button>
+	<SaveButton dataURL={resultURL} filename={resultName} thing="WAV" />
 {/if}
 
 {#if error}

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -9,7 +10,6 @@
 		type ExpenseRow
 	} from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
-	import { Save } from '$lib/icons';
 
 	let title = $state('Expense Report');
 	let employeeName = $state('');
@@ -142,15 +142,16 @@
 			id="notes"
 			class="border-input bg-background mt-1 w-full rounded-lg border p-2 text-sm"
 			rows="3"
-			bind:value={notes}
-		></textarea>
+			bind:value={notes}></textarea>
 	</div>
 
 	<div class="text-center">
-		<Button class="gap-1 bg-green-700 text-primary-foreground" disabled={working} onclick={run}>
-			<Save />
-			{working ? 'Building...' : 'Save Expense Report PDF'}
-		</Button>
+		<SaveButton
+			label="Save Expense Report PDF"
+			busy={working}
+			busyLabel="Building..."
+			onsave={run}
+		/>
 	</div>
 
 	{#if error}
