@@ -274,6 +274,39 @@
 		</nav>
 
 		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Design</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/color-converter/">Color Converter</Button></li>
+				<li><Button variant="outline" href="/gradient-generator/">Gradient Generator</Button></li>
+				<li><Button variant="outline" href="/shadow-generator/">Shadow Generator</Button></li>
+				<li>
+					<Button variant="outline" href="/border-radius-generator/">Border Radius</Button>
+				</li>
+				<li><Button variant="outline" href="/contrast-checker/">Contrast Checker</Button></li>
+				<li><Button variant="outline" href="/palette-generator/">Palette Generator</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Data</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/csv-viewer/">CSV Viewer</Button></li>
+				<li><Button variant="outline" href="/json-viewer/">JSON Viewer</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Utilities</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/calculator/">Calculator</Button></li>
+				<li><Button variant="outline" href="/unit-converter/">Unit Converter</Button></li>
+				<li>
+					<Button variant="outline" href="/compound-interest/">Compound Interest</Button>
+				</li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
 			<h2 class="text-lg font-bold">General Utilities</h2>
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/zip/">File Zipper</Button></li>

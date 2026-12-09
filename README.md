@@ -124,6 +124,32 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Audio Editor**  | `/audio/`         | Waveform viewer with trim, volume, and fade in / fade out. Export is WAV.                      |
 | **Extract Audio** | `/audio-extract/` | Pull the audio track out of a video (or audio file the browser can decode) and save it as WAV. |
 
+### Design
+
+| Tool                    | Route                       | What it does                                                              |
+| ----------------------- | --------------------------- | ------------------------------------------------------------------------- |
+| **Color Converter**     | `/color-converter/`         | Convert between HEX, RGB, HSL, and OKLCH                                  |
+| **Gradient Generator**  | `/gradient-generator/`      | Build a CSS linear or radial gradient from color stops                    |
+| **Shadow Generator**    | `/shadow-generator/`        | Tune a CSS `box-shadow` and copy the rule                                 |
+| **Border Radius**       | `/border-radius-generator/` | Generate linked or per-corner `border-radius` CSS                         |
+| **Contrast Checker**    | `/contrast-checker/`        | Check foreground/background contrast against WCAG 2 AA and AAA            |
+| **Palette Generator**   | `/palette-generator/`       | Build a color scheme from one color (complementary, analogous, and more)  |
+
+### Data
+
+| Tool              | Route            | What it does                                                         |
+| ----------------- | ---------------- | -------------------------------------------------------------------- |
+| **CSV Viewer**    | `/csv-viewer/`   | Sort columns, clean empty rows, and chart numeric values from a CSV  |
+| **JSON Viewer**   | `/json-viewer/`  | Browse a JSON file or pasted JSON as an expandable tree              |
+
+### Utilities
+
+| Tool                     | Route                  | What it does                                                              |
+| ------------------------ | ---------------------- | ------------------------------------------------------------------------- |
+| **Calculator**           | `/calculator/`         | Basic arithmetic with parentheses, percent, and exponents                 |
+| **Unit Converter**       | `/unit-converter/`     | Convert length, mass, temperature, volume, speed, and digital storage     |
+| **Compound Interest**    | `/compound-interest/`  | Project growth from principal, rate, compounding, and optional deposits   |
+
 ### General Utilities
 
 | Tool              | Route     | What it does                                                       |
@@ -454,17 +480,17 @@ These need a PDF library, such as pdf-lib or pdf.js.
 
 ### Design
 
-- [ ] Color converter: HEX, RGB, HSL, and OKLCH
-- [ ] Gradient generator
-- [ ] CSS shadow generator
-- [ ] Border radius generator
-- [ ] Contrast checker (WCAG 2)
-- [ ] Palette generator: build a color scheme from one color
+- [x] Color converter: HEX, RGB, HSL, and OKLCH
+- [x] Gradient generator
+- [x] CSS shadow generator
+- [x] Border radius generator
+- [x] Contrast checker (WCAG 2)
+- [x] Palette generator: build a color scheme from one color
 
 ### Data
 
-- [ ] CSV viewer: sort, clean, and chart a CSV file
-- [ ] JSON viewer: browse a JSON file as a tree
+- [x] CSV viewer: sort, clean, and chart a CSV file
+- [x] JSON viewer: browse a JSON file as a tree
 
 ### Business
 
@@ -474,9 +500,9 @@ These need a PDF library, such as pdf-lib or pdf.js.
 
 ### Utilities
 
-- [ ] Calculator
-- [ ] Unit converter
-- [ ] Compound interest calculator
+- [x] Calculator
+- [x] Unit converter
+- [x] Compound interest calculator
 
 ---
 
