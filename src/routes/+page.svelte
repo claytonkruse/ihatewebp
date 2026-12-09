@@ -205,7 +205,7 @@
 		<h1 class="text-6xl sm:text-7xl"><Wordmark playOnLoad /></h1>
 		<p class="mt-8 text-lg text-balance">
 			<a href="/about/" class="cursor-help text-muted-foreground"
-				>Free file tools that run in your browser. No uploads, no sign-ups.</a
+				>Free file tools that run in your browser. No uploads, no sign-ups, no limits.</a
 			>
 		</p>
 	</hgroup>
