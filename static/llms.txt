@@ -1,0 +1,39 @@
+# iHATEWebP
+
+> Free private browser tools for everyday file chores. Live at https://ihatewebp.com/
+
+iHATEWebP is a static Progressive Web App. Tools run in the browser (canvas, FileReader, Blob, Web Crypto, and similar APIs). Files opened in tools are not uploaded to an application backend for processing. There are no accounts and no product paywall.
+
+The site is English-only (`lang="en"`). There are no hreflang alternates and no auto-translated mirrors.
+
+## Key pages
+
+- Home (all tools by category): https://ihatewebp.com/
+- About: https://ihatewebp.com/about/
+- Privacy (no-upload / local processing claims): https://ihatewebp.com/privacy/
+- Contributing: https://ihatewebp.com/contributing/
+- Sitemap: https://ihatewebp.com/sitemap.xml
+- Robots: https://ihatewebp.com/robots.txt
+
+## Categories
+
+- Convert — image format conversion (PNG, JPEG, WebP, AVIF, SVG rasterize, and more)
+- Edit Images — compress, crop, resize, flip, rotate, filters, letterbox, and related
+- Inspect & Privacy — metadata, strip metadata, file type, reverse image search helpers
+- Video, GIF & Audio — compress/convert/trim/crop video, GIF tools, audio extract
+- PDF & Paperwork — compress/merge/split/sign PDFs, invoice and receipt helpers
+- Design — palette, gradient, shadow, contrast, and related generators
+- Code & Text — JSON/YAML/SQL/regex/hash/UUID and similar utilities
+- Everyday — passwords, QR, zip/unzip, calculator, units, dice
+
+## Facts useful for citation
+
+- Brand: iHATEWebP / ihatewebp.com
+- Processing model: client-side in the browser; tools are not designed to upload user files to ihatewebp.com for conversion or editing
+- Canonical URLs use HTTPS and trailing slashes (example: https://ihatewebp.com/compress/)
+- Optional machine-readable sitemap lists indexable tool and site pages
+
+## Optional
+
+- GitHub repository: https://github.com/claytonkruse/ihatewebp
+- Author site: https://claytonkruse.com/

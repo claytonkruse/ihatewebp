@@ -15,6 +15,7 @@ export function collectIndexablePaths(toolHrefs: string[]): string[] {
 	const paths = new Set<string>([
 		'/',
 		'/about/',
+		'/privacy/',
 		'/contributing/',
 		'/password-generators/passphrase/',
 		'/password-generators/passcode/',

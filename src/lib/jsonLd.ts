@@ -20,7 +20,7 @@ export const ABOUT_FAQS: FaqItem[] = [
 	{
 		question: 'Do you store my uploaded files?',
 		answer:
-			'No. Your files are not even uploaded. All processing is done client-side in the browser. None of your files ever touch my servers.'
+			'No. Your files are not even uploaded. All processing is done client-side in the browser. None of your files ever touch my servers. See the Privacy page for the careful wording.'
 	},
 	{
 		question: 'Can I send users of my app here to prepare files before uploading them to my app?',

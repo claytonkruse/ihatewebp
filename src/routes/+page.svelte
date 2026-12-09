@@ -256,7 +256,7 @@
 
 	<div class="text-left">
 		{#each sections as section (section.id)}
-			<section class="mt-6 first:mt-2">
+			<section class="mt-6 scroll-mt-28 first:mt-2" id={section.id}>
 				<h2 class="mb-2.5 flex items-baseline gap-2 text-sm font-bold tracking-wider uppercase">
 					{section.name}
 					<span class="text-xs font-normal text-muted-foreground">{section.tools.length}</span>
