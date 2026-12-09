@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatYaml, yamlToJson } from '$lib/dev/formatters';
@@ -27,6 +27,14 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Can I convert YAML to JSON?',
+			a: 'Yes. Format YAML or emit an equivalent JSON document.'
+		},
+		{ q: 'Does YAML leave my device?', a: 'No. Parsing and conversion stay local.' }
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +48,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">YAML Formatter</h1>
 	<p>Pretty-print YAML or convert it to JSON without leaving your browser.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -60,13 +69,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/yaml-formatter/"
-	faqs={[
-		{
-			question: 'Can I convert YAML to JSON?',
-			answer: 'Yes. Format YAML or emit an equivalent JSON document.'
-		},
-		{ question: 'Does YAML leave my device?', answer: 'No. Parsing and conversion stay local.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

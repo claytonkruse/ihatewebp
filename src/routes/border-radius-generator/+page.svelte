@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
 	import { Slider } from '$lib/components/ui/slider';
@@ -30,6 +30,14 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Can I edit corners independently?',
+			a: 'Yes. Unlink the corners to set each radius on its own.'
+		},
+		{ q: 'Does this upload anything?', a: 'No. The preview and CSS stay on your device.' }
+	];
 </script>
 
 <svelte:head>
@@ -43,6 +51,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Border Radius Generator</h1>
 	<p>Set each corner (or keep them linked) and copy the border-radius CSS.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -99,16 +108,4 @@
 		></pre>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/border-radius-generator/"
-	faqs={[
-		{
-			question: 'Can I edit corners independently?',
-			answer: 'Yes. Unlink the corners to set each radius on its own.'
-		},
-		{
-			question: 'Does this upload anything?',
-			answer: 'No. The preview and CSS stay on your device.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

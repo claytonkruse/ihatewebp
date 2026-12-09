@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { extractContacts } from '$lib/text/extract';
 
@@ -10,6 +10,11 @@
 		'Reach us at hello@ihatewebp.com or support@example.org.\nAlso see https://ihatewebp.com/ and www.example.com/docs.'
 	);
 	let result = $derived(extractContacts(input));
+
+	const faqItems = [
+		{ q: 'Are results unique?', a: 'Yes. Duplicates are removed so you get a clean list.' },
+		{ q: 'Is pasted text uploaded?', a: 'No. Extraction runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -23,6 +28,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Extract URLs and Emails</h1>
 	<p>Find unique email addresses and URLs in pasted text and copy what you need.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -58,16 +64,4 @@
 	</section>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/extract-contacts/"
-	faqs={[
-		{
-			question: 'Are results unique?',
-			answer: 'Yes. Duplicates are removed so you get a clean list.'
-		},
-		{
-			question: 'Is pasted text uploaded?',
-			answer: 'No. Extraction runs entirely in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

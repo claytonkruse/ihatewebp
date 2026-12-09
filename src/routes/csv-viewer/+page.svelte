@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -61,6 +61,17 @@
 		table ? chartPoints(table, valueCol, labelCol < 0 ? null : labelCol) : []
 	);
 	const maxAbs = $derived(Math.max(...points.map((p) => Math.abs(p.value)), 1));
+
+	const faqItems = [
+		{
+			q: 'Can I chart columns?',
+			a: 'Yes. Numeric columns can be charted after the file is parsed locally.'
+		},
+		{
+			q: 'Is my spreadsheet uploaded?',
+			a: 'No. The CSV is read in your browser and never sent to a server.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -74,6 +85,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">CSV Viewer</h1>
 	<p class:hidden={!!table}>Sort columns, clean empty rows, and chart numeric data from a CSV.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -174,23 +186,4 @@
 	{/if}
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/csv-viewer/"
-	relatedHrefs={[
-		'/json-viewer/',
-		'/json-formatter/',
-		'/yaml-formatter/',
-		'/text-cleaner/',
-		'/extract-contacts/'
-	]}
-	faqs={[
-		{
-			question: 'Can I chart columns?',
-			answer: 'Yes. Numeric columns can be charted after the file is parsed locally.'
-		},
-		{
-			question: 'Is my spreadsheet uploaded?',
-			answer: 'No. The CSV is read in your browser and never sent to a server.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

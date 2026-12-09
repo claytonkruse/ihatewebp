@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { generateSecretKey, type SecretKeyFormats } from '$lib/security/secret-key';
@@ -9,6 +9,17 @@
 	function regenerate() {
 		key = generateSecretKey();
 	}
+
+	const faqItems = [
+		{
+			q: 'How is the key generated?',
+			a: 'With the Web Crypto API crypto.getRandomValues for strong randomness.'
+		},
+		{
+			q: 'Do you store generated keys?',
+			a: 'No. Keys are created in your browser and never uploaded.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -22,6 +33,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Secret Key Generator</h1>
 	<p>Create a 256-bit key with crypto.getRandomValues, shown as hex, Base64, and Base64URL.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -40,23 +52,4 @@
 	{/each}
 </div>
 
-<ToolOnPageExtras
-	currentHref="/secret-key/"
-	relatedHrefs={[
-		'/password-generators/',
-		'/hash-generator/',
-		'/uuid-generator/',
-		'/nanoid-generator/',
-		'/jwt-inspector/'
-	]}
-	faqs={[
-		{
-			question: 'How is the key generated?',
-			answer: 'With the Web Crypto API crypto.getRandomValues for strong randomness.'
-		},
-		{
-			question: 'Do you store generated keys?',
-			answer: 'No. Keys are created in your browser and never uploaded.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

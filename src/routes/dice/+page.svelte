@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { rollDice } from './roll';
@@ -16,6 +16,13 @@
 		count = n;
 		results = rollDice(n, sides);
 	}
+
+	const faqItems = [
+		{
+			q: 'Which dice are supported?',
+			a: 'd4, d6, d8, d10, d12, d20, and d100, up to 20 dice per roll.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -29,6 +36,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Dice Roller</h1>
 	<p>Roll up to 20 dice at once, from d4 to d100, using your browser's secure random generator.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -68,16 +76,4 @@
 	</p>
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/dice/"
-	faqs={[
-		{
-			question: 'Which dice are supported?',
-			answer: 'd4, d6, d8, d10, d12, d20, and d100, up to 20 dice per roll.'
-		},
-		{
-			question: 'Is randomness secure?',
-			answer: "Yes. Rolls use the browser's cryptographically strong random number generator."
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

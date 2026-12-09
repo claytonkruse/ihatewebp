@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -41,6 +41,17 @@
 			error = 'Could not extract that file.';
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Can I save individual files?',
+			a: 'Yes. Browse the archive contents and save what you need.'
+		},
+		{
+			q: 'Is the ZIP uploaded?',
+			a: 'No. Extraction runs in your browser so the archive never leaves your device.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -54,6 +65,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Extract a ZIP Archive</h1>
 	<p class:hidden={files?.length}>Select a ZIP archive to see the files inside and save them.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -79,16 +91,4 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/unzip/"
-	faqs={[
-		{
-			question: 'Can I save individual files?',
-			answer: 'Yes. Browse the archive contents and save what you need.'
-		},
-		{
-			question: 'Is the ZIP uploaded?',
-			answer: 'No. Extraction runs in your browser so the archive never leaves your device.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

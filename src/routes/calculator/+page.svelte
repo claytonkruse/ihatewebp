@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { evaluateExpression, formatResult } from '$lib/utilities/calculator';
@@ -52,6 +52,14 @@
 		else if (key === '=') equals();
 		else append(key);
 	}
+
+	const faqItems = [
+		{
+			q: 'What operations are supported?',
+			a: 'Addition, subtraction, multiplication, division, percent, exponents, and parentheses.'
+		},
+		{ q: 'Does it send expressions anywhere?', a: 'No. Evaluation runs locally in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -65,6 +73,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Calculator</h1>
 	<p>Basic arithmetic with parentheses, percent, and exponents — all on-device.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -98,17 +107,4 @@
 	</div>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/calculator/"
-	faqs={[
-		{
-			question: 'What operations are supported?',
-			answer:
-				'Addition, subtraction, multiplication, division, percent, exponents, and parentheses.'
-		},
-		{
-			question: 'Does it send expressions anywhere?',
-			answer: 'No. Evaluation runs locally in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

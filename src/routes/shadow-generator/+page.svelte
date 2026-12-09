@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -41,6 +41,14 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'What CSS does this produce?',
+			a: 'A standard box-shadow declaration you can paste into your stylesheet.'
+		},
+		{ q: 'Is this private?', a: 'Yes. No files or values are uploaded — it runs in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -54,6 +62,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">CSS Shadow Generator</h1>
 	<p>Adjust offset, blur, spread, and color, then copy the box-shadow rule.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -107,16 +116,4 @@
 		></pre>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/shadow-generator/"
-	faqs={[
-		{
-			question: 'What CSS does this produce?',
-			answer: 'A standard box-shadow declaration you can paste into your stylesheet.'
-		},
-		{
-			question: 'Is this private?',
-			answer: 'Yes. No files or values are uploaded — it runs in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

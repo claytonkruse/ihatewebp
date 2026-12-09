@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -79,6 +79,17 @@
 			/* ignore */
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Which color formats are supported?',
+			a: 'HEX, RGB, HSL, and OKLCH. Changing any field updates the others.'
+		},
+		{
+			q: 'Is my palette uploaded?',
+			a: 'No. Color values stay in your browser and are never sent to a server.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -92,6 +103,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Color Converter</h1>
 	<p>Convert between HEX, RGB, HSL, and OKLCH with a live preview.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -150,16 +162,4 @@
 	</div>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/color-converter/"
-	faqs={[
-		{
-			question: 'Which color formats are supported?',
-			answer: 'HEX, RGB, HSL, and OKLCH. Changing any field updates the others.'
-		},
-		{
-			question: 'Is my palette uploaded?',
-			answer: 'No. Color values stay in your browser and are never sent to a server.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

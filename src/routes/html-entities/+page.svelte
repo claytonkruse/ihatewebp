@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeHtmlEntities, encodeHtmlEntities } from '$lib/dev/codecs';
@@ -14,6 +14,14 @@
 	$effect(() => {
 		output = mode === 'encode' ? encodeHtmlEntities(input) : decodeHtmlEntities(input);
 	});
+
+	const faqItems = [
+		{
+			q: 'Which entities are handled?',
+			a: 'Common ones including ampersand, angle brackets, double quotes, and apostrophes.'
+		},
+		{ q: 'Is markup uploaded?', a: 'No. Escaping and unescaping happen in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -27,6 +35,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">HTML Entity Encoder / Decoder</h1>
 	<p>Escape or unescape common HTML entities such as &amp;, &lt;, &gt;, quotes, and apostrophes.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -44,16 +53,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/html-entities/"
-	faqs={[
-		{
-			question: 'Which entities are handled?',
-			answer: 'Common ones including ampersand, angle brackets, double quotes, and apostrophes.'
-		},
-		{
-			question: 'Is markup uploaded?',
-			answer: 'No. Escaping and unescaping happen in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

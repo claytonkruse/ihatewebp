@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeQrFromFile } from '$lib/qr/read';
@@ -27,6 +27,17 @@
 			error = err instanceof Error ? err.message : 'Could not read the image.';
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Which image types work?',
+			a: 'Common browser-decodable images such as PNG, JPEG, and WebP.'
+		},
+		{
+			q: 'Does the image get uploaded?',
+			a: 'No. Decoding runs locally — the file never leaves your device.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +51,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">QR Code Reader</h1>
 	<p>Drop in a PNG, JPEG, WebP, or similar image that contains a QR code to decode it.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -66,16 +78,4 @@
 	</div>
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/qr-reader/"
-	faqs={[
-		{
-			question: 'Which image types work?',
-			answer: 'Common browser-decodable images such as PNG, JPEG, and WebP.'
-		},
-		{
-			question: 'Does the image get uploaded?',
-			answer: 'No. Decoding runs locally — the file never leaves your device.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

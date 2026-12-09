@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeUrl, encodeUrl } from '$lib/dev/codecs';
@@ -27,6 +27,14 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Encode vs decode — which do I need?',
+			a: 'Encode before putting text in a URL; decode to read percent-encoded values.'
+		},
+		{ q: 'Does text leave my device?', a: 'No. Encoding runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +48,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">URL Encoder / Decoder</h1>
 	<p>Percent-encode or decode text for safe use in URLs and query strings.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -60,16 +69,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/url-encoder/"
-	faqs={[
-		{
-			question: 'Encode vs decode — which do I need?',
-			answer: 'Encode before putting text in a URL; decode to read percent-encoded values.'
-		},
-		{
-			question: 'Does text leave my device?',
-			answer: 'No. Encoding runs entirely in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

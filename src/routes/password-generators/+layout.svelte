@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import * as Tabs from '$lib/components/ui/tabs/index.js';
@@ -30,6 +30,21 @@
 	];
 
 	const active = $derived(types.find((type) => type.href === page.url.pathname) ?? types[0]);
+
+	const faqItems = [
+		{
+			q: 'Which password type should I use?',
+			a: 'Passphrases are memorable word sequences; passcodes are random character strings; PINs are numeric-only.'
+		},
+		{
+			q: 'Are passwords uploaded?',
+			a: 'No. Generation uses Web Crypto in your browser and nothing is sent to a server.'
+		},
+		{
+			q: 'Is the randomness secure?',
+			a: 'Yes. Values come from crypto.getRandomValues rather than Math.random.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -43,6 +58,7 @@
 		Create passphrases, passcodes, or PINs with your browser's secure randomness — pick a tab to get
 		started.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <div class="m-auto mt-10 max-w-sm">
@@ -59,29 +75,4 @@
 	</div>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/password-generators/"
-	relatedHrefs={[
-		'/secret-key/',
-		'/hash-generator/',
-		'/uuid-generator/',
-		'/nanoid-generator/',
-		'/qr-generator/',
-		'/dice/'
-	]}
-	faqs={[
-		{
-			question: 'Which password type should I use?',
-			answer:
-				'Passphrases are memorable word sequences; passcodes are random character strings; PINs are numeric-only.'
-		},
-		{
-			question: 'Are passwords uploaded?',
-			answer: 'No. Generation uses Web Crypto in your browser and nothing is sent to a server.'
-		},
-		{
-			question: 'Is the randomness secure?',
-			answer: 'Yes. Values come from crypto.getRandomValues rather than Math.random.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

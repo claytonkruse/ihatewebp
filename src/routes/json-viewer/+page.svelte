@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { buildJsonTree, parseJsonText, type JsonTreeNode } from '$lib/data/jsonTree';
@@ -32,6 +32,17 @@
 		}
 		tree = buildJsonTree(parsed.value);
 	}
+
+	const faqItems = [
+		{
+			q: 'Paste or file — which works?',
+			a: 'Both. Paste JSON or open a .json file from your device.'
+		},
+		{
+			q: 'Does JSON leave my browser?',
+			a: 'No. Parsing and tree rendering happen entirely on your device.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -45,6 +56,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">JSON Viewer</h1>
 	<p>Open a JSON file or paste JSON and browse it as an expandable tree.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -82,17 +94,4 @@
 	</div>
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/json-viewer/"
-	relatedHrefs={['/json-formatter/', '/yaml-formatter/', '/csv-viewer/', '/jwt-inspector/']}
-	faqs={[
-		{
-			question: 'Paste or file — which works?',
-			answer: 'Both. Paste JSON or open a .json file from your device.'
-		},
-		{
-			question: 'Does JSON leave my browser?',
-			answer: 'No. Parsing and tree rendering happen entirely on your device.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

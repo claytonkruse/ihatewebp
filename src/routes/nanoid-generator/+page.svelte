@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -14,6 +14,14 @@
 	function regenerate() {
 		values = generateNanoIds(count, size, alphabet.trim() || undefined);
 	}
+
+	const faqItems = [
+		{
+			q: 'Can I change the alphabet?',
+			a: 'Yes. Use the default URL-friendly set or supply your own.'
+		},
+		{ q: 'Does generation leave my browser?', a: 'No. IDs are created on-device with no uploads.' }
+	];
 </script>
 
 <svelte:head>
@@ -27,6 +35,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Nano ID Generator</h1>
 	<p>Create compact URL-friendly IDs. Optionally override the alphabet and length.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -53,16 +62,4 @@
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/nanoid-generator/"
-	faqs={[
-		{
-			question: 'Can I change the alphabet?',
-			answer: 'Yes. Use the default URL-friendly set or supply your own.'
-		},
-		{
-			question: 'Does generation leave my browser?',
-			answer: 'No. IDs are created on-device with no uploads.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -33,6 +33,17 @@
 		fromId = toId;
 		toId = f;
 	}
+
+	const faqItems = [
+		{
+			q: 'Which unit types are included?',
+			a: 'Common length, mass, temperature, volume, and related everyday units.'
+		},
+		{
+			q: 'Is conversion done online on a server?',
+			a: 'No. All math runs in your browser with nothing uploaded.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -46,6 +57,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Unit Converter</h1>
 	<p>Convert common units for length, mass, temperature, volume, and more.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -110,16 +122,4 @@
 	</p>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/unit-converter/"
-	faqs={[
-		{
-			question: 'Which unit types are included?',
-			answer: 'Common length, mass, temperature, volume, and related everyday units.'
-		},
-		{
-			question: 'Is conversion done online on a server?',
-			answer: 'No. All math runs in your browser with nothing uploaded.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

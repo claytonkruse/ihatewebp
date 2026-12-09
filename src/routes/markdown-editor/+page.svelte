@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { renderMarkdown } from '$lib/text/markdown';
 
@@ -8,6 +8,11 @@
 
 	let source = $state('# Hello\n\nWrite **Markdown** on the left.\n\n- item one\n- item two\n');
 	let html = $derived(renderMarkdown(source));
+
+	const faqItems = [
+		{ q: 'Is there a live preview?', a: 'Yes. The rendered HTML updates as you edit.' },
+		{ q: 'Is Markdown uploaded?', a: 'No. Editing and preview stay in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -21,6 +26,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Markdown Editor</h1>
 	<p>Write Markdown and see a live HTML preview as you type.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -37,10 +43,4 @@
 	</div>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/markdown-editor/"
-	faqs={[
-		{ question: 'Is there a live preview?', answer: 'Yes. The rendered HTML updates as you edit.' },
-		{ question: 'Is Markdown uploaded?', answer: 'No. Editing and preview stay in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

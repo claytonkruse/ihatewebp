@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -27,6 +27,17 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Which files can I zip?',
+			a: 'Any files your browser can read from disk — images, docs, and more.'
+		},
+		{
+			q: 'Are files uploaded to create the ZIP?',
+			a: 'No. Archiving happens locally; files never leave your device.'
+		}
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +51,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Create a ZIP Archive</h1>
 	<p class:hidden={files?.length}>Select any files to bundle them into one ZIP archive.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -54,16 +66,4 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolOnPageExtras
-	currentHref="/zip/"
-	faqs={[
-		{
-			question: 'Which files can I zip?',
-			answer: 'Any files your browser can read from disk — images, docs, and more.'
-		},
-		{
-			question: 'Are files uploaded to create the ZIP?',
-			answer: 'No. Archiving happens locally; files never leave your device.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

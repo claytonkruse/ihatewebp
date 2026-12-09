@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import * as Select from '$lib/components/ui/select/index.js';
@@ -31,6 +31,14 @@
 			}
 		})();
 	});
+
+	const faqItems = [
+		{
+			q: 'Which algorithms are supported?',
+			a: 'SHA-1, SHA-256, SHA-512, plus HMAC variants when you provide a secret.'
+		},
+		{ q: 'Is input text uploaded?', a: 'No. Hashing uses Web Crypto in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -44,6 +52,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Hash Generator</h1>
 	<p>Hash text with SHA-1, SHA-256, or SHA-512. Add a secret for HMAC when you need it.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -83,13 +92,4 @@
 	{/if}
 </div>
 
-<ToolOnPageExtras
-	currentHref="/hash-generator/"
-	faqs={[
-		{
-			question: 'Which algorithms are supported?',
-			answer: 'SHA-1, SHA-256, SHA-512, plus HMAC variants when you provide a secret.'
-		},
-		{ question: 'Is input text uploaded?', answer: 'No. Hashing uses Web Crypto in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

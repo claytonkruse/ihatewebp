@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { countText } from '$lib/text/count';
 
 	const ta =
@@ -7,6 +7,14 @@
 
 	let input = $state('Type or paste text here.\n\nCount words, characters, lines, and sentences.');
 	let stats = $derived(countText(input));
+
+	const faqItems = [
+		{
+			q: 'What is counted?',
+			a: 'Words, characters, lines, and sentences update as the text changes.'
+		},
+		{ q: 'Does counting upload my draft?', a: 'No. Stats are computed locally in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -20,6 +28,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Word and Character Counter</h1>
 	<p>Live counts for words, characters, lines, and sentences as you type or paste.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -49,16 +58,4 @@
 	</ul>
 </div>
 
-<ToolOnPageExtras
-	currentHref="/word-counter/"
-	faqs={[
-		{
-			question: 'What is counted?',
-			answer: 'Words, characters, lines, and sentences update as the text changes.'
-		},
-		{
-			question: 'Does counting upload my draft?',
-			answer: 'No. Stats are computed locally in your browser.'
-		}
-	]}
-/>
+<ToolFaq items={faqItems} />

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeBase64, encodeBase64 } from '$lib/dev/codecs';
@@ -27,6 +27,14 @@
 		void mode;
 		run();
 	});
+
+	const faqItems = [
+		{
+			q: 'Is UTF-8 supported?',
+			a: 'Yes. Non-ASCII text is handled safely when encoding and decoding.'
+		},
+		{ q: 'Is my text uploaded?', a: 'No. Conversion stays in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +48,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Base64 Encoder / Decoder</h1>
 	<p>Convert text to Base64 and back with UTF-8-safe encoding and decoding.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -60,13 +69,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/base64/"
-	faqs={[
-		{
-			question: 'Is UTF-8 supported?',
-			answer: 'Yes. Non-ASCII text is handled safely when encoding and decoding.'
-		},
-		{ question: 'Is my text uploaded?', answer: 'No. Conversion stays in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

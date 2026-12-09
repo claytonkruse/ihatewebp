@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatJson, minifyJson } from '$lib/dev/formatters';
@@ -33,6 +33,14 @@
 		void input;
 		pretty();
 	});
+
+	const faqItems = [
+		{
+			q: 'What if my JSON is invalid?',
+			a: 'The tool shows a clear error so you can fix the syntax.'
+		},
+		{ q: 'Is JSON uploaded?', a: 'No. Formatting runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -46,6 +54,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">JSON Formatter</h1>
 	<p>Pretty-print or minify JSON. Invalid input shows a clear error message.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -62,13 +71,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/json-formatter/"
-	faqs={[
-		{
-			question: 'What if my JSON is invalid?',
-			answer: 'The tool shows a clear error so you can fix the syntax.'
-		},
-		{ question: 'Is JSON uploaded?', answer: 'No. Formatting runs entirely in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

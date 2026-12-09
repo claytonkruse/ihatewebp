@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { inspectJwt, type JwtInspection } from '$lib/security/jwt';
 
@@ -25,6 +25,14 @@
 			error = err instanceof Error ? err.message : 'Could not decode the token.';
 		}
 	});
+
+	const faqItems = [
+		{
+			q: 'Does this verify signatures?',
+			a: 'No. It decodes and displays claims only — it does not validate signatures.'
+		},
+		{ q: 'Is my token uploaded?', a: 'No. Decoding happens locally in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -40,6 +48,7 @@
 	<p>
 		Decode a JSON Web Token and inspect its header, claims, and expiry. Signatures are not verified.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -78,13 +87,4 @@
 	{/if}
 </div>
 
-<ToolOnPageExtras
-	currentHref="/jwt-inspector/"
-	faqs={[
-		{
-			question: 'Does this verify signatures?',
-			answer: 'No. It decodes and displays claims only — it does not validate signatures.'
-		},
-		{ question: 'Is my token uploaded?', answer: 'No. Decoding happens locally in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

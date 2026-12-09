@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
@@ -14,6 +14,14 @@
 	let cards = $state(true);
 
 	let result = $derived(redactText(input, { emails, phones, cards }));
+
+	const faqItems = [
+		{
+			q: 'What can be redacted?',
+			a: 'Toggle emails, phone numbers, and payment card numbers independently.'
+		},
+		{ q: 'Is pasted text uploaded?', a: 'No. Redaction runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -27,6 +35,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Text Redactor</h1>
 	<p>Paste text and hide emails, phone numbers, and card numbers before you share it.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -54,20 +63,4 @@
 	<CopyTextButton text={result.text} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/text-redactor/"
-	relatedHrefs={[
-		'/text-cleaner/',
-		'/extract-contacts/',
-		'/word-counter/',
-		'/secret-key/',
-		'/jwt-inspector/'
-	]}
-	faqs={[
-		{
-			question: 'What can be redacted?',
-			answer: 'Toggle emails, phone numbers, and payment card numbers independently.'
-		},
-		{ question: 'Is pasted text uploaded?', answer: 'No. Redaction runs entirely in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

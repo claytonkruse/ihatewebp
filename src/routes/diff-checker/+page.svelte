@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { diffText, summarizeDiff } from '$lib/dev/diff';
 
@@ -10,6 +10,14 @@
 	let right = $state('one\nTWO\nthree\nfour\n');
 	let lines = $derived(diffText(left, right));
 	let summary = $derived(summarizeDiff(lines));
+
+	const faqItems = [
+		{
+			q: 'How is the diff shown?',
+			a: 'Changes are highlighted line by line so you can scan differences quickly.'
+		},
+		{ q: 'Is compared text uploaded?', a: 'No. Diffing runs entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -23,6 +31,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">Diff Checker</h1>
 	<p>Compare two blocks of text line by line to spot additions and removals.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -46,13 +55,4 @@
 		>{/each}
 </pre>
 
-<ToolOnPageExtras
-	currentHref="/diff-checker/"
-	faqs={[
-		{
-			question: 'How is the diff shown?',
-			answer: 'Changes are highlighted line by line so you can scan differences quickly.'
-		},
-		{ question: 'Is compared text uploaded?', answer: 'No. Diffing runs entirely in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

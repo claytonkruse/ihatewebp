@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -14,6 +14,14 @@
 	function regenerate() {
 		values = generateUuids(count, version);
 	}
+
+	const faqItems = [
+		{
+			q: 'What is the difference between v4 and v7?',
+			a: 'v4 is random; v7 is time-ordered, which can sort better in databases.'
+		},
+		{ q: 'Are UUIDs logged?', a: 'No. They are generated locally and never uploaded.' }
+	];
 </script>
 
 <svelte:head>
@@ -27,6 +35,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">UUID Generator</h1>
 	<p>Create UUID version 4 (random) or version 7 (time-ordered) identifiers.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -56,13 +65,4 @@
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/uuid-generator/"
-	faqs={[
-		{
-			question: 'What is the difference between v4 and v7?',
-			answer: 'v4 is random; v7 is time-ordered, which can sort better in databases.'
-		},
-		{ question: 'Are UUIDs logged?', answer: 'No. They are generated locally and never uploaded.' }
-	]}
-/>
+<ToolFaq items={faqItems} />

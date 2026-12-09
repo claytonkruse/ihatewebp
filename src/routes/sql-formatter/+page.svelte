@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatSql } from '$lib/dev/formatters';
 
@@ -19,6 +19,14 @@
 			error = err instanceof Error ? err.message : 'Could not format SQL.';
 		}
 	});
+
+	const faqItems = [
+		{
+			q: 'Does this run my SQL?',
+			a: 'No. It only formats the text — nothing is executed against a database.'
+		},
+		{ q: 'Is my query uploaded?', a: 'No. Formatting happens in your browser.' }
+	];
 </script>
 
 <svelte:head>
@@ -32,6 +40,7 @@
 <hgroup>
 	<h1 class="text-3xl font-bold">SQL Formatter</h1>
 	<p>Pretty-print SQL so queries are easier to read, share, and review.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -44,13 +53,4 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolOnPageExtras
-	currentHref="/sql-formatter/"
-	faqs={[
-		{
-			question: 'Does this run my SQL?',
-			answer: 'No. It only formats the text — nothing is executed against a database.'
-		},
-		{ question: 'Is my query uploaded?', answer: 'No. Formatting happens in your browser.' }
-	]}
-/>
+<ToolFaq items={faqItems} />
