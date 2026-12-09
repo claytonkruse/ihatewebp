@@ -28,6 +28,11 @@
 	let oh = $state(254.98);
 	let source = $state<'hex' | 'rgb' | 'hsl' | 'oklch'>('hex');
 
+	function round(n: number, digits: number): number {
+		const f = 10 ** digits;
+		return Math.round(n * f) / f;
+	}
+
 	function applyRgb(rgb: RGB, from: typeof source) {
 		source = from;
 		r = rgb.r;
@@ -35,13 +40,13 @@
 		b = rgb.b;
 		hex = rgbToHex(rgb);
 		const hsl = rgbToHsl(rgb);
-		h = hsl.h;
-		s = hsl.s;
-		l = hsl.l;
+		h = round(hsl.h, 1);
+		s = round(hsl.s, 1);
+		l = round(hsl.l, 1);
 		const oklch = rgbToOklch(rgb);
-		ol = oklch.l;
-		oc = oklch.c;
-		oh = oklch.h;
+		ol = round(oklch.l, 2);
+		oc = round(oklch.c, 4);
+		oh = round(oklch.h, 2);
 	}
 
 	function fromHex() {
