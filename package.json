@@ -12,9 +12,9 @@
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
 		"format": "prettier --write .",
 		"lint": "prettier --check . && eslint .",
+		"sort:words": "node scripts/sort-words.js",
 		"test": "vitest run",
-		"test:watch": "vitest",
-		"sort:words": "node scripts/sort-words.js"
+		"test:watch": "vitest"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^2.1.0",
@@ -40,6 +40,7 @@
 		"eslint-plugin-svelte": "^3.19.0",
 		"formsnap": "^2.0.1",
 		"globals": "^17.6.0",
+		"happy-dom": "^21.0.4",
 		"prettier": "^3.8.4",
 		"prettier-plugin-svelte": "^4.1.1",
 		"prettier-plugin-tailwindcss": "^0.8.0",

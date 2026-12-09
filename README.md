@@ -74,6 +74,18 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Add Caption**          | `/caption/`            | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
 | **Video Compressor**     | `/video-compress/`     | Lower a video's resolution and bitrate. Runs in real time in the browser, so keep the tab visible while it works      |
 | **Image Rounder**        | `/round/`              | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                  |
+| **Crop**                 | `/crop/`               | Free-form crop or fixed ratios (1:1, 16:9, 4:3, 9:16)                                                        |
+| **Resize**               | `/resize/`             | Set width and height in pixels or percent                                                                    |
+| **Batch Resize**         | `/batch-resize/`       | Resize many images and download them as a ZIP                                                                |
+| **Adjustments**          | `/adjust/`             | Brightness, contrast, and saturation                                                                         |
+| **Filters**              | `/filters/`            | Grayscale, sepia, blur, and sharpen                                                                          |
+| **Annotate**             | `/annotate/`           | Draw text, arrows, and boxes                                                                                 |
+| **Screenshot Framer**    | `/screenshot-frame/`   | Place a screenshot on a background with padding, rounded corners, and a shadow                               |
+| **Compression Compare**  | `/compress-compare/`   | Show one image at several JPEG qualities with file sizes                                                     |
+| **Color Palette**        | `/palette/`            | List the main colors in an image                                                                             |
+| **ASCII Art**            | `/ascii/`              | Turn an image into monospace ASCII art                                                                       |
+| **Error Level Analysis** | `/ela/`                | Highlight regions that recompress differently                                                                |
+| **BMP / TIFF / TGA**     | `/export-formats/`     | Export formats browsers cannot encode natively                                                               |
 
 ### Misc.
 
@@ -195,7 +207,7 @@ The dev server starts at <http://localhost:5173>. Add `-- --open` to open it in 
 | `pnpm check:watch` | Type-check in watch mode                                 |
 | `pnpm format`      | Format everything with Prettier                          |
 | `pnpm lint`        | Check formatting with Prettier and lint with ESLint      |
-| `pnpm test`        | Run Vitest unit tests                                    |
+| `pnpm test`        | Run the Vitest unit tests                                |
 
 Use `pnpm check`, `pnpm lint`, and `pnpm test` before committing.
 
@@ -316,22 +328,22 @@ Each unchecked line is one tool or one change. Everything runs in the browser, b
 
 ### Images
 
-- [ ] Cropper: free-form crop and fixed aspect ratios
-- [ ] Resizer: set width and height in pixels or percent (the compressor only sets height)
-- [ ] Batch resizer: resize many images at once and download them as a ZIP
-- [ ] Adjustments: brightness, contrast, and saturation
-- [ ] Filters: grayscale, sepia, blur, and sharpen
-- [ ] Annotate: draw text, arrows, and boxes on an image
-- [ ] Screenshot framer: place a screenshot on a background with padding, rounded corners, and a shadow
-- [ ] Compression comparison: show one image at several quality levels side by side, with file sizes
-- [ ] Color palette extractor: list the main colors in an image
-- [ ] Squircle shape as an option in the SVG rasterizer
-- [ ] More output formats: BMP, TIFF, and TGA (browsers cannot encode these, so each needs its own encoder)
-- [ ] ASCII art from an image
-- [ ] Error level analysis: re-save a JPEG at a known quality and highlight the areas that change differently, which shows likely edits
-- [ ] Upscaler _(needs a model)_
-- [ ] OCR, copying text out of an image _(needs a model)_
-- [ ] Font identifier _(needs a model and a font database)_
+- [x] Cropper: free-form crop and fixed aspect ratios
+- [x] Resizer: set width and height in pixels or percent (the compressor only sets height)
+- [x] Batch resizer: resize many images at once and download them as a ZIP
+- [x] Adjustments: brightness, contrast, and saturation
+- [x] Filters: grayscale, sepia, blur, and sharpen
+- [x] Annotate: draw text, arrows, and boxes on an image
+- [x] Screenshot framer: place a screenshot on a background with padding, rounded corners, and a shadow
+- [x] Compression comparison: show one image at several quality levels side by side, with file sizes
+- [x] Color palette extractor: list the main colors in an image
+- [x] Squircle shape as an option in the SVG rasterizer
+- [x] More output formats: BMP, TIFF, and TGA (browsers cannot encode these, so each needs its own encoder)
+- [x] ASCII art from an image
+- [x] Error level analysis: re-save a JPEG at a known quality and highlight the areas that change differently, which shows likely edits
+- [ ] Upscaler _(needs a model)_ — deferred: would require shipping a large in-browser ML model
+- [ ] OCR, copying text out of an image _(needs a model)_ — deferred: would require shipping a large in-browser ML model
+- [ ] Font identifier _(needs a model and a font database)_ — deferred: needs both a model and a font database
 
 ### Reverse image search
 
