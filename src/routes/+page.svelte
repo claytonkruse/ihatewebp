@@ -92,7 +92,27 @@
 					</Tooltip.Root>
 				</li>
 				<li><Button variant="outline" href="/compress/">Compress Image</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">GIFs</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/video-to-gif/">Video to GIF</Button></li>
+				<li><Button variant="outline" href="/gif-frames/">GIF Frames</Button></li>
+				<li><Button variant="outline" href="/gif-crop/">GIF Cropper</Button></li>
+				<li><Button variant="outline" href="/gif-optimize/">GIF Optimizer</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Video</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/video-compress/">Compress Video</Button></li>
+				<li><Button variant="outline" href="/video-trim/">Trim Video</Button></li>
+				<li><Button variant="outline" href="/video-crop/">Crop Video</Button></li>
+				<li><Button variant="outline" href="/video-thumbnail/">Thumbnail Grabber</Button></li>
+				<li><Button variant="outline" href="/video-convert/">Format Converter</Button></li>
 			</ul>
 		</nav>
 
