@@ -191,6 +191,18 @@
 					</Tooltip.Root>
 				</li>
 				<li><Button variant="outline" href="/compress/">Compress Image</Button></li>
+				<li><Button variant="outline" href="/crop/">Crop</Button></li>
+				<li><Button variant="outline" href="/resize/">Resize</Button></li>
+				<li><Button variant="outline" href="/batch-resize/">Batch Resize</Button></li>
+				<li><Button variant="outline" href="/adjust/">Adjustments</Button></li>
+				<li><Button variant="outline" href="/filters/">Filters</Button></li>
+				<li><Button variant="outline" href="/annotate/">Annotate</Button></li>
+				<li><Button variant="outline" href="/screenshot-frame/">Screenshot Framer</Button></li>
+				<li><Button variant="outline" href="/compress-compare/">Compression Compare</Button></li>
+				<li><Button variant="outline" href="/palette/">Color Palette</Button></li>
+				<li><Button variant="outline" href="/ascii/">ASCII Art</Button></li>
+				<li><Button variant="outline" href="/ela/">Error Level Analysis</Button></li>
+				<li><Button variant="outline" href="/export-formats/">BMP / TIFF / TGA</Button></li>
 				<li><Button variant="outline" href="/video-compress/">Compress Video</Button></li>
 			</ul>
 		</nav>
@@ -219,10 +231,77 @@
 		</nav>
 
 		<nav class="mt-4">
+			<h2 class="text-lg font-bold">PDF</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/merge-pdfs/">Merge PDFs</Button></li>
+				<li><Button variant="outline" href="/split-pdf/">Split PDF</Button></li>
+				<li><Button variant="outline" href="/compress-pdf/">Compress PDF</Button></li>
+				<li><Button variant="outline" href="/sign-pdf/">Sign PDF</Button></li>
+				<li><Button variant="outline" href="/watermark-pdf/">Watermark PDF</Button></li>
+				<li><Button variant="outline" href="/password-pdf/">Password-Protect PDF</Button></li>
+				<li><Button variant="outline" href="/pdf-to-images/">PDF to Images</Button></li>
+				<li><Button variant="outline" href="/pdf-to-text/">PDF to Text</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Business</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/invoice/">Invoice Generator</Button></li>
+				<li><Button variant="outline" href="/receipt/">Receipt Generator</Button></li>
+				<li><Button variant="outline" href="/expense-report/">Expense Report</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
 			<h2 class="text-lg font-bold">General Utilities</h2>
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/zip/">File Zipper</Button></li>
 				<li><Button variant="outline" href="/unzip/">File Unzipper</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">QR codes</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/qr-generator/">QR Generator</Button></li>
+				<li><Button variant="outline" href="/qr-reader/">QR Reader</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Security</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/secret-key/">Secret Key</Button></li>
+				<li><Button variant="outline" href="/text-redactor/">Text Redactor</Button></li>
+				<li><Button variant="outline" href="/jwt-inspector/">JWT Inspector</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Developer</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/regex-tester/">Regex Tester</Button></li>
+				<li><Button variant="outline" href="/diff-checker/">Diff Checker</Button></li>
+				<li><Button variant="outline" href="/hash-generator/">Hash Generator</Button></li>
+				<li><Button variant="outline" href="/uuid-generator/">UUID Generator</Button></li>
+				<li><Button variant="outline" href="/nanoid-generator/">Nano ID</Button></li>
+				<li><Button variant="outline" href="/base64/">Base64</Button></li>
+				<li><Button variant="outline" href="/url-encoder/">URL Encoder</Button></li>
+				<li><Button variant="outline" href="/html-entities/">HTML Entities</Button></li>
+				<li><Button variant="outline" href="/json-formatter/">JSON Formatter</Button></li>
+				<li><Button variant="outline" href="/yaml-formatter/">YAML Formatter</Button></li>
+				<li><Button variant="outline" href="/sql-formatter/">SQL Formatter</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Text</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/markdown-editor/">Markdown Editor</Button></li>
+				<li><Button variant="outline" href="/text-cleaner/">Text Cleaner</Button></li>
+				<li><Button variant="outline" href="/word-counter/">Word Counter</Button></li>
+				<li><Button variant="outline" href="/extract-contacts/">Extract URLs & Emails</Button></li>
 			</ul>
 		</nav>
 	</div>

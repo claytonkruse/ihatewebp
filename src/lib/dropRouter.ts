@@ -12,6 +12,26 @@ const IMAGE_TOOLS: ToolOption[] = [
 	{ href: '/convert/png/', label: 'Convert to PNG', description: 'Save as PNG' },
 	{ href: '/convert/jpeg/', label: 'Convert to JPEG', description: 'Save as JPEG' },
 	{ href: '/compress/', label: 'Compress', description: 'Shrink the file size' },
+	{ href: '/crop/', label: 'Crop', description: 'Free-form or fixed-ratio crop' },
+	{ href: '/resize/', label: 'Resize', description: 'Set width and height' },
+	{ href: '/batch-resize/', label: 'Batch Resize', description: 'Resize many images to a ZIP' },
+	{ href: '/adjust/', label: 'Adjustments', description: 'Brightness, contrast, saturation' },
+	{ href: '/filters/', label: 'Filters', description: 'Grayscale, sepia, blur, sharpen' },
+	{ href: '/annotate/', label: 'Annotate', description: 'Draw text, arrows, and boxes' },
+	{
+		href: '/screenshot-frame/',
+		label: 'Screenshot Framer',
+		description: 'Frame a screenshot on a background'
+	},
+	{
+		href: '/compress-compare/',
+		label: 'Compression Compare',
+		description: 'Compare JPEG qualities and sizes'
+	},
+	{ href: '/palette/', label: 'Color Palette', description: 'List the main colors' },
+	{ href: '/ascii/', label: 'ASCII Art', description: 'Turn the image into ASCII' },
+	{ href: '/ela/', label: 'Error Level Analysis', description: 'Highlight recompression differences' },
+	{ href: '/export-formats/', label: 'BMP / TIFF / TGA', description: 'Export uncommon formats' },
 	{ href: '/flip/', label: 'Flip', description: 'Mirror horizontally or vertically' },
 	{ href: '/rotate/', label: 'Rotate', description: 'Rotate in 90° steps' },
 	{ href: '/caption/', label: 'Add Caption', description: 'Polaroid or bar caption' },
@@ -30,6 +50,17 @@ const IMAGE_TOOLS: ToolOption[] = [
 		label: 'Reverse Image Search',
 		description: 'Search with a public image URL'
 	}
+];
+
+const PDF_TOOLS: ToolOption[] = [
+	{ href: '/merge-pdfs/', label: 'Merge PDFs', description: 'Combine PDFs into one' },
+	{ href: '/split-pdf/', label: 'Split PDF', description: 'Split pages into files' },
+	{ href: '/compress-pdf/', label: 'Compress PDF', description: 'Reduce PDF size' },
+	{ href: '/sign-pdf/', label: 'Sign PDF', description: 'Add a signature' },
+	{ href: '/watermark-pdf/', label: 'Watermark PDF', description: 'Add a watermark' },
+	{ href: '/password-pdf/', label: 'Password-Protect PDF', description: 'Encrypt with a password' },
+	{ href: '/pdf-to-images/', label: 'PDF to Images', description: 'Render pages as images' },
+	{ href: '/pdf-to-text/', label: 'PDF to Text', description: 'Extract text from a PDF' }
 ];
 
 const SVG_TOOLS: ToolOption[] = [
@@ -79,6 +110,8 @@ export function toolsForDetectedType(detected: DetectedFileType | undefined): To
 			return SVG_TOOLS;
 		case 'zip':
 			return ARCHIVE_TOOLS;
+		case 'pdf':
+			return PDF_TOOLS;
 		default:
 			break;
 	}
@@ -92,6 +125,8 @@ export function toolsForDetectedType(detected: DetectedFileType | undefined): To
 			return VIDEO_TOOLS;
 		case 'archive':
 			return ARCHIVE_TOOLS;
+		case 'document':
+			return PDF_TOOLS;
 		default:
 			return [
 				{

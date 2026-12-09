@@ -227,6 +227,60 @@ export class ImageUtils {
 		return ImageUtils.finish(canvas, img, 'image/png');
 	}
 
+	static async crop(
+		oldURL: string,
+		x: number,
+		y: number,
+		width: number,
+		height: number
+	): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(width, height);
+		ctx.drawImage(img, x, y, width, height, 0, 0, width, height);
+		return ImageUtils.finish(canvas, img, 'image/png');
+	}
+
+	static async resize(
+		oldURL: string,
+		width: number,
+		height: number,
+		fmt: string = 'png'
+	): Promise<string> {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(width, height);
+		ctx.imageSmoothingQuality = 'high';
+		ctx.drawImage(img, 0, 0, width, height);
+		return ImageUtils.finish(canvas, img, 'image/' + fmt);
+	}
+
+	static getImageData(canvas: HTMLCanvasElement): ImageData {
+		return canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+	}
+
+	static async toCanvas(oldURL: string) {
+		const img = await ImageUtils.loadURL(oldURL);
+		const { canvas, ctx } = ImageUtils.createCanvas(img.width, img.height);
+		ctx.drawImage(img, 0, 0);
+		img.remove();
+		return { canvas, ctx };
+	}
+
+	static canvasToDataURL(canvas: HTMLCanvasElement, type: string = 'image/png'): string {
+		const url = canvas.toDataURL(type);
+		canvas.remove();
+		return url;
+	}
+
+	// Rasterize then optionally clip to a squircle before encoding as PNG.
+	static async rasterizeSquircle(
+		old: ImageSource,
+		height: number = 1080,
+		bgColor: string = '#00000000'
+	): Promise<string> {
+		const scaled = await ImageUtils.scaleV(old, height, bgColor, 'png');
+		return ImageUtils.round(scaled, 'squircle');
+	}
+
 	private static createCanvas(width: number, height: number) {
 		const canvas = document.createElement('canvas');
 		canvas.width = width;
