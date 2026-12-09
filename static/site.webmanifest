@@ -1,6 +1,8 @@
 {
 	"name": "iHATEWebP",
 	"short_name": "ih8webp",
+	"description": "Free private browser tools for images, PDFs, video, GIFs, and everyday file chores. Nothing is uploaded.",
+	"lang": "en",
 	"start_url": "/",
 	"scope": "/",
 	"icons": [
@@ -9,5 +11,6 @@
 	],
 	"theme_color": "#f00",
 	"background_color": "#f00",
-	"display": "standalone"
+	"display": "standalone",
+	"categories": ["utilities", "productivity"]
 }

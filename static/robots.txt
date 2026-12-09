@@ -1,0 +1,5 @@
+# https://ihatewebp.com — static PWA; all tools are public and indexable.
+User-agent: *
+Allow: /
+
+Sitemap: https://ihatewebp.com/sitemap.xml

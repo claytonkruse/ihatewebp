@@ -56,6 +56,14 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Letterbox Image - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pad an image to any aspect ratio with letterbox or pillarbox bars. Free, private, and no uploads."
+	/>
+</svelte:head>
+
 <hgroup>
 	<h1 class="text-3xl font-bold">Letterbox</h1>
 	<p>

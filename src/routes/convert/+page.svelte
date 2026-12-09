@@ -28,7 +28,11 @@
 </script>
 
 <svelte:head>
-	<title>Image Converters - Toolbox</title>
+	<title>Image Converters - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Free in-browser image converters for PNG, JPEG, WebP, and AVIF. No uploads, accounts, or limits."
+	/>
 </svelte:head>
 
 <hgroup class="mb-2">

@@ -9,6 +9,7 @@
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import CommandPalette, { openCommandPalette } from '$lib/components/CommandPalette.svelte';
 	import { toolForPath, toolSlug } from '$lib/toolRegistry';
+	import { SITE_NAME, DEFAULT_DESCRIPTION, absoluteUrl, canonicalPath } from '$lib/site';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	let { children } = $props();
 
@@ -35,6 +36,22 @@
 
 	const isHome = $derived(page.route.id === '/');
 	const tool = $derived(toolForPath(page.url.pathname));
+	const canonical = $derived(absoluteUrl(canonicalPath(page.url.pathname)));
+	const ogImage = $derived(absoluteUrl('/og-default.jpg'));
+	const defaultOgTitle = $derived(
+		isHome
+			? `${SITE_NAME} - Convert .webp to .png for Free`
+			: tool
+				? `${tool.name} - ${SITE_NAME}`
+				: SITE_NAME
+	);
+	const defaultOgDescription = $derived(
+		isHome
+			? DEFAULT_DESCRIPTION
+			: tool
+				? `${tool.description}. Free, private, and processed in your browser — nothing is uploaded.`
+				: DEFAULT_DESCRIPTION
+	);
 
 	let isMac = $state(false);
 	$effect(() => {
@@ -54,6 +71,26 @@
 		});
 	});
 </script>
+
+<svelte:head>
+	<link rel="canonical" href={canonical} />
+	<meta name="application-name" content={SITE_NAME} />
+	<meta name="theme-color" content="#ff0000" />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:title" content={defaultOgTitle} />
+	<meta property="og:description" content={defaultOgDescription} />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:width" content="1280" />
+	<meta property="og:image:height" content="720" />
+	<meta property="og:image:alt" content="{SITE_NAME} — free private browser tools" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={defaultOgTitle} />
+	<meta name="twitter:description" content={defaultOgDescription} />
+	<meta name="twitter:image" content={ogImage} />
+</svelte:head>
 
 <ModeWatcher disableTransitions={false} />
 

@@ -36,6 +36,10 @@
 
 <svelte:head>
 	<title>Rasterize Vector Graphic (SVG to PNG) - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Turn an SVG into a PNG at any resolution in your browser. Free, private, and no uploads."
+	/>
 </svelte:head>
 
 <hgroup>
