@@ -1,0 +1,77 @@
+<script lang="ts">
+	import FileSelector from '$lib/components/FileSelector.svelte';
+	import ImagePreview from '$lib/components/ImagePreview.svelte';
+	import { Button } from '$lib/components/ui/button';
+	import { ImageUtils } from '$lib/imageUtils';
+	import { encodeBmp } from '$lib/formats/bmp';
+	import { encodeTga } from '$lib/formats/tga';
+	import { encodeTiff } from '$lib/formats/tiff';
+	import { Save } from '$lib/icons';
+
+	let files: FileList | undefined = $state();
+	let src = $state('');
+	let error = $state('');
+
+	$effect(() => {
+		(async () => {
+			if (!files?.length) {
+				src = '';
+				return;
+			}
+			src = await ImageUtils.readDataURL(files[0]);
+		})();
+	});
+
+	async function exportAs(kind: 'bmp' | 'tiff' | 'tga') {
+		if (!src || !files?.[0]) return;
+		error = '';
+		try {
+			const { canvas, ctx } = await ImageUtils.toCanvas(src);
+			const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			const buffer =
+				kind === 'bmp' ? encodeBmp(imageData) : kind === 'tiff' ? encodeTiff(imageData) : encodeTga(imageData);
+			const mime =
+				kind === 'bmp' ? 'image/bmp' : kind === 'tiff' ? 'image/tiff' : 'image/x-targa';
+			const blob = new Blob([new Uint8Array(buffer)], { type: mime });
+			const name = files[0].name.replace(/\.[^.]+$/, '') + '.' + kind;
+			ImageUtils.save(URL.createObjectURL(blob), name);
+			canvas.remove();
+		} catch (err) {
+			error = err instanceof Error ? err.message : 'Could not encode that format.';
+		}
+	}
+</script>
+
+<svelte:head>
+	<title>Export BMP, TIFF, TGA - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Export an image as BMP, TIFF, or TGA. Browsers cannot encode these natively, so each uses a small in-browser encoder."
+	/>
+</svelte:head>
+
+<hgroup>
+	<h1 class="text-3xl font-bold">More Output Formats</h1>
+	<p class:hidden={files?.length}>Export BMP, TIFF, or TGA without leaving your browser.</p>
+</hgroup>
+
+<br />
+<FileSelector accept="image/*" preview bind:files>
+	{#if src}
+		<br />
+		<ImagePreview {src} />
+	{/if}
+</FileSelector>
+
+{#if src}
+	<br />
+	<div class="flex flex-wrap justify-center gap-1">
+		<Button class="gap-1" onclick={() => exportAs('bmp')}><Save /> BMP</Button>
+		<Button class="gap-1" onclick={() => exportAs('tiff')}><Save /> TIFF</Button>
+		<Button class="gap-1" onclick={() => exportAs('tga')}><Save /> TGA</Button>
+	</div>
+{/if}
+
+{#if error}
+	<p class="mt-2 text-destructive">{error}</p>
+{/if}
