@@ -19,6 +19,14 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Flip Image - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Mirror an image horizontally or vertically in your browser. Free, private, and no uploads."
+	/>
+</svelte:head>
+
 <h1 class="text-3xl font-bold">Flip Image</h1>
 
 <br />

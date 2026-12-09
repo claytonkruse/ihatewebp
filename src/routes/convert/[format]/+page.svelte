@@ -105,6 +105,10 @@
 
 <svelte:head>
 	<title>Convert to {format} - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Convert images to {format} in your browser. Bulk convert, free, private, and no uploads."
+	/>
 </svelte:head>
 
 {#if !submitted}
@@ -146,7 +150,7 @@
 		{/if}
 	</form>
 {:else if !done}
-	<h1 class="text-3xl">Converting Files...</h1>
+	<p class="text-3xl font-bold" role="status" aria-live="polite">Converting Files...</p>
 	<p>Your download should start automatically.</p>
 	<p class="uppercase">{numConverted}/{numFiles} Converted</p>
 	<Progress value={numConverted} max={numFiles} />
@@ -156,6 +160,6 @@
 	{/if}
 	<p>{error}</p>
 {:else}
-	<h1 class="mb-3 text-3xl">Thank you for using my image converter!</h1>
+	<p class="mb-3 text-3xl font-bold">Thank you for using my image converter!</p>
 	<Button onclick={reset}>Convert More</Button>
 {/if}

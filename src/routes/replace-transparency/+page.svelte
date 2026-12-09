@@ -21,6 +21,10 @@
 
 <svelte:head>
 	<title>Replace Image Transparency - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Flatten transparent pixels onto a solid background color and export as JPEG. Free and private."
+	/>
 </svelte:head>
 
 <hgroup>

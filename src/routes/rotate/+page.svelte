@@ -28,6 +28,14 @@
 	import RotateIcon from '~icons/tabler/rotate-clockwise-2';
 </script>
 
+<svelte:head>
+	<title>Rotate Image - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Rotate an image by 90°, 180°, or 270° in your browser. Free, private, and no uploads."
+	/>
+</svelte:head>
+
 <h1 class="text-xl font-bold">Rotate Image</h1>
 
 {#if src}

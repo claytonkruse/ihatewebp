@@ -1,5 +1,9 @@
 <svelte:head>
 	<title>Contributing - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Suggest features, share a tool idea, or support iHATEWebP — the free private browser toolbox."
+	/>
 </svelte:head>
 
 <h1 class="text-3xl">Contributing</h1>
