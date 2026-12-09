@@ -6,6 +6,8 @@
 	import { ImageUtils } from '$lib/imageUtils';
 	import ImagePreview from '$lib/components/ImagePreview.svelte';
 	import ResolutionSelector from '$lib/components/ResolutionSelector.svelte';
+	import { IMAGE_PLATFORMS, type ImagePlatform } from '$lib/imagePlatforms';
+	import { dataUrlBytes, fitUnderSize } from '$lib/imageCompress';
 
 	let files: FileList | undefined = $state();
 	let src = $state('');
@@ -13,6 +15,10 @@
 	let newRes = $state(1080); // This should be overridden by the file's original resolution.
 	let fileSize = $derived(getDataURLFileSize(src));
 	let newFmt = $state('JPEG');
+	// With a platform chosen, the resolution and quality are picked to fit under its size limit.
+	let platform: ImagePlatform | undefined = $state();
+	let fitNote = $state('');
+	let fitRun = 0;
 	$effect(() => {
 		(async () => {
 			const dataURL = await ImageUtils.readDataURL(files![0]);
@@ -24,8 +30,32 @@
 		})();
 	});
 	$effect(() => {
+		const file = files![0];
+		const fmt = newFmt.toLowerCase();
+		const target = platform;
+		const run = ++fitRun;
 		(async () => {
-			src = await ImageUtils.scaleV(files![0], newRes, undefined, newFmt.toLowerCase());
+			if (!target) {
+				fitNote = '';
+				src = await ImageUtils.scaleV(file, newRes, undefined, fmt);
+				return;
+			}
+			fitNote = 'Fitting…';
+			const result = await fitUnderSize({
+				maxBytes: target.maxMB * 1024 * 1024,
+				startHeight: oldRes || newRes,
+				lossy: fmt !== 'png',
+				size: async (height, quality) =>
+					dataUrlBytes(await ImageUtils.scaleV(file, height, undefined, fmt, quality))
+			});
+			if (run !== fitRun) return;
+			const out = await ImageUtils.scaleV(file, result.height, undefined, fmt, result.quality);
+			if (run !== fitRun) return;
+			src = out;
+			const quality = fmt === 'png' ? '' : ` at ${Math.round(result.quality * 100)}% quality`;
+			fitNote = result.fits
+				? `Fits under ${target.maxMB} MB: ${result.height}p${quality}`
+				: `Could not get under ${target.maxMB} MB. Smallest result: ${result.height}p${quality}`;
 		})();
 	});
 
@@ -103,11 +133,37 @@
 
 	<!-- Disable quality buttons based on Max File Size -->
 	<br />
-	<hgroup>
-		<h2 class="font-bold">Vertical Resolution</h2>
-		<p><small>Originally {oldRes}</small></p>
-	</hgroup>
-	<ResolutionSelector maxShown={oldRes} bind:value={newRes} />
+	<h2 class="font-bold">Platform preset</h2>
+	<div class="mx-auto flex max-w-xl flex-wrap justify-center gap-1">
+		<Button
+			size="sm"
+			variant={platform ? 'outline' : 'default'}
+			onclick={() => (platform = undefined)}>Custom</Button
+		>
+		{#each IMAGE_PLATFORMS as p (p.id)}
+			<Button
+				size="sm"
+				variant={platform?.id === p.id ? 'default' : 'outline'}
+				onclick={() => (platform = p)}
+			>
+				{p.label}
+			</Button>
+		{/each}
+	</div>
+	{#if platform}
+		<p class="mt-1 text-sm text-muted-foreground">
+			Limit: about {platform.maxMB} MB{platform.note ? `. ${platform.note}` : ''}. Limits are
+			approximate.
+		</p>
+		<p class="mt-1 text-sm" role="status">{fitNote}</p>
+	{:else}
+		<br />
+		<hgroup>
+			<h2 class="font-bold">Vertical Resolution</h2>
+			<p><small>Originally {oldRes}</small></p>
+		</hgroup>
+		<ResolutionSelector maxShown={oldRes} bind:value={newRes} />
+	{/if}
 
 	<br />
 	<h2 class="font-bold">New File Size</h2>

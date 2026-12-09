@@ -97,7 +97,8 @@ export class ImageUtils {
 		old?: ImageSource,
 		height: number = 1080,
 		bgColor: string = '#00000000',
-		fmt: string = 'png'
+		fmt: string = 'png',
+		quality?: number
 	): Promise<string> {
 		if (!old) return '';
 		const img = await ImageUtils.load(old);
@@ -106,7 +107,7 @@ export class ImageUtils {
 		ImageUtils.fill(ctx, canvas, bgColor);
 		ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-		return ImageUtils.finish(canvas, img, 'image/' + fmt);
+		return ImageUtils.finish(canvas, img, 'image/' + fmt, quality);
 	}
 
 	static async letterbox(oldURL: string, ratio: number, color: string = '#000'): Promise<string> {
@@ -330,8 +331,13 @@ export class ImageUtils {
 	}
 
 	// Encodes the canvas and removes the temporary elements.
-	private static finish(canvas: HTMLCanvasElement, img: HTMLImageElement, type: string): string {
-		const url = canvas.toDataURL(type);
+	private static finish(
+		canvas: HTMLCanvasElement,
+		img: HTMLImageElement,
+		type: string,
+		quality?: number
+	): string {
+		const url = canvas.toDataURL(type, quality);
 
 		img.remove();
 		canvas.remove();
