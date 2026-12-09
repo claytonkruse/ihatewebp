@@ -17,7 +17,7 @@
 	] as const;
 </script>
 
-<footer class="mt-16 border-t border-border/80 pt-10 pb-12">
+<footer class="border-t border-border/80 pt-10 pb-12">
 	<nav class="mx-auto max-w-5xl text-left" aria-label="Site">
 		<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div class="min-w-0">
