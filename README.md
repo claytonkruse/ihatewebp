@@ -72,6 +72,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                     |
 | **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                         |
 | **Add Caption**          | `/caption/`            | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
+| **Video Compressor**     | `/video-compress/`     | Lower a video's resolution and bitrate. Runs in real time in the browser, so keep the tab visible while it works      |
 | **Image Rounder**        | `/round/`              | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                  |
 
 ### Misc.
@@ -273,7 +274,7 @@ pnpm preview   # sanity-check the build locally
   - [x] Service worker
   - [ ] Downloadable version (Ctrl+S saveable?)
 - [x] Website icon maker
-- [ ] Video compressor
+- [x] Video compressor
 - [ ] Image metadata viewer
 - [ ] Image metadata remover
 - [x] Dice roller

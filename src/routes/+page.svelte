@@ -92,6 +92,7 @@
 					</Tooltip.Root>
 				</li>
 				<li><Button variant="outline" href="/compress/">Compress Image</Button></li>
+				<li><Button variant="outline" href="/video-compress/">Compress Video</Button></li>
 			</ul>
 		</nav>
 
