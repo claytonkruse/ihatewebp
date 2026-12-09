@@ -19,7 +19,6 @@ const FIXED_NON_TOOL = new Set([
 	'/about/',
 	'/analytics/',
 	'/privacy/',
-	'/contributing/',
 	'/password-generators/passphrase/',
 	'/password-generators/passcode/',
 	'/password-generators/pin/'

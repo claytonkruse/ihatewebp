@@ -11,7 +11,6 @@
 		{ href: '/about/', label: 'About' },
 		{ href: '/about/#privacy', label: 'Privacy' },
 		{ href: '/analytics/', label: 'Analytics' },
-		{ href: '/contributing/', label: 'Contributing' },
 		{ href: GITHUB_URL, label: 'GitHub', external: true },
 		{ href: 'https://claytonkruse.com/', label: 'Clayton Kruse', external: true }
 	] as const;

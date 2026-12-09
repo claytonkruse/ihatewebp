@@ -11,7 +11,6 @@ The site is English-only (`lang="en"`). There are no hreflang alternates and no 
 - Home (all tools by category): https://ihatewebp.com/
 - About: https://ihatewebp.com/about/
 - Privacy (no-upload / local processing claims): https://ihatewebp.com/about/#privacy
-- Contributing: https://ihatewebp.com/contributing/
 - Sitemap: https://ihatewebp.com/sitemap.xml
 - Robots: https://ihatewebp.com/robots.txt
 

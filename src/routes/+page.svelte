@@ -14,6 +14,7 @@
 	import { stashFile } from '$lib/pendingFile';
 	import Seo from '$lib/components/Seo.svelte';
 	import { homeJsonLd } from '$lib/jsonLd';
+	import { GITHUB_URL } from '$lib/site';
 
 	let dropActive = $state(false);
 	let dragDepth = 0;
@@ -420,7 +421,10 @@
 		{/each}
 		{#if resultCount === 0}
 			<p class="py-12 text-center text-muted-foreground">
-				No tool matches “{query}”. <a class="underline" href="/contributing/">Suggest one?</a>
+				No tool matches “{query}”.
+				<a class="underline" href={GITHUB_URL} target="_blank" rel="noopener noreferrer"
+					>Suggest one?</a
+				>
 			</p>
 		{/if}
 	</div>
