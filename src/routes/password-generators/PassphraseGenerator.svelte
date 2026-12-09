@@ -58,21 +58,15 @@
 	// Each pick adds one word per space in its entry. "ab initio" adds two words.
 	const wordsIn = (entry: string) => entry.split(' ').length;
 
-	// Draws picks until the passphrase has at least `target` words. Locked picks keep their
-	// position, and the rest are drawn again.
-	function buildPicks(current: Pick[] | undefined, target: number, pool: string[]): Pick[] {
+	// Draws picks until the passphrase has at least `target` words. A locked slot is
+	// filled with its locked entry, and the other slots are drawn again.
+	function buildPicks(locks: (string | undefined)[], target: number, pool: string[]): Pick[] {
 		const picks: Pick[] = [];
 		let words = 0;
-		for (let j = 0; ; j++) {
-			const kept = current?.[j];
-			if (kept?.locked) {
-				picks.push(kept);
-				words += wordsIn(kept.entry);
-				continue;
-			}
-			if (words >= target) break;
-			const entry = pickRandomEntry(pool);
-			picks.push({ entry, locked: false });
+		for (let j = 0; j < locks.length || words < target; j++) {
+			const locked = locks[j];
+			const entry = locked ?? pickRandomEntry(pool);
+			picks.push({ entry, locked: locked !== undefined });
 			words += wordsIn(entry);
 		}
 		return picks;
@@ -192,31 +186,70 @@
 		return [...new Set(pool)];
 	});
 
-	function buildPassphrase(current: Passphrase | undefined): Passphrase {
+	// Dragged word position, set while a word chip is being dragged.
+	let dragFrom: number | undefined;
+
+	function moveItem<T>(items: T[], from: number, to: number): T[] {
+		const copy = [...items];
+		const [item] = copy.splice(from, 1);
+		copy.splice(to, 0, item);
+		return copy;
+	}
+
+	// Positions are shared by every passphrase, so the move applies to all of them, and
+	// each locked slot moves with its word.
+	function movePosition(from: number, to: number) {
+		if (from === to) return;
+		for (const phrase of phrases) {
+			if (from < phrase.picks.length && to < phrase.picks.length) {
+				phrase.picks = moveItem(phrase.picks, from, to);
+			}
+		}
+		const slots = [...lockedSlots];
+		while (slots.length <= Math.max(from, to)) slots.push(undefined);
+		lockedSlots = moveItem(slots, from, to);
+	}
+
+	function buildPassphrase(locks: (string | undefined)[]): Passphrase {
 		return {
-			picks: buildPicks(current?.picks, wordCount, wordPool),
+			picks: buildPicks(locks, wordCount, wordPool),
 			punctuation: pickPunctuation()
 		};
 	}
 
+	// Locks are kept by position, so a locked word appears in the same spot in every
+	// passphrase, including after a reroll.
+	let lockedSlots = $state<(string | undefined)[]>([]);
+
 	// Passphrases are only rebuilt when the count, word count, word pool or regenerate
 	// changes. Separator, capitalization and punctuation just reformat them.
 	let phrases = $state<Passphrase[]>(
-		Array.from({ length: prefs.count }, () => buildPassphrase(undefined))
+		Array.from({ length: prefs.count }, () => buildPassphrase([]))
 	);
 
 	function regenerate() {
-		phrases = Array.from({ length: count }, (_, i) =>
-			buildPassphrase(lockWords ? phrases[i] : undefined)
-		);
+		const locks = lockWords ? lockedSlots : [];
+		phrases = Array.from({ length: count }, () => buildPassphrase(locks));
 	}
 
 	function toggleLock(i: number, j: number) {
-		const pick = phrases[i].picks[j];
-		pick.locked = !pick.locked;
+		const entry = phrases[i].picks[j].entry;
+		const locking = lockedSlots[j] === undefined;
+
+		const slots = [...lockedSlots];
+		slots[j] = locking ? entry : undefined;
+		lockedSlots = slots;
+
+		for (const phrase of phrases) {
+			const pick = phrase.picks[j];
+			if (!pick) continue;
+			if (locking) pick.entry = entry;
+			pick.locked = locking;
+		}
 	}
 
 	function clearLocks() {
+		lockedSlots = [];
 		for (const phrase of phrases) for (const pick of phrase.picks) pick.locked = false;
 	}
 
@@ -359,20 +392,34 @@
 				{#if lockWords}
 					<div class="flex flex-wrap gap-1">
 						{#each phrases[i].picks as pick, j (j)}
-							<Button
-								variant={pick.locked ? 'default' : 'outline'}
-								size="sm"
-								aria-pressed={pick.locked}
-								title={pick.locked ? 'Unlock this word' : 'Lock this word'}
-								onclick={() => toggleLock(i, j)}
+							<div
+								draggable="true"
+								class="cursor-grab"
+								ondragstart={() => (dragFrom = j)}
+								ondragover={(e) => e.preventDefault()}
+								ondrop={(e) => {
+									e.preventDefault();
+									if (dragFrom !== undefined) movePosition(dragFrom, j);
+									dragFrom = undefined;
+								}}
+								ondragend={() => (dragFrom = undefined)}
+								role="listitem"
 							>
-								{#if pick.locked}
-									<LockIcon class="size-3" />
-								{:else}
-									<LockOpenIcon class="size-3" />
-								{/if}
-								{formatPick(pick.entry, capitalization, wordSeparator, j === 0)}
-							</Button>
+								<Button
+									variant={pick.locked ? 'default' : 'outline'}
+									size="sm"
+									aria-pressed={pick.locked}
+									title={pick.locked ? 'Unlock this word' : 'Lock this word'}
+									onclick={() => toggleLock(i, j)}
+								>
+									{#if pick.locked}
+										<LockIcon class="size-3" />
+									{:else}
+										<LockOpenIcon class="size-3" />
+									{/if}
+									{formatPick(pick.entry, capitalization, wordSeparator, j === 0)}
+								</Button>
+							</div>
 						{/each}
 					</div>
 				{/if}
