@@ -129,9 +129,7 @@
 	<hgroup class="mt-6 mb-8 text-center sm:mt-10">
 		<h1 class="text-6xl sm:text-7xl"><Wordmark playOnLoad /></h1>
 		<p class="mt-8 text-lg text-balance">
-			<a
-				href="/about/"
-				class="cursor-help text-muted-foreground"
+			<a href="/about/" class="cursor-help text-muted-foreground"
 				>Free file tools that run in your browser. No uploads, no sign-ups.</a
 			>
 		</p>
@@ -280,38 +278,6 @@
 </div>
 
 <style>
-	/* An animated red gradient border. */
-	.drop-ring {
-		padding: 1px;
-		background: conic-gradient(
-			from var(--angle, 0deg),
-			var(--border),
-			var(--primary),
-			var(--border) 40%,
-			var(--border)
-		);
-		animation: spin-ring 6s linear infinite;
-	}
-	.drop-ring.active,
-	.drop-ring:hover {
-		animation-duration: 1.5s;
-		box-shadow: 0 0 40px -10px var(--glow);
-	}
-	@property --angle {
-		syntax: '<angle>';
-		initial-value: 0deg;
-		inherits: false;
-	}
-	@keyframes spin-ring {
-		to {
-			--angle: 360deg;
-		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.drop-ring {
-			animation: none;
-		}
-	}
 	.no-scrollbar {
 		scrollbar-width: none;
 	}

@@ -1,12 +1,18 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
 	import { onMount } from 'svelte';
-	import { Label } from './ui/label';
+	import Upload from '@lucide/svelte/icons/upload';
+	import FileIcon from '@lucide/svelte/icons/file';
+	import ImageIcon from '@lucide/svelte/icons/image';
+	import Film from '@lucide/svelte/icons/film';
+	import FileText from '@lucide/svelte/icons/file-text';
+	import Music from '@lucide/svelte/icons/music';
 
 	import { ImageUtils } from '$lib/imageUtils';
 	import { consumeStashedFile, fileListFromFile } from '$lib/pendingFile';
 
-	let inputMessage = $state('Loading...');
+	let dragging = $state(false);
+	let dragDepth = 0;
 	let fileInput: HTMLInputElement | undefined = $state();
 
 	let {
@@ -27,7 +33,10 @@
 
 	function acceptMatches(file: File, acceptAttr: string | undefined): boolean {
 		if (!acceptAttr) return true;
-		const tokens = acceptAttr.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+		const tokens = acceptAttr
+			.split(',')
+			.map((t) => t.trim().toLowerCase())
+			.filter(Boolean);
 		if (!tokens.length) return true;
 		const name = file.name.toLowerCase();
 		const type = (file.type || '').toLowerCase();
@@ -37,6 +46,35 @@
 			return type === token;
 		});
 	}
+
+	const KINDS: [RegExp, string, string][] = [
+		[/image\/gif|\.gif/, 'a GIF', 'GIFs'],
+		[/image\//, 'an image', 'images'],
+		[/video\//, 'a video', 'videos'],
+		[/audio\//, 'an audio file', 'audio files'],
+		[/pdf/, 'a PDF', 'PDFs'],
+		[/\.zip|zip/, 'a ZIP file', 'ZIP files'],
+		[/\.csv/, 'a CSV file', 'CSV files'],
+		[/\.json/, 'a JSON file', 'JSON files']
+	];
+	const kind = $derived(KINDS.find(([re]) => re.test(accept ?? '')));
+	const noun = $derived(multiple ? (kind?.[2] ?? 'files') : (kind?.[1] ?? 'a file'));
+
+	function iconFor(file: File) {
+		if (file.type.startsWith('image/')) return ImageIcon;
+		if (file.type.startsWith('video/')) return Film;
+		if (file.type.startsWith('audio/')) return Music;
+		if (file.type === 'application/pdf' || file.type.startsWith('text/')) return FileText;
+		return FileIcon;
+	}
+
+	function formatSize(bytes: number) {
+		if (bytes < 1024) return `${bytes} B`;
+		if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+		return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+	}
+
+	const totalSize = $derived(files ? Array.from(files).reduce((n, f) => n + f.size, 0) : 0);
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 
@@ -48,7 +86,6 @@
 
 		let num = files.length;
 		if (num > 4) num = 4;
-		console.log(num);
 		for (let i = num - 1; i >= 0; i--) {
 			const file = files[i];
 			const img = await ImageUtils.loadFile(file);
@@ -107,19 +144,13 @@
 		ctx.fillText('' + files.length, 230, 230);
 	}
 
+	// Draws the stack of photos once there are files and the canvas is on the page.
+	$effect(() => {
+		if (preview && files?.length && canvas) renderPreview();
+	});
+
 	async function handleChange() {
-		inputMessage = multiple ? 'Select Files' : 'Select File';
-		document.body.classList.remove('border-zinc-500', 'border-8');
 		if (!files?.length) return;
-
-		let filename1 = files[0].name;
-		if (filename1.length > 25) filename1 = filename1.slice(0, 10) + '...' + filename1.slice(-6);
-
-		inputMessage = 'Selected ' + filename1;
-
-		if (files.length !== 1) inputMessage += ' +' + (files.length - 1) + ' more';
-
-		if (preview) renderPreview();
 
 		if (pOnChange) pOnChange();
 	}
@@ -132,6 +163,8 @@
 
 	function ondrop(e: DragEvent) {
 		e.preventDefault();
+		dragDepth = 0;
+		dragging = false;
 
 		const files = e.dataTransfer?.files;
 		if (!files?.length) return;
@@ -144,14 +177,19 @@
 		changeFiles(files);
 	}
 
-	function ondragenter(e: Event) {
+	const hasFiles = (e: DragEvent) => e.dataTransfer?.types.includes('Files') ?? false;
+
+	function ondragenter(e: DragEvent) {
+		if (!hasFiles(e)) return;
 		e.preventDefault();
-		document.body.classList.add('border-zinc-500', 'border-8');
+		dragDepth++;
+		dragging = true;
 	}
 
-	function ondragleave(e: Event) {
-		e.preventDefault();
-		document.body.classList.remove('border-zinc-500', 'border-8');
+	function ondragleave(e: DragEvent) {
+		if (!hasFiles(e)) return;
+		dragDepth = Math.max(0, dragDepth - 1);
+		if (dragDepth === 0) dragging = false;
 	}
 
 	onMount(() => {
@@ -171,42 +209,77 @@
 	{ondragleave}
 />
 
-<Label class="m-auto block w-max" for="file-input">
-	<input
-		class="hidden"
-		id="file-input"
-		name="file-input"
-		type="file"
-		{multiple}
-		bind:this={fileInput}
-		bind:files
-		onchange={handleChange}
-		{accept}
-	/>
+<input
+	class="hidden"
+	id="file-input"
+	name="file-input"
+	type="file"
+	{multiple}
+	bind:this={fileInput}
+	bind:files
+	onchange={handleChange}
+	{accept}
+/>
 
-	{#if !files?.length}
-		<Button
-			variant="outline"
-			class="m-auto hidden h-32 w-48 last:block"
-			onclick={() => fileInput?.click()}
-		>
-			{inputMessage}
-		</Button>
-	{:else if preview && accept?.startsWith('image/')}
+{#if !files?.length}
+	<div class="drop-ring mx-auto w-full max-w-xl rounded-xl" class:active={dragging}>
+		<div class="flex flex-col items-center gap-3 rounded-[inherit] bg-card px-4 py-8 text-center">
+			<span class="grid size-11 place-items-center rounded-full bg-primary/15 text-primary">
+				<Upload class="size-5" />
+			</span>
+			<div>
+				<p class="font-bold">Drop {noun} here</p>
+				<p class="text-sm text-muted-foreground">or paste from your clipboard</p>
+			</div>
+			<Button type="button" onclick={() => fileInput?.click()}>
+				{multiple ? 'Choose files' : 'Choose a file'}
+			</Button>
+		</div>
+	</div>
+{:else}
+	{#if preview && accept?.startsWith('image/')}
 		<!-- It might be worth remaking this with HTML instead of a canvas. -->
 		<!-- I don't know why I didn't think of that in the first place. -->
-		<figure class="hidden last:block">
-			<canvas width="334" height="278" bind:this={canvas}></canvas>
-			<figcaption>{inputMessage}</figcaption>
-		</figure>
-	{:else}
-		<h2 class="text-lg font-bold">Selected {files.length} files:</h2>
-		<ol class="list-decimal text-left leading-snug">
-			{#each files as file}
-				<li>{file.name}</li>
-			{/each}
-		</ol>
+		<canvas class="mx-auto" width="334" height="278" bind:this={canvas}></canvas>
 	{/if}
+	<div
+		class="mx-auto mt-2 w-full max-w-xl rounded-xl border bg-card p-3 text-left transition-colors"
+		class:border-primary={dragging}
+	>
+		{#if files.length === 1}
+			{@const Icon = iconFor(files[0])}
+			<div class="flex items-center gap-3">
+				<span class="grid size-10 shrink-0 place-items-center rounded-md bg-muted">
+					<Icon class="size-5" />
+				</span>
+				<div class="min-w-0 flex-1">
+					<p class="truncate font-semibold">{files[0].name}</p>
+					<p class="text-sm text-muted-foreground">{formatSize(files[0].size)}</p>
+				</div>
+				<Button type="button" variant="outline" size="sm" onclick={() => fileInput?.click()}>
+					Change
+				</Button>
+			</div>
+		{:else}
+			<div class="flex items-center gap-3">
+				<span class="grid size-10 shrink-0 place-items-center rounded-md bg-muted">
+					<FileIcon class="size-5" />
+				</span>
+				<div class="min-w-0 flex-1">
+					<p class="font-semibold">{files.length} files</p>
+					<p class="text-sm text-muted-foreground">{formatSize(totalSize)} in total</p>
+				</div>
+				<Button type="button" variant="outline" size="sm" onclick={() => fileInput?.click()}>
+					Change
+				</Button>
+			</div>
+			<ol class="mt-3 max-h-40 list-decimal space-y-0.5 overflow-auto border-t pt-2 pl-6 text-sm">
+				{#each files as file (file.name + file.size)}
+					<li class="truncate">{file.name}</li>
+				{/each}
+			</ol>
+		{/if}
+	</div>
+{/if}
 
-	{@render children?.()}
-</Label>
+{@render children?.()}

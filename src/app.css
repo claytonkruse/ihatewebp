@@ -288,3 +288,36 @@ h1 {
 		animation: none !important;
 	}
 }
+
+/* An animated red gradient border, used by the file drop zones. */
+.drop-ring {
+	padding: 1px;
+	background: conic-gradient(
+		from var(--angle, 0deg),
+		var(--border),
+		var(--primary),
+		var(--border) 40%,
+		var(--border)
+	);
+	animation: spin-ring 6s linear infinite;
+}
+.drop-ring.active,
+.drop-ring:hover {
+	animation-duration: 1.5s;
+	box-shadow: 0 0 40px -10px var(--glow);
+}
+@property --angle {
+	syntax: '<angle>';
+	initial-value: 0deg;
+	inherits: false;
+}
+@keyframes spin-ring {
+	to {
+		--angle: 360deg;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.drop-ring {
+		animation: none;
+	}
+}
