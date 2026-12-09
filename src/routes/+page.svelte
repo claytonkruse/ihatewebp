@@ -32,10 +32,19 @@
 	);
 	const resultCount = $derived(sections.reduce((n, s) => n + s.tools.length, 0));
 	let dropError = $state('');
-	let chooser: { file: File; label: string; tools: ToolOption[] } | undefined = $state();
+	let chooser:
+		| {
+				file: File;
+				label: string;
+				tools: ToolOption[];
+				category: string;
+				mime: string;
+		  }
+		| undefined = $state();
 	let chooserQuery = $state('');
 	let chooserFilterInput: HTMLInputElement | undefined = $state();
 	let dropInput: HTMLInputElement | undefined = $state();
+	let previewUrl = $state('');
 
 	const filteredChooserTools = $derived.by(() => {
 		if (!chooser) return [];
@@ -47,6 +56,15 @@
 		});
 	});
 
+	const previewKind = $derived.by(() => {
+		if (!chooser) return 'file' as const;
+		const mime = chooser.mime || chooser.file.type;
+		if (mime.startsWith('image/') || chooser.category === 'image') return 'image' as const;
+		if (mime.startsWith('video/') || chooser.category === 'video') return 'video' as const;
+		if (mime.startsWith('audio/') || chooser.category === 'audio') return 'audio' as const;
+		return 'file' as const;
+	});
+
 	$effect(() => {
 		if (!chooser) {
 			chooserQuery = '';
@@ -55,6 +73,35 @@
 		chooserQuery = '';
 		tick().then(() => chooserFilterInput?.focus());
 	});
+
+	$effect(() => {
+		const file = chooser?.file;
+		if (!file) {
+			previewUrl = '';
+			return;
+		}
+		const url = URL.createObjectURL(file);
+		previewUrl = url;
+		return () => {
+			URL.revokeObjectURL(url);
+			if (previewUrl === url) previewUrl = '';
+		};
+	});
+
+	function formatSize(bytes: number) {
+		if (bytes < 1024) return `${bytes} B`;
+		if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+		return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+	}
+
+	function clearChooser() {
+		chooser = undefined;
+		dropError = '';
+	}
+
+	function openFilePicker() {
+		dropInput?.click();
+	}
 
 	async function routeDroppedFile(file: File) {
 		dropError = '';
@@ -70,7 +117,13 @@
 				return;
 			}
 
-			chooser = { file, label, tools };
+			chooser = {
+				file,
+				label,
+				tools,
+				category: detected?.category ?? 'other',
+				mime: detected?.mime || file.type || ''
+			};
 		} catch (err) {
 			dropError = err instanceof Error ? err.message : 'Could not read that file.';
 		}
@@ -156,61 +209,89 @@
 		</p>
 	</hgroup>
 
-	<div class="drop-ring mx-auto mb-4 w-full max-w-xl rounded-xl" class:active={dropActive}>
-		<div
-			class="flex flex-col items-center gap-3 rounded-[inherit] bg-card px-4 py-6 sm:flex-row sm:text-left"
-			role="region"
-			aria-label="Drop any file to open a matching tool"
-		>
-			<span
-				class="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-primary"
-			>
-				<Upload class="size-5" />
-			</span>
-			<div class="flex-1">
-				<p class="font-bold">Drop anything, anywhere</p>
-				<p class="text-sm text-muted-foreground">We'll detect the type and open the right tool.</p>
-			</div>
-			<input
-				class="hidden"
-				type="file"
-				bind:this={dropInput}
-				onchange={(e) => {
-					const file = e.currentTarget.files?.[0];
-					if (file) routeDroppedFile(file);
-					e.currentTarget.value = '';
-				}}
-			/>
-			<Button type="button" onclick={() => dropInput?.click()}>Choose a file</Button>
-		</div>
-	</div>
-	{#if dropError}
-		<p class="mb-4 text-sm text-destructive">{dropError}</p>
-	{/if}
+	<input
+		class="hidden"
+		type="file"
+		bind:this={dropInput}
+		onchange={(e) => {
+			const file = e.currentTarget.files?.[0];
+			if (file) routeDroppedFile(file);
+			e.currentTarget.value = '';
+		}}
+	/>
 
 	{#if chooser}
 		<div
-			class="mx-auto mb-6 w-full max-w-xl rounded-xl border bg-card p-4 text-left shadow-lg animate-in fade-in-0 slide-in-from-top-2"
+			class="drop-ring mx-auto mb-4 w-full max-w-xl rounded-xl animate-in fade-in-0"
+			class:active={dropActive}
 		>
-			<div class="flex items-center gap-3">
-				<span class="grid size-10 place-items-center rounded-md bg-muted">
-					<FileIcon class="size-5" />
-				</span>
-				<div class="min-w-0 flex-1">
-					<p class="truncate font-semibold">{chooser.file.name}</p>
-					<span
-						class="inline-block rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary"
-						>{chooser.label}</span
-					>
-				</div>
+			<div class="relative overflow-hidden rounded-[inherit] bg-card text-left">
+				<button
+					type="button"
+					class="block w-full cursor-pointer text-left outline-none transition hover:bg-muted/30 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+					aria-label="Selected file preview. Click or drop to choose a different file."
+					onclick={openFilePicker}
+				>
+					{#if previewKind === 'image' && previewUrl}
+						<div class="checkerboard relative max-h-56 overflow-hidden border-b bg-muted/30">
+							<img
+								src={previewUrl}
+								alt=""
+								class="mx-auto max-h-56 w-full object-contain"
+								draggable="false"
+							/>
+						</div>
+					{:else if previewKind === 'video' && previewUrl}
+						<div class="relative max-h-56 overflow-hidden border-b bg-black">
+							<video
+								src={previewUrl}
+								class="mx-auto max-h-56 w-full object-contain"
+								muted
+								playsinline
+								preload="metadata"
+							></video>
+						</div>
+					{:else}
+						<div class="flex items-center justify-center border-b bg-muted/40 px-4 py-10">
+							<span
+								class="grid size-16 place-items-center rounded-2xl bg-background text-muted-foreground shadow-sm"
+							>
+								<FileIcon class="size-8" />
+							</span>
+						</div>
+					{/if}
+
+					<div class="px-4 py-3 pr-12">
+						<p class="truncate font-semibold">{chooser.file.name}</p>
+						<p
+							class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground"
+						>
+							<span
+								class="inline-block rounded-full bg-primary/15 px-2 py-0.5 text-xs font-semibold text-primary"
+								>{chooser.label}</span
+							>
+							<span>{formatSize(chooser.file.size)}</span>
+						</p>
+						<p class="mt-1 text-xs text-muted-foreground">
+							Click or drop to choose a different file
+						</p>
+					</div>
+				</button>
 				<Button
-					variant="ghost"
+					type="button"
+					variant="secondary"
 					size="icon"
-					aria-label="Cancel"
-					onclick={() => (chooser = undefined)}><X /></Button
+					class="absolute top-2 right-2 size-8 rounded-full shadow-sm"
+					aria-label="Clear selected file"
+					onclick={clearChooser}><X class="size-4" /></Button
 				>
 			</div>
-			<h2 class="mt-4 mb-2 text-sm font-bold text-muted-foreground">Open with…</h2>
+		</div>
+
+		<div
+			class="mx-auto mb-6 w-full max-w-xl rounded-xl border bg-card p-4 text-left shadow-lg animate-in fade-in-0 slide-in-from-top-2"
+		>
+			<h2 class="mb-2 text-sm font-bold text-muted-foreground">Open with…</h2>
 			<label class="relative mb-2 block">
 				<span class="sr-only">Filter tool options</span>
 				<SearchIcon
@@ -256,6 +337,28 @@
 				</p>
 			{/if}
 		</div>
+	{:else}
+		<div class="drop-ring mx-auto mb-4 w-full max-w-xl rounded-xl" class:active={dropActive}>
+			<div
+				class="flex flex-col items-center gap-3 rounded-[inherit] bg-card px-4 py-6 sm:flex-row sm:text-left"
+				role="region"
+				aria-label="Drop any file to open a matching tool"
+			>
+				<span
+					class="grid size-11 shrink-0 place-items-center rounded-full bg-primary/15 text-primary"
+				>
+					<Upload class="size-5" />
+				</span>
+				<div class="flex-1">
+					<p class="font-bold">Drop anything, anywhere</p>
+					<p class="text-sm text-muted-foreground">We'll detect the type and open the right tool.</p>
+				</div>
+				<Button type="button" onclick={openFilePicker}>Choose a file</Button>
+			</div>
+		</div>
+	{/if}
+	{#if dropError}
+		<p class="mb-4 text-sm text-destructive">{dropError}</p>
 	{/if}
 
 	<div class="sticky top-0 z-30 -mx-5 mt-4 mb-2 bg-background/75 px-5 py-3 backdrop-blur-md">
