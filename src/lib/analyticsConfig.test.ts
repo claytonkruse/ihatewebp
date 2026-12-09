@@ -1,28 +1,59 @@
 import { describe, expect, it } from 'vitest';
 import {
-	normalizeAnalyticsDashboardUrl,
-	normalizeAnalyticsProviderLabel
+	hasAnalyticsStoreEnv,
+	hasRemoteAnalyticsStoreEnv,
+	hasUpstashAnalyticsStoreEnv,
+	normalizeHttpsBaseUrl,
+	resolveAnalyticsPublicConfig
 } from './analyticsConfig';
 
 describe('analyticsConfig', () => {
-	it('returns empty when dashboard URL is unset', () => {
-		expect(normalizeAnalyticsDashboardUrl(undefined)).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('')).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('   ')).toBe('');
+	it('enables collection by default', () => {
+		expect(resolveAnalyticsPublicConfig({}).collectEnabled).toBe(true);
 	});
 
-	it('accepts https dashboard URLs', () => {
-		const url = 'https://plausible.io/share/example.com?auth=placeholder&embed=true';
-		expect(normalizeAnalyticsDashboardUrl(url)).toBe(url);
+	it('disables collection when PUBLIC_ANALYTICS_ENABLED is falsey', () => {
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: 'false' }).collectEnabled).toBe(
+			false
+		);
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: '0' }).collectEnabled).toBe(
+			false
+		);
+		expect(resolveAnalyticsPublicConfig({ PUBLIC_ANALYTICS_ENABLED: 'off' }).collectEnabled).toBe(
+			false
+		);
 	});
 
-	it('rejects non-https and invalid URLs', () => {
-		expect(normalizeAnalyticsDashboardUrl('http://example.com/share')).toBe('');
-		expect(normalizeAnalyticsDashboardUrl('not-a-url')).toBe('');
+	it('normalizes https base URLs', () => {
+		expect(normalizeHttpsBaseUrl('https://counters.example.com/')).toBe(
+			'https://counters.example.com'
+		);
+		expect(normalizeHttpsBaseUrl('http://insecure.example')).toBe('');
 	});
 
-	it('trims provider labels', () => {
-		expect(normalizeAnalyticsProviderLabel(undefined)).toBe('');
-		expect(normalizeAnalyticsProviderLabel('  Plausible  ')).toBe('Plausible');
+	it('detects remote store credentials', () => {
+		expect(
+			hasRemoteAnalyticsStoreEnv({
+				ANALYTICS_STORE_URL: 'https://counters.example.com',
+				ANALYTICS_STORE_TOKEN: 'secret'
+			})
+		).toBe(true);
+		expect(hasRemoteAnalyticsStoreEnv({ ANALYTICS_STORE_URL: 'https://x.com' })).toBe(false);
+	});
+
+	it('keeps Upstash as optional', () => {
+		expect(
+			hasUpstashAnalyticsStoreEnv({
+				ANALYTICS_UPSTASH_REDIS_REST_URL: 'https://example.upstash.io',
+				ANALYTICS_UPSTASH_REDIS_REST_TOKEN: 'tok'
+			})
+		).toBe(true);
+		expect(hasAnalyticsStoreEnv({})).toBe(false);
+		expect(
+			hasAnalyticsStoreEnv({
+				ANALYTICS_STORE_URL: 'https://counters.example.com',
+				ANALYTICS_STORE_TOKEN: 'secret'
+			})
+		).toBe(true);
 	});
 });

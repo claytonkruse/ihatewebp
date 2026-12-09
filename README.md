@@ -205,7 +205,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 - Light/dark mode via [`mode-watcher`](https://github.com/svecosystem/mode-watcher)
 - **Offline support:** a service worker caches every page and asset on the first visit, so the app keeps working without a connection. In Chromium-based browsers an **Install App** link in the footer adds it to your desktop or home screen.
 - **Copy to clipboard:** a Copy Image button on every result, plus an optional setting to copy each new result automatically
-- Fully prerendered static site with SEO-friendly per-tool pages
+- Prerendered tool pages with SEO-friendly URLs; first-party public analytics via small serverless routes
 
 ---
 
@@ -218,7 +218,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 ## Tech Stack
 
 - **Framework:** [SvelteKit](https://svelte.dev/docs/kit) + [Svelte 5](https://svelte.dev/) (runes)
-- **Adapter:** [`@sveltejs/adapter-static`](https://svelte.dev/docs/kit/adapter-static), fully prerendered
+- **Adapter:** [`@sveltejs/adapter-static`](https://svelte.dev/docs/kit/adapter-static) (prerendered `build/`); first-party analytics APIs are Vercel `/api` serverless functions
 - **Build tool:** [Vite](https://vite.dev/)
 - **Language:** TypeScript
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite`
@@ -346,18 +346,21 @@ The route is prerendered automatically at build time.
 
 ## Deployment
 
-`pnpm build` writes a plain static site to `build/`. Any static host can serve it: Netlify, Vercel, Cloudflare Pages, GitHub Pages, S3, nginx, and so on.
+`pnpm build` writes a static site to `build/` (works with the existing Vercel Output Directory). First-party analytics live in top-level [`api/analytics/`](api/analytics/) as Vercel serverless functions that proxy to a durable HTTPS counter store.
 
 ```sh
 pnpm build
-pnpm preview   # sanity-check the build locally
+pnpm preview   # sanity-check the static build locally
+pnpm dev       # also mounts /api/analytics/* via Vite middleware
 ```
+
+For durable public counters, set `ANALYTICS_UPSTASH_REDIS_REST_URL=https://vps.clayk.cc/ihatewebp-analytics` and `ANALYTICS_UPSTASH_REDIS_REST_TOKEN` (from the VPS `.env`) in the Vercel project — see [`docs/analytics-store.md`](docs/analytics-store.md). Without a durable backend, counters work in-memory during local `vite dev` only.
 
 ---
 
 ## Roadmap
 
-Each unchecked line is one tool or one change. Everything runs in the browser, because the site has no server. Items marked _(needs a model)_ depend on a machine-learning model that runs in the browser, and may turn out not to be feasible.
+Each unchecked line is one tool or one change. File processing runs in the browser (nothing is uploaded). First-party public analytics counters use small serverless routes plus optional Redis for durable aggregates. Items marked _(needs a model)_ depend on a machine-learning model that runs in the browser, and may turn out not to be feasible.
 
 ### Done
 

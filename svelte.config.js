@@ -8,10 +8,16 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-		// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-		adapter: adapter()
+		// Static pages for Vercel Output Directory `build/`. Analytics APIs live in
+		// top-level `/api` (Vercel serverless) plus Vite middleware for local `vite dev`.
+		adapter: adapter(),
+		prerender: {
+			handleHttpError: ({ path, message }) => {
+				// `/api/*` is served by Vercel functions / Vite middleware, not the static crawl.
+				if (path.startsWith('/api/')) return;
+				throw new Error(message);
+			}
+		}
 	}
 };
 

@@ -9,6 +9,7 @@
 	import RelatedTools from '$lib/components/RelatedTools.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import CommandPalette, { openCommandPalette } from '$lib/components/CommandPalette.svelte';
+	import AnalyticsBeacon from '$lib/components/AnalyticsBeacon.svelte';
 	import { toolForPath, toolSlug } from '$lib/toolRegistry';
 	import { SITE_NAME, DEFAULT_DESCRIPTION, absoluteUrl, canonicalPath } from '$lib/site';
 	import { toolBreadcrumbJsonLd } from '$lib/jsonLd';
@@ -100,6 +101,7 @@
 {/if}
 
 <ModeWatcher disableTransitions={false} />
+<AnalyticsBeacon />
 
 <TooltipProvider>
 	<div class="flex min-h-svh flex-col px-5">

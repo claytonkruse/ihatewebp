@@ -68,9 +68,12 @@
 	<section class="mt-10 space-y-4 text-muted-foreground">
 		<h2 class="text-lg font-semibold text-foreground">Accounts, cookies, and analytics</h2>
 		<p>
-			There is no account system. The site does not embed third-party advertising or analytics
-			scripts in the shipped app today. If that ever changes, this page should be updated to say so
-			before any tracking ID is added.
+			There is no account system and no advertising scripts. The site may record first-party
+			aggregate pageviews (URL path only) and tool-page views so anyone can read totals on
+			<a class="underline underline-offset-2 hover:text-foreground" href="/analytics/">Analytics</a>.
+			Those counters do not use cookies, do not fingerprint browsers, do not claim unique visitors,
+			and never include the files you open in tools. A user-agent string may be checked in memory to
+			skip obvious bots and is not stored with the counters.
 		</p>
 		<p>
 			Browsers may store normal site data for the Progressive Web App (for example a service worker
