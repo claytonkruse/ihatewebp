@@ -60,6 +60,7 @@ describe('toolsForDetectedType', () => {
 		});
 		expect(tools.length).toBeGreaterThan(1);
 		expect(tools.some((t) => t.href === '/compress/')).toBe(true);
+		expect(tools.some((t) => t.href === '/image-editor/')).toBe(true);
 	});
 
 	it('routes audio to the audio editor', () => {

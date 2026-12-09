@@ -48,6 +48,7 @@ import Mail from '@lucide/svelte/icons/mail';
 import Music from '@lucide/svelte/icons/music';
 import PaintBucket from '@lucide/svelte/icons/paint-bucket';
 import Palette from '@lucide/svelte/icons/palette';
+import Pencil from '@lucide/svelte/icons/pencil';
 import PenTool from '@lucide/svelte/icons/pen-tool';
 import Pipette from '@lucide/svelte/icons/pipette';
 import QrCode from '@lucide/svelte/icons/qr-code';
@@ -169,6 +170,14 @@ export const TOOLS: Tool[] = [
 		icon: Shrink,
 		keywords: 'smaller optimize',
 		popular: true
+	},
+	{
+		href: '/image-editor/',
+		name: 'Image Editor',
+		description: 'Draw, erase, rotate and flip',
+		category: 'edit',
+		icon: Pencil,
+		keywords: 'paint draw sketch brush'
 	},
 	{
 		href: '/crop/',
