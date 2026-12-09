@@ -57,7 +57,17 @@
 							class="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
 						/>
 					</summary>
-					<p class="px-5 pb-5 text-muted-foreground">{faq.answer}</p>
+					<p class="px-5 pb-5 text-muted-foreground">
+						{#if faq.question === 'Do you store my uploaded files?'}
+							No. Your files are not even uploaded. All processing is done client-side in the browser.
+							None of your files ever touch my servers. See the
+							<a class="underline underline-offset-2 hover:text-foreground" href="/privacy/"
+								>Privacy</a
+							> page for the careful wording.
+						{:else}
+							{faq.answer}
+						{/if}
+					</p>
 				</details>
 			{/each}
 		</div>

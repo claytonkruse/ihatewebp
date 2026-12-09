@@ -794,6 +794,31 @@ export function toolSlug(tool: Tool): string {
 	return tool.href.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';
 }
 
+/** Look up a category by id. */
+export function categoryById(id: CategoryId) {
+	return CATEGORIES.find((category) => category.id === id);
+}
+
+/** Home-page anchor for a category section (`/#convert`). */
+export function categoryHref(id: CategoryId): string {
+	return `/#${id}`;
+}
+
+/** Tools in a category, in registry order. */
+export function toolsInCategory(id: CategoryId): Tool[] {
+	return TOOLS.filter((tool) => tool.category === id);
+}
+
+/**
+ * Sibling tools for internal linking. Excludes the current tool.
+ * Caps the list so tool pages stay scannable.
+ */
+export function relatedTools(tool: Tool, limit = 8): Tool[] {
+	return toolsInCategory(tool.category)
+		.filter((candidate) => candidate.href !== tool.href)
+		.slice(0, limit);
+}
+
 /** Find the tool whose page contains `pathname`, preferring the longest match. */
 export function toolForPath(pathname: string): Tool | undefined {
 	let best: Tool | undefined;
