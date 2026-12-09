@@ -99,7 +99,7 @@
 
 {#if sourceURL && width}
 	<br />
-	<img src={sourceURL} alt="GIF preview" class="m-auto max-h-64" />
+	<img src={sourceURL} alt="GIF preview" class="checkerboard m-auto max-h-64" />
 	<p class="mt-1 text-sm text-muted-foreground">{width}&times;{height}</p>
 
 	<br />
@@ -136,7 +136,7 @@
 {#if result}
 	<br />
 	<h2 class="font-bold">Result</h2>
-	<img src={result.url} alt="Cropped GIF" class="m-auto max-h-64" />
+	<img src={result.url} alt="Cropped GIF" class="checkerboard m-auto max-h-64" />
 	<p>{formatSize(result.size)}</p>
 	<br />
 	<Button

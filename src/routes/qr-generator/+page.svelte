@@ -1,8 +1,14 @@
 <script lang="ts">
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
+	import { celebrate } from '$lib/celebrate';
 	import * as Select from '$lib/components/ui/select/index.js';
-	import { generateQrPngDataUrl, generateQrSvg, svgToBlob, type QrErrorCorrection } from '$lib/qr/generate';
+	import {
+		generateQrPngDataUrl,
+		generateQrSvg,
+		svgToBlob,
+		type QrErrorCorrection
+	} from '$lib/qr/generate';
 
 	const LEVELS: QrErrorCorrection[] = ['L', 'M', 'Q', 'H'];
 	const ta =
@@ -36,6 +42,7 @@
 		a.href = pngUrl;
 		a.download = 'qrcode.png';
 		a.click();
+		celebrate();
 	}
 
 	function downloadSvg() {
@@ -45,6 +52,7 @@
 		a.href = url;
 		a.download = 'qrcode.svg';
 		a.click();
+		celebrate();
 		URL.revokeObjectURL(url);
 	}
 
@@ -57,10 +65,7 @@
 
 <svelte:head>
 	<title>QR Code Generator - iHATEWebP</title>
-	<meta
-		name="description"
-		content="Generate QR codes as PNG or SVG in your browser. No uploads."
-	/>
+	<meta name="description" content="Generate QR codes as PNG or SVG in your browser. No uploads." />
 	<meta name="keywords" content="qr,qr code,generator,png,svg" />
 </svelte:head>
 
@@ -90,7 +95,13 @@
 
 	{#if pngUrl}
 		<div class="flex flex-col items-center gap-3">
-			<img src={pngUrl} alt="Generated QR code" class="rounded-lg border bg-white p-2" width="256" height="256" />
+			<img
+				src={pngUrl}
+				alt="Generated QR code"
+				class="rounded-lg border bg-white p-2"
+				width="256"
+				height="256"
+			/>
 			<div class="flex flex-wrap justify-center gap-2">
 				<Button onclick={downloadPng} disabled={busy}>Download PNG</Button>
 				<Button variant="outline" onclick={downloadSvg} disabled={busy}>Download SVG</Button>

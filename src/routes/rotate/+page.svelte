@@ -42,7 +42,7 @@
 <br />
 <FileSelector bind:files {onchange}>
 	{#if src}
-		<img class="m-auto max-h-96" class:animate-pulse={loading} {src} alt="Rotated" />
+		<img class="checkerboard m-auto max-h-96" class:animate-pulse={loading} {src} alt="Rotated" />
 	{/if}
 </FileSelector>
 

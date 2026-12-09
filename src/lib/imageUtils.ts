@@ -1,6 +1,8 @@
 // Canvas helpers for the image tools. Every transform loads its input, draws it onto
 // an off-screen canvas, and returns a data URL.
 
+import { celebrate } from './celebrate';
+
 export type ImageSource = string | File;
 
 export type CaptionStyle = 'polaroid' | 'bar';
@@ -44,6 +46,7 @@ export class ImageUtils {
 		a.download = name;
 		a.click();
 		a.remove();
+		celebrate();
 	}
 
 	static async flipYaw(oldURL: string): Promise<string> {

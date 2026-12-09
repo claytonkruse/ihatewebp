@@ -75,7 +75,7 @@
 <FileSelector accept="image/*" preview bind:files>
 	{#if files?.length}
 		<br />
-		<ImagePreview {src} />
+		<ImagePreview {src} before={files?.[0]} />
 	{/if}
 </FileSelector>
 

@@ -1,3 +1,5 @@
+import { celebrate } from '$lib/celebrate';
+
 /** Trigger a browser download for a Blob or Uint8Array. */
 export function downloadBytes(bytes: Uint8Array, filename: string, mime = 'application/pdf') {
 	const copy = new Uint8Array(bytes.byteLength);
@@ -10,6 +12,7 @@ export function downloadBytes(bytes: Uint8Array, filename: string, mime = 'appli
 	a.click();
 	a.remove();
 	URL.revokeObjectURL(url);
+	celebrate();
 }
 
 export function downloadBlob(blob: Blob, filename: string) {
@@ -20,6 +23,7 @@ export function downloadBlob(blob: Blob, filename: string) {
 	a.click();
 	a.remove();
 	URL.revokeObjectURL(url);
+	celebrate();
 }
 
 export async function fileToBytes(file: File): Promise<Uint8Array> {

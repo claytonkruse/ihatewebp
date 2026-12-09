@@ -81,7 +81,7 @@
 <FileSelector accept="image/*" bind:files {onchange}>
 	{#if preview}
 		<br />
-		<img src={preview} alt="Icon preview" class="m-auto h-32 w-32" />
+		<img src={preview} alt="Icon preview" class="checkerboard m-auto h-32 w-32" />
 	{/if}
 </FileSelector>
 

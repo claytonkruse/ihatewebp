@@ -46,7 +46,7 @@
 	</div>
 
 	<br />
-	<img {src} alt="Transparecy Removed" class="m-auto outline-dotted outline-1" />
+	<img {src} alt="Transparency removed" class="checkerboard m-auto outline-dotted outline-1" />
 
 	<br />
 	<CopyButton dataURL={src} />

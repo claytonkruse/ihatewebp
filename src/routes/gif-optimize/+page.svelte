@@ -89,7 +89,7 @@
 
 {#if sourceURL}
 	<br />
-	<img src={sourceURL} alt="GIF preview" class="m-auto max-h-64" />
+	<img src={sourceURL} alt="GIF preview" class="checkerboard m-auto max-h-64" />
 	{#if files?.[0]}
 		<p class="mt-1 text-sm text-muted-foreground">{formatSize(files[0].size)}</p>
 	{/if}
@@ -123,7 +123,7 @@
 		<p class="text-sm text-muted-foreground">{hintText}</p>
 	{/if}
 	<h2 class="font-bold">Result</h2>
-	<img src={result.url} alt="Optimized GIF" class="m-auto max-h-64" />
+	<img src={result.url} alt="Optimized GIF" class="checkerboard m-auto max-h-64" />
 	<p>{formatSize(files![0].size)} &rarr; {formatSize(result.size)}</p>
 	<br />
 	<Button

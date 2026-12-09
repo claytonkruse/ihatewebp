@@ -1,44 +1,30 @@
 <script lang="ts">
 	import Button from '$lib/components/ui/button/button.svelte';
-	import Github from '~icons/akar-icons/github-fill';
 	import InstallButton from '$lib/components/InstallButton.svelte';
+	import { openCommandPalette } from '$lib/components/CommandPalette.svelte';
+	import { TOOLS } from '$lib/toolRegistry';
+
+	const popular = TOOLS.filter((t) => t.popular);
 </script>
 
-<footer class="pt-8 text-center">
-	<nav class="flex justify-between">
-		<ul class="flex gap-4">
-			<!-- <li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/about/">About</Button>
-			</li> -->
+<footer class="mt-12 border-t pt-4 pb-2 text-center">
+	<nav class="flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+		<ul class="flex flex-wrap gap-x-4">
+			{#each popular as tool (tool.href)}
+				<li>
+					<Button variant="link" class="px-0 text-muted-foreground" href={tool.href}
+						>{tool.name}</Button
+					>
+				</li>
+			{/each}
 			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/convert/">Convert</Button>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/flip/">Flip</Button>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/rotate/">Rotate</Button>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/letterbox/"
-					>Letterbox</Button
+				<Button variant="link" class="px-0 text-muted-foreground" onclick={openCommandPalette}
+					>All {TOOLS.length} tools</Button
 				>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/rasterize/"
-					>Rasterize</Button
-				>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/compress/">Compress</Button
-				>
-			</li>
-			<li>
-				<Button variant="link" class="px-0 text-muted-foreground" href="/">More Tools</Button>
 			</li>
 		</ul>
 
-		<ul class="flex gap-4 align-baseline">
+		<ul class="flex flex-wrap items-center gap-x-4">
 			<li><InstallButton /></li>
 			<li>
 				<Button variant="link" class="px-0 text-muted-foreground" href="/about/"
@@ -50,7 +36,6 @@
 					>Clayton Kruse</Button
 				>
 			</li>
-			<!-- <li class="align-baseline"><Button variant="ghost" size="icon"><Github /></Button></li> -->
 		</ul>
 	</nav>
 </footer>

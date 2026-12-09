@@ -89,7 +89,7 @@
 
 {#if sourceURL}
 	<br />
-	<img src={sourceURL} alt="GIF preview" class="m-auto max-h-64" />
+	<img src={sourceURL} alt="GIF preview" class="checkerboard m-auto max-h-64" />
 	<br />
 	<Button class="gap-1" disabled={working} onclick={extract}>
 		<Save />
@@ -110,7 +110,7 @@
 	<h2 class="font-bold">Preview ({frameCount} frames)</h2>
 	<div class="mx-auto flex max-w-2xl flex-wrap justify-center gap-2">
 		{#each previews as src, i (src)}
-			<img {src} alt="Frame {i + 1}" class="max-h-24 border" />
+			<img {src} alt="Frame {i + 1}" class="checkerboard max-h-24 border" />
 		{/each}
 	</div>
 {/if}
