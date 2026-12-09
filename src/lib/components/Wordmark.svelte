@@ -65,9 +65,13 @@
 </script>
 
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 
-	let { class: className = '', href }: { class?: string; href?: string } = $props();
+	let {
+		class: className = '',
+		href,
+		playOnLoad = false
+	}: { class?: string; href?: string; playOnLoad?: boolean } = $props();
 
 	const uid = $props.id();
 	const xHtml = markX(`${uid}-roughx`);
@@ -153,11 +157,38 @@
 		setTimeout(() => (variant = Math.random() < 0.5 ? 0 : 1), 360);
 	}
 
+	// True while the animation plays without a hover (playOnLoad).
+	let playing = $state(false);
+	// With playOnLoad, the underline starts hidden and the intro slashes it in.
+	let preload = $state(untrack(() => playOnLoad));
+
 	onMount(() => {
-		document.fonts.ready.then(draw);
+		let timers: ReturnType<typeof setTimeout>[] = [];
+		document.fonts.ready.then(() => {
+			draw();
+			if (!playOnLoad) return;
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				preload = false;
+				return;
+			}
+			// Play once shortly after load, hold the crossed-out pose for a moment, then return to rest.
+			timers = [
+				setTimeout(() => {
+					onenter();
+					playing = true;
+				}, 400),
+				setTimeout(() => {
+					playing = false;
+					preload = false;
+				}, 2600)
+			];
+		});
 		const observer = new ResizeObserver(draw);
 		if (pair) observer.observe(pair);
-		return () => observer.disconnect();
+		return () => {
+			observer.disconnect();
+			timers.forEach(clearTimeout);
+		};
 	});
 </script>
 
@@ -165,6 +196,8 @@
 	this={href ? 'a' : 'span'}
 	{href}
 	class="wordmark {className}"
+	class:playing
+	class:preload
 	style:view-transition-name="wordmark"
 	onpointerenter={onenter}
 	onfocus={onenter}
@@ -282,22 +315,46 @@
 
 	/* On hover: HATE snaps into a small tilt. The old underline fades (0.3s), a short pause (0.15s), then the new
 	   one slashes in (0.2s). Two quick slashes cross WebP out, and WebP shudders as each one lands. */
-	.wordmark:is(:hover, :focus-visible) .hate {
+	.wordmark:is(:hover, :focus-visible, .playing) .hate {
 		transform: rotate(-3deg) scale(1.03);
 		transition: transform 0.07s cubic-bezier(0.3, 0, 0.1, 1);
 	}
-	.wordmark:is(:hover, :focus-visible) .trail {
+	.wordmark:is(:hover, :focus-visible, .playing) .trail {
 		animation: draw 0.65s both;
 	}
-	.wordmark:is(:hover, :focus-visible) .mx :global(path) {
+	.wordmark:is(:hover, :focus-visible, .playing) .mx :global(path) {
 		stroke-dashoffset: 0;
 		transition: stroke-dashoffset 0.12s cubic-bezier(0.25, 0, 1, 1) 0.69s;
 	}
-	.wordmark:is(:hover, :focus-visible) .mx :global(g + g path) {
+	.wordmark:is(:hover, :focus-visible, .playing) .mx :global(g + g path) {
 		transition-delay: 0.87s;
 	}
-	.wordmark:is(:hover, :focus-visible) .webp {
+	.wordmark:is(:hover, :focus-visible, .playing) .webp {
 		animation: shudder 0.38s 0.81s linear;
+	}
+
+	/* The load intro: the underline starts hidden, so it skips the fade and only slashes in, on the same timing. */
+	.wordmark.preload .trail {
+		opacity: 0;
+	}
+	.wordmark.preload.playing .trail {
+		animation-name: draw-in;
+	}
+	@keyframes draw-in {
+		0%,
+		69.2% {
+			opacity: 0;
+			clip-path: inset(-400% -10% -400% -10%);
+		}
+		69.3% {
+			opacity: 1;
+			clip-path: inset(-400% 100% -400% -10%);
+			animation-timing-function: cubic-bezier(0.25, 0, 1, 1);
+		}
+		100% {
+			opacity: 1;
+			clip-path: inset(-400% -10% -400% -10%);
+		}
 	}
 
 	@keyframes draw {
