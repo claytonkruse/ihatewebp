@@ -13,6 +13,7 @@
 		sliceChannels,
 		waveformPeaks
 	} from '$lib/audioProcess';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -162,23 +163,34 @@
 		const s = (sec % 60).toFixed(2).padStart(5, '0');
 		return `${m}:${s}`;
 	}
+
+	const faqItems = [
+		{
+			q: 'What format do I get?',
+			a: 'Export is WAV so edits stay uncompressed and easy to reuse.'
+		},
+		{ q: 'Does my audio get uploaded?', a: 'No. Decoding and processing stay on your device.' },
+		{
+			q: 'Can I fade the ends?',
+			a: 'Yes. Set fade-in and fade-out lengths in seconds before exporting.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Audio Editor - iHATEWebP</title>
+	<title>Edit Audio in Your Browser - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Trim audio, change volume, add fade in and fade out, and view the waveform. Free, and the file never leaves your device."
+		content="Trim audio, change volume, add fades, and export WAV in your browser. Free and private — no upload."
 	/>
-	<meta name="keywords" content="audio trimmer,volume,fade,waveform,edit audio" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Audio Editor</h1>
+	<h1 class="text-3xl font-bold">Edit Audio in Your Browser</h1>
 	<p class:hidden={files?.length}>
-		Trim a clip, change its volume, add fades, and view the waveform. Export is WAV. The file never
-		leaves your device.
+		Trim a clip, adjust volume, add fade in/out, and preview the waveform before exporting WAV.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -245,3 +257,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

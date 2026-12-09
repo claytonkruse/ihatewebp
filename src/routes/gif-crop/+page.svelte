@@ -7,6 +7,7 @@
 	import { cropGifFrames } from '$lib/gif/crop';
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -80,19 +81,34 @@
 		if (bytes < 1024 * 1024) return Math.ceil(bytes / 1024) + ' KB';
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
+
+	const faqItems = [
+		{
+			q: 'Does cropping re-encode the GIF?',
+			a: 'Yes. Frames are decoded, cropped, and written back as a new GIF on your device.'
+		},
+		{
+			q: 'Will the animation stay in sync?',
+			a: 'Every frame uses the same crop rectangle so timing stays consistent.'
+		},
+		{ q: 'Is anything uploaded?', a: 'No. The GIF never leaves your browser.' }
+	];
 </script>
 
 <svelte:head>
-	<title>GIF Cropper - iHATEWebP</title>
-	<meta name="description" content="Crop an animated GIF in your browser. Free and private." />
-	<meta name="keywords" content="gif crop,crop gif,trim gif edges" />
+	<title>Crop an Animated GIF - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Crop every frame of a GIF to the same rectangle in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">GIF Cropper</h1>
+	<h1 class="text-3xl font-bold">Crop an Animated GIF</h1>
 	<p class:hidden={files?.length}>
-		Crop every frame of a GIF to the same rectangle. Nothing is uploaded.
+		Trim edges from an animated GIF while keeping the animation intact.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -142,3 +158,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}
+
+<ToolFaq items={faqItems} />

@@ -7,6 +7,7 @@
 	import { Slider } from '$lib/components/ui/slider';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { watermarkPdf } from '$lib/pdf/ops';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let text = $state('DRAFT');
@@ -30,22 +31,28 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'Can I choose the watermark text?', a: 'Yes. Enter the text to stamp before saving.' },
+		{ q: 'Is my PDF uploaded?', a: 'No. Watermarking stays on your device.' },
+		{ q: 'Does it cover every page?', a: 'Yes. The stamp is applied across all pages in the file.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Add a PDF Watermark - iHATEWebP</title>
+	<title>Watermark a PDF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Stamp a text watermark across every page of a PDF in your browser."
+		content="Stamp text across every PDF page in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="pdf watermark,add watermark,stamp pdf" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Add a Watermark</h1>
+	<h1 class="text-3xl font-bold">Watermark a PDF</h1>
 	<p class:hidden={files?.length}>
-		Select a PDF and choose the watermark text to stamp on every page.
+		Add a text watermark to every page, then download the stamped PDF.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -70,3 +77,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

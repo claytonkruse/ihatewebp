@@ -8,6 +8,7 @@
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { frameToPngBlob } from '$lib/gif/frames-to-png';
 	import { ImageUtils } from '$lib/imageUtils';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -66,22 +67,37 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Are frames uploaded to a server?',
+			a: 'No. Decoding and ZIP packaging happen on your device.'
+		},
+		{
+			q: 'What do I get back?',
+			a: 'One PNG per frame, packaged in a ZIP when there is more than one frame.'
+		},
+		{
+			q: 'Does timing matter?',
+			a: 'Frame images are exported as stills; animation delays are not re-encoded into the ZIP.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>GIF Frame Extractor - iHATEWebP</title>
+	<title>Extract GIF Frames - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Save every frame of a GIF as a PNG. Free, private, and no uploads."
+		content="Split a GIF into PNG frames and download them as a ZIP. Free, private, and processed in your browser."
 	/>
-	<meta name="keywords" content="gif frames,extract gif frames,gif to png,split gif" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">GIF Frame Extractor</h1>
+	<h1 class="text-3xl font-bold">Extract GIF Frames</h1>
 	<p class:hidden={files?.length}>
-		Save every frame of a GIF as a PNG inside a ZIP archive. Nothing is uploaded.
+		Save every frame of an animated GIF as a PNG inside a ZIP archive.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -116,3 +132,5 @@
 		{/each}
 	</div>
 {/if}
+
+<ToolFaq items={faqItems} />

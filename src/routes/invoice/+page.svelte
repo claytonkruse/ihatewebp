@@ -5,6 +5,7 @@
 	import { Label } from '$lib/components/ui/label';
 	import { buildInvoicePdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let fromName = $state('');
 	let fromAddress = $state('');
@@ -52,20 +53,35 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Is any invoice data stored?',
+			a: 'No. The PDF is built in your browser from the form fields.'
+		},
+		{
+			q: 'Can I add multiple line items?',
+			a: 'Yes. Add or remove rows before generating the PDF.'
+		},
+		{
+			q: 'What currency formats work?',
+			a: 'Enter a currency code; totals are formatted for the PDF.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Invoice Generator - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Create a simple invoice PDF in your browser. Free, no upload."
+		content="Create a simple invoice PDF in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="invoice generator,invoice pdf,create invoice" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Invoice Generator</h1>
-	<p>Fill in the details and download a PDF invoice.</p>
+	<p>Fill in bill-from, bill-to, line items, and dates, then download a PDF invoice.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <div class="mx-auto mt-6 max-w-2xl space-y-4 text-left">
@@ -157,3 +173,5 @@
 		<p class="text-center text-destructive">{error}</p>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

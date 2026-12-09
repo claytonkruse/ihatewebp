@@ -6,6 +6,7 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { passwordProtectPdf } from '$lib/pdf/ops';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let password = $state('');
@@ -30,17 +31,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'What encryption is used?', a: 'AES-256 via a browser-side PDF library.' },
+		{ q: 'Do you see my password?', a: 'No. Encryption happens locally; nothing is uploaded.' },
+		{
+			q: 'Can I open the file later?',
+			a: 'Yes, with the same password in any PDF reader that supports the encryption.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Password-Protect a PDF - iHATEWebP</title>
-	<meta name="description" content="Encrypt a PDF with AES-256 in your browser. Free, no upload." />
-	<meta name="keywords" content="password protect pdf,encrypt pdf,lock pdf" />
+	<meta
+		name="description"
+		content="Encrypt a PDF with AES-256 in your browser. Free, private, and nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Password-Protect a PDF</h1>
-	<p class:hidden={files?.length}>Select a PDF and set a password. Encryption uses AES-256.</p>
+	<p class:hidden={files?.length}>
+		Lock a PDF with a password using AES-256 encryption that never leaves your device.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -77,3 +92,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

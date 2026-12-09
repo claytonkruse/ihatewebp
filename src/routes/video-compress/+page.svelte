@@ -9,6 +9,7 @@
 	import { PLATFORM_PRESETS, type PlatformPreset } from '$lib/video/platforms';
 	import { encodeVideo } from '$lib/video/encode';
 	import type { Preset } from './encode';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	const QUALITY: Preset[] = [
 		{ label: 'Small', height: 480, bitrate: 1_000_000 },
@@ -96,23 +97,37 @@
 	const estimatedBitrate = $derived(
 		duration > 0 ? bitrateForTargetSize(megabytesToBytes(targetMB), duration) : 0
 	);
+
+	const faqItems = [
+		{
+			q: 'Does compression upload my video?',
+			a: 'No. Re-encoding happens on your device in real time.'
+		},
+		{
+			q: 'Can I hit a platform size limit?',
+			a: 'Yes. Pick a platform preset or enter a target size before compressing.'
+		},
+		{
+			q: 'Which output formats are used?',
+			a: 'MP4 when the browser can record it; otherwise WebM.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Compress a Video - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Make a video smaller by lowering its resolution and bitrate, or by targeting a file size for Discord, WhatsApp, and more. Free, and the video never leaves your device."
+		content="Shrink a video by lowering resolution and bitrate, or target Discord and WhatsApp limits. Free, no upload."
 	/>
-	<meta name="keywords" content="video compressor,compress video,shrink video,reduce video size" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video Compressor</h1>
+	<h1 class="text-3xl font-bold">Compress a Video</h1>
 	<p class:hidden={files?.length}>
-		Make a video smaller by lowering its resolution and bitrate, or by targeting a platform's upload
-		limit. The video never leaves your device.
+		Make a video smaller with quality presets or a target file size for common upload limits.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -228,3 +243,5 @@
 		<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 	{/if}
 {/if}
+
+<ToolFaq items={faqItems} />

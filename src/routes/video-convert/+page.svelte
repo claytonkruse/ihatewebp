@@ -6,6 +6,7 @@
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 	import { canRecordMp4 } from '$lib/video/mime';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -62,23 +63,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Which inputs are supported?',
+			a: 'Formats your browser can decode (MOV, MKV, WebM, MP4, and similar).'
+		},
+		{ q: 'What can I export?', a: 'MP4 or WebM, re-encoded on your device.' },
+		{ q: 'Is conversion private?', a: 'Yes. Nothing is uploaded to a server.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Video Format Converter - iHATEWebP</title>
+	<title>Convert Video Format - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Convert MOV, MKV, and other browser-playable videos to MP4 or WebM. Free and private."
+		content="Convert MOV, MKV, and other playable videos to MP4 or WebM in your browser. Free, no upload."
 	/>
-	<meta name="keywords" content="video converter,mov to mp4,mkv to mp4,webm converter" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video Format Converter</h1>
+	<h1 class="text-3xl font-bold">Convert Video Format</h1>
 	<p class:hidden={files?.length}>
-		Convert a video the browser can play (MOV, MKV, WebM, and more) to MP4 or WebM. Re-encoding
-		stays on your device.
+		Change a browser-playable video into MP4 or WebM without sending it anywhere.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -126,3 +135,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
+
+<ToolFaq items={faqItems} />

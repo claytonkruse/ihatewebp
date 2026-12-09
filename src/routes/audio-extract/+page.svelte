@@ -3,6 +3,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { encodeWav } from '$lib/audioProcess';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -68,22 +69,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'What output format is used?', a: 'WAV, decoded locally from the media file.' },
+		{
+			q: 'Can I use audio files too?',
+			a: 'Yes. Video or audio inputs the browser can decode are supported.'
+		},
+		{ q: 'Is the media uploaded?', a: 'No. Extraction happens entirely in your browser.' }
+	];
 </script>
 
 <svelte:head>
 	<title>Extract Audio from Video - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Extract the audio track from a video and save it as WAV. Free, and the file never leaves your device."
+		content="Pull a video soundtrack and save it as WAV in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="extract audio,video to audio,save audio track,wav" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Extract Audio</h1>
+	<h1 class="text-3xl font-bold">Extract Audio from Video</h1>
 	<p class:hidden={files?.length}>
-		Pull the audio track out of a video and save it as WAV. The file never leaves your device.
+		Separate the audio track from a video and download it as a WAV file.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -113,3 +123,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

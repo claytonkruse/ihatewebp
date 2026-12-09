@@ -3,6 +3,7 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -75,22 +76,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'What image formats can I save?', a: 'PNG or JPEG, chosen before you download.' },
+		{
+			q: 'Does the video leave my device?',
+			a: 'No. The frame is captured locally in your browser.'
+		},
+		{ q: 'Can I pick any frame?', a: 'Yes. Seek to the time you want, then grab the thumbnail.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Video Thumbnail Grabber - iHATEWebP</title>
+	<title>Grab a Video Thumbnail - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Save any frame of a video as a PNG or JPEG. Free and private."
+		content="Save any video frame as a PNG or JPEG in your browser. Free, private, and no upload."
 	/>
-	<meta name="keywords" content="video thumbnail,grab frame,video screenshot,save video frame" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video Thumbnail Grabber</h1>
+	<h1 class="text-3xl font-bold">Grab a Video Thumbnail</h1>
 	<p class:hidden={files?.length}>
-		Save a single frame from a video as an image. Nothing is uploaded.
+		Scrub to a moment and export a still image for covers, posters, or previews.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -141,3 +151,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Image" />
 {/if}
+
+<ToolFaq items={faqItems} />
