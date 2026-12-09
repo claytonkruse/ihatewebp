@@ -230,7 +230,7 @@
 		</p>
 		<p>
 			See
-			<a class="underline underline-offset-2 hover:text-foreground" href="/privacy/">Privacy</a>
+			<a class="underline underline-offset-2 hover:text-foreground" href="/about/#privacy">Privacy</a>
 			and
 			<a class="underline underline-offset-2 hover:text-foreground" href="/about/">About</a>.
 			Raw JSON:
