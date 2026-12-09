@@ -1,6 +1,51 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import * as Tooltip from '$lib/components/ui/tooltip/index.js';
+	import { detectFileTypeFromFile } from '$lib/fileType';
+	import { toolsForDetectedType, type ToolOption } from '$lib/dropRouter';
+	import { stashFile } from '$lib/pendingFile';
+
+	let dropActive = $state(false);
+	let dropError = $state('');
+	let chooser: { file: File; label: string; tools: ToolOption[] } | undefined = $state();
+	let dropInput: HTMLInputElement | undefined = $state();
+
+	async function routeDroppedFile(file: File) {
+		dropError = '';
+		chooser = undefined;
+		try {
+			const detected = await detectFileTypeFromFile(file);
+			const tools = toolsForDetectedType(detected);
+			const label = detected?.label ?? 'Unknown file';
+
+			if (tools.length === 1) {
+				stashFile(file);
+				await goto(tools[0].href);
+				return;
+			}
+
+			chooser = { file, label, tools };
+		} catch (err) {
+			dropError = err instanceof Error ? err.message : 'Could not read that file.';
+		}
+	}
+
+	function openTool(tool: ToolOption) {
+		if (!chooser) return;
+		stashFile(chooser.file);
+		const href = tool.href;
+		chooser = undefined;
+		goto(href);
+	}
+
+	function ondrop(e: DragEvent) {
+		e.preventDefault();
+		dropActive = false;
+		const file = e.dataTransfer?.files?.[0];
+		if (!file) return;
+		routeDroppedFile(file);
+	}
 </script>
 
 <svelte:head>
@@ -17,6 +62,67 @@
 		<h1 class="text-5xl font-bold">i<span class="text-red-500">HATE</span>WebP</h1>
 		<p class="text-muted-foreground">Convert Unlimited Images for Free</p>
 	</hgroup>
+
+	<div
+		class="mx-auto mb-6 w-full max-w-xl rounded-lg border-2 border-dashed px-4 py-8 text-center transition-colors"
+		class:border-zinc-500={dropActive}
+		class:bg-muted={dropActive}
+		class:border-border={!dropActive}
+		role="region"
+		aria-label="Drop any file to open a matching tool"
+		ondragenter={(e) => {
+			e.preventDefault();
+			dropActive = true;
+		}}
+		ondragover={(e) => e.preventDefault()}
+		ondragleave={() => (dropActive = false)}
+		{ondrop}
+	>
+		<p class="font-medium">Drop anything</p>
+		<p class="mt-1 text-sm text-muted-foreground">
+			We'll detect the type and open the matching tool, or ask which one when several fit.
+		</p>
+		<input
+			class="hidden"
+			type="file"
+			bind:this={dropInput}
+			onchange={(e) => {
+				const file = e.currentTarget.files?.[0];
+				if (file) routeDroppedFile(file);
+				e.currentTarget.value = '';
+			}}
+		/>
+		<Button class="mt-3" variant="outline" type="button" onclick={() => dropInput?.click()}>
+			Choose a file
+		</Button>
+		{#if dropError}
+			<p class="mt-2 text-sm text-destructive">{dropError}</p>
+		{/if}
+	</div>
+
+	{#if chooser}
+		<div class="mx-auto mb-6 w-full max-w-xl text-left">
+			<h2 class="text-lg font-bold">Open with…</h2>
+			<p class="text-sm text-muted-foreground">
+				{chooser.file.name} looks like {chooser.label}. Pick a tool:
+			</p>
+			<ul class="mt-2 flex flex-col gap-1">
+				{#each chooser.tools as tool (tool.href + tool.label)}
+					<li>
+						<Button
+							variant="outline"
+							class="h-auto w-full justify-start whitespace-normal py-2 text-left"
+							onclick={() => openTool(tool)}
+						>
+							<span class="font-medium">{tool.label}</span>
+							<span class="ml-2 text-muted-foreground">— {tool.description}</span>
+						</Button>
+					</li>
+				{/each}
+			</ul>
+			<Button class="mt-2" variant="ghost" onclick={() => (chooser = undefined)}>Cancel</Button>
+		</div>
+	{/if}
 
 	<br />
 	<div class="mx-auto max-w-2xl text-center">
@@ -44,13 +150,6 @@
 					</Tooltip.Root>
 				</li>
 			</ul>
-			<!-- <ul>
-			<li>
-				<Button variant="link" class="text-muted-foreground" href="/convert/"
-					>All Image Converters</Button
-				>
-			</li>
-		</ul> -->
 		</nav>
 
 		<br />
@@ -109,6 +208,14 @@
 		</nav>
 
 		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Audio</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/audio/">Audio Editor</Button></li>
+				<li><Button variant="outline" href="/audio-extract/">Extract Audio</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
 			<h2 class="text-lg font-bold">Misc.</h2>
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/password-generators/">Password Generator</Button></li>
@@ -116,6 +223,10 @@
 				<li><Button variant="outline" href="/metadata/">Metadata Viewer</Button></li>
 				<li><Button variant="outline" href="/strip-metadata/">Remove Metadata</Button></li>
 				<li><Button variant="outline" href="/favicon/">Icon Maker</Button></li>
+				<li>
+					<Button variant="outline" href="/reverse-image-search/">Reverse Image Search</Button>
+				</li>
+				<li><Button variant="outline" href="/file-type/">File Type Detector</Button></li>
 			</ul>
 		</nav>
 
@@ -193,30 +304,5 @@
 				<li><Button variant="outline" href="/extract-contacts/">Extract URLs & Emails</Button></li>
 			</ul>
 		</nav>
-
-		<!-- <br /><br />
-	<h3 class="mb-0 text-lg font-bold">External Tools (not associated with iHATEWebP)</h3>
-	<nav>
-		<ul>
-			<li>
-				<Button
-					variant="link"
-					rel="nofollow noopener"
-					target="_blank"
-					class="h-auto p-0 text-muted-foreground"
-					href="https://favicon.io/favicon-generator/">Simple Favicon Maker</Button
-				>
-			</li>
-			<li>
-				<Button
-					variant="link"
-					rel="nofollow noopener"
-					target="_blank"
-					class="h-auto py-0 text-muted-foreground"
-					href="https://svgl.app/">svgl</Button
-				>
-			</li>
-		</ul>
-	</nav> -->
 	</div>
 </div>
