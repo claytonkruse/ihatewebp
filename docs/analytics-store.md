@@ -2,35 +2,37 @@
 
 ihatewebp records **aggregate pageviews only** (URL path + tool-page flag). No cookies, visitor IDs, IPs, or file contents are stored.
 
-The Vercel app proxies collect/read through `/api/analytics/*`. Durable counters live on a small HTTPS service (preferred: Clayton’s VPS). Upstash Redis REST is an optional fallback.
+The static site is built with `adapter-static` into `build/`. Collect/read run as top-level Vercel serverless functions under `api/analytics/*` (and via Vite middleware during `pnpm dev`). Durable counters live on Clayton’s VPS behind an **Upstash-compatible Redis REST** `/pipeline` API.
 
-## Vercel env
+## Preferred durable backend (Hetzner VPS)
 
-| Variable | Required | Purpose |
-| --- | --- | --- |
-| `ANALYTICS_STORE_URL` | for durable prod | HTTPS base URL of the counter service (no trailing slash) |
-| `ANALYTICS_STORE_TOKEN` | for durable prod | Bearer token; **server-only**, never `PUBLIC_` |
-| `ANALYTICS_UPSTASH_REDIS_REST_URL` | optional | Upstash Redis REST URL |
-| `ANALYTICS_UPSTASH_REDIS_REST_TOKEN` | optional | Upstash Redis REST token |
-| `PUBLIC_ANALYTICS_ENABLED` | optional | Set `false` to disable client beacons |
+| Variable | Value |
+| --- | --- |
+| `ANALYTICS_UPSTASH_REDIS_REST_URL` | `https://vps.clayk.cc/ihatewebp-analytics` |
+| `ANALYTICS_UPSTASH_REDIS_REST_TOKEN` | Bearer token from the VPS service `.env` (retrieve via SSH to `hetzner-arch`; do not commit) |
 
-Without a durable backend, counters use in-process memory (local `vite dev` / single instance only). The `/analytics/` UI labels that honestly.
+Set both on Vercel (Production + Preview), then redeploy. The app speaks Upstash Redis REST:
 
-## Counter API contract
+- `POST {base}/pipeline` with `Authorization: Bearer <token>`
+- Body: JSON array of Redis commands, e.g. `[["INCR","ihatewebp:analytics:pageviews"], …]`
+- Response: `[{ "result": … }, …]`
 
-Base: `ANALYTICS_STORE_URL`  
-Auth on every request: `Authorization: Bearer <ANALYTICS_STORE_TOKEN>`
+Hosted Upstash Cloud is **not** required — the VPS endpoint is the production store.
+
+## Optional alternate: generic HTTPS counter
+
+| Variable | Purpose |
+| --- | --- |
+| `ANALYTICS_STORE_URL` | HTTPS base of a `/v1/pageview` + `/v1/public` service |
+| `ANALYTICS_STORE_TOKEN` | Bearer token |
+
+Used only when Redis REST env vars are unset. Contract:
 
 ### `POST /v1/pageview`
 
 ```json
 { "path": "/convert/png/", "isTool": true }
 ```
-
-- `path` — allowlisted site path (trailing slash)
-- `isTool` — when true, also increment tool-page aggregates
-- Response: `204` or `{ "ok": true }`
-- Store **only** increments integers (totals, per-path, per-day UTC, per-tool path). Do not log IP/UA/body beyond these fields.
 
 ### `GET /v1/public`
 
@@ -46,22 +48,15 @@ Auth on every request: `Authorization: Bearer <ANALYTICS_STORE_TOKEN>`
 }
 ```
 
-- Return top pages/tools (order by pageviews desc is fine; the app re-sorts and caps at 15)
-- `days`: recent UTC days (app keeps last 30)
-- Aggregates only — no visitor lists
+## Other env
 
-## VPS setup notes (Hetzner)
+| Variable | Purpose |
+| --- | --- |
+| `PUBLIC_ANALYTICS_ENABLED` | Set `false` to disable client beacons |
 
-Cloud agents cannot resolve `hetzner-arch` from the Cursor VM. A MacBook worker SSHs to the VPS and should:
-
-1. Run a tiny HTTPS service implementing the contract above (Redis or SQLite behind it is fine)
-2. Put TLS in front (Caddy/nginx)
-3. Restrict write/read with the shared bearer token
-4. Report the public `https://…` base URL + token to bind as `ANALYTICS_STORE_URL` / `ANALYTICS_STORE_TOKEN` on Vercel (Production + Preview), then redeploy PR #15 / master
+Without a durable backend, counters use in-process memory (local `vite dev` / single instance only). The `/analytics/` UI labels that honestly.
 
 ## Vercel project settings
 
-This app uses `@sveltejs/adapter-vercel`. In the Vercel project:
-
-- Framework Preset: **SvelteKit**
-- **Clear** any legacy Output Directory left over from `adapter-static` (`build`)
+- Output Directory: `build` (from `adapter-static`)
+- Serverless functions from the repo-root `api/` folder are picked up automatically beside the static export

@@ -3,7 +3,7 @@
  * Only allow known site paths so the counter cannot be used as an open spam sink.
  */
 
-import { canonicalPath, collectIndexablePaths } from '$lib/seoPaths';
+import { canonicalPath, collectIndexablePaths } from './seoPaths';
 
 /** Build the allowlist from tool hrefs plus fixed pages (see `collectIndexablePaths`). */
 export function buildAllowedAnalyticsPaths(toolHrefs: string[]): Set<string> {

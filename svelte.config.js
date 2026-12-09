@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-vercel';
+import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 
 /** @type {import('@sveltejs/kit').Config} */
@@ -8,9 +8,16 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		// Pages stay prerendered; first-party analytics API routes run as Vercel functions.
-		// Pure adapter-static cannot persist shared counters (no writable backend).
-		adapter: adapter()
+		// Static pages for Vercel Output Directory `build/`. Analytics APIs live in
+		// top-level `/api` (Vercel serverless) plus Vite middleware for local `vite dev`.
+		adapter: adapter(),
+		prerender: {
+			handleHttpError: ({ path, message }) => {
+				// `/api/*` is served by Vercel functions / Vite middleware, not the static crawl.
+				if (path.startsWith('/api/')) return;
+				throw new Error(message);
+			}
+		}
 	}
 };
 

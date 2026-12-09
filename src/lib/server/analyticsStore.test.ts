@@ -35,6 +35,51 @@ describe('analyticsStore (memory)', () => {
 	});
 });
 
+describe('analyticsStore (redis REST preferred)', () => {
+	beforeEach(() => {
+		resetMemoryAnalyticsStore();
+		vi.unstubAllGlobals();
+	});
+
+	it('prefers Redis REST over the generic /v1 store when both are set', () => {
+		expect(
+			analyticsStoreMode({
+				ANALYTICS_UPSTASH_REDIS_REST_URL: 'https://vps.clayk.cc/ihatewebp-analytics',
+				ANALYTICS_UPSTASH_REDIS_REST_TOKEN: 'tok',
+				ANALYTICS_STORE_URL: 'https://other.example.com',
+				ANALYTICS_STORE_TOKEN: 'other'
+			})
+		).toBe('redis');
+	});
+
+	it('POSTs a pipeline to Redis REST for pageviews', async () => {
+		const fetchImpl = vi.fn(async () =>
+			Response.json([{ result: 1 }, { result: 1 }, { result: 1 }, { result: 'OK' }, { result: 1 }, { result: 1 }])
+		);
+		vi.stubGlobal('fetch', fetchImpl);
+
+		await recordPageview(
+			'/compress/',
+			{
+				ANALYTICS_UPSTASH_REDIS_REST_URL: 'https://vps.clayk.cc/ihatewebp-analytics',
+				ANALYTICS_UPSTASH_REDIS_REST_TOKEN: 'tok'
+			},
+			{ isTool: true }
+		);
+
+		expect(fetchImpl).toHaveBeenCalledOnce();
+		const [url, init] = fetchImpl.mock.calls[0] as [string, RequestInit];
+		expect(url).toBe('https://vps.clayk.cc/ihatewebp-analytics/pipeline');
+		expect(init.method).toBe('POST');
+		expect(init.headers).toMatchObject({ Authorization: 'Bearer tok' });
+		const body = JSON.parse(String(init.body)) as unknown[][];
+		expect(body[0]).toEqual(['INCR', 'ihatewebp:analytics:pageviews']);
+		expect(body.some((cmd) => cmd[0] === 'INCR' && String(cmd[1]).includes('/compress/'))).toBe(
+			true
+		);
+	});
+});
+
 describe('analyticsStore (remote HTTPS)', () => {
 	beforeEach(() => {
 		resetMemoryAnalyticsStore();

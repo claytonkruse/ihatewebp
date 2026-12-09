@@ -218,7 +218,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 ## Tech Stack
 
 - **Framework:** [SvelteKit](https://svelte.dev/docs/kit) + [Svelte 5](https://svelte.dev/) (runes)
-- **Adapter:** [`@sveltejs/adapter-vercel`](https://svelte.dev/docs/kit/adapter-vercel); pages are prerendered, with small serverless routes for first-party public analytics counters
+- **Adapter:** [`@sveltejs/adapter-static`](https://svelte.dev/docs/kit/adapter-static) (prerendered `build/`); first-party analytics APIs are Vercel `/api` serverless functions
 - **Build tool:** [Vite](https://vite.dev/)
 - **Language:** TypeScript
 - **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) via `@tailwindcss/vite`
@@ -346,14 +346,15 @@ The route is prerendered automatically at build time.
 
 ## Deployment
 
-The app targets [Vercel](https://vercel.com/) via `@sveltejs/adapter-vercel`. Tool pages stay prerendered; `/api/analytics/*` runs as serverless functions for first-party aggregate counters (see `/analytics/`).
+`pnpm build` writes a static site to `build/` (works with the existing Vercel Output Directory). First-party analytics live in top-level [`api/analytics/`](api/analytics/) as Vercel serverless functions that proxy to a durable HTTPS counter store.
 
 ```sh
 pnpm build
-pnpm preview   # sanity-check the build locally
+pnpm preview   # sanity-check the static build locally
+pnpm dev       # also mounts /api/analytics/* via Vite middleware
 ```
 
-For durable public counters, set `ANALYTICS_STORE_URL` and `ANALYTICS_STORE_TOKEN` in the Vercel project to a first-party HTTPS counter service (API contract in [`docs/analytics-store.md`](docs/analytics-store.md)). Upstash Redis REST remains an optional fallback. Without a durable backend, counters work in-memory during local `vite dev` only.
+For durable public counters, set `ANALYTICS_UPSTASH_REDIS_REST_URL=https://vps.clayk.cc/ihatewebp-analytics` and `ANALYTICS_UPSTASH_REDIS_REST_TOKEN` (from the VPS `.env`) in the Vercel project — see [`docs/analytics-store.md`](docs/analytics-store.md). Without a durable backend, counters work in-memory during local `vite dev` only.
 
 ---
 

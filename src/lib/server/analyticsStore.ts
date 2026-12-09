@@ -5,21 +5,19 @@
  * Never stores IPs, user agents, cookies, or visitor identifiers.
  *
  * Backends (first match wins):
- * 1. Remote HTTPS counter API — ANALYTICS_STORE_URL + ANALYTICS_STORE_TOKEN
- * 2. Optional Upstash Redis REST — ANALYTICS_UPSTASH_REDIS_REST_*
+ * 1. Upstash-compatible Redis REST (`POST {base}/pipeline`) — preferred durable store
+ *    (Hetzner: https://vps.clayk.cc/ihatewebp-analytics via ANALYTICS_UPSTASH_REDIS_REST_*)
+ * 2. Optional generic HTTPS counter API — ANALYTICS_STORE_URL + ANALYTICS_STORE_TOKEN
  * 3. In-process memory (dev / unconfigured — not durable across instances)
  *
- * Remote API contract (see docs/analytics-store.md):
- *   POST {base}/v1/pageview  Authorization: Bearer <token>
- *        body: { path, isTool? }
- *   GET  {base}/v1/public    Authorization: Bearer <token>
+ * See docs/analytics-store.md.
  */
 
 import {
 	hasRemoteAnalyticsStoreEnv,
 	hasUpstashAnalyticsStoreEnv,
 	normalizeHttpsBaseUrl
-} from '$lib/analyticsConfig';
+} from '../analyticsConfig';
 
 const KEY_PAGEVIEWS = 'ihatewebp:analytics:pageviews';
 const KEY_TOOL_VIEWS = 'ihatewebp:analytics:tool_views';
@@ -76,8 +74,8 @@ function redisCredentials(env: AnalyticsStoreEnv): { url: string; token: string 
 }
 
 export function analyticsStoreMode(env: AnalyticsStoreEnv = {}): AnalyticsStoreMode {
-	if (remoteCredentials(env)) return 'remote';
 	if (redisCredentials(env)) return 'redis';
+	if (remoteCredentials(env)) return 'remote';
 	return 'memory';
 }
 
@@ -344,12 +342,12 @@ export async function getPublicAnalyticsSnapshot(
 	options: SnapshotOptions = {}
 ): Promise<PublicAnalyticsSnapshot> {
 	const mode = analyticsStoreMode(env);
-	const durable = mode === 'remote' || mode === 'redis';
+	const durable = mode === 'redis' || mode === 'remote';
 	const raw =
-		mode === 'remote'
-			? await readAllFromRemote(env)
-			: mode === 'redis'
-				? await readAllFromRedis(env)
+		mode === 'redis'
+			? await readAllFromRedis(env)
+			: mode === 'remote'
+				? await readAllFromRemote(env)
 				: readAllFromMemory();
 	const nameForPath = options.nameForPath ?? (() => null);
 

@@ -141,9 +141,9 @@
 			<p class="mt-4 text-sm text-muted-foreground">
 				Counters are running in-process only right now (fine for local dev). For durable public
 				stats, set
-				<code class="text-foreground">ANALYTICS_STORE_URL</code> and
-				<code class="text-foreground">ANALYTICS_STORE_TOKEN</code>
-				to a first-party HTTPS counter service (see
+				<code class="text-foreground">ANALYTICS_UPSTASH_REDIS_REST_URL</code> and
+				<code class="text-foreground">ANALYTICS_UPSTASH_REDIS_REST_TOKEN</code>
+				to the VPS Redis REST endpoint (see
 				<code class="text-foreground">docs/analytics-store.md</code>), then redeploy.
 			</p>
 		{/if}

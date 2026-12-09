@@ -4,19 +4,13 @@
  * Counters are owned by this app (pageviews + tool-page views). Aggregates only —
  * no visitor IDs, cookies, or fingerprints.
  *
- * Durable storage (preferred): a small first-party HTTPS counter service
- * (e.g. on Clayton's VPS) that the Vercel app POSTs/GETs with a shared token.
+ * Preferred durable store: Upstash-compatible Redis REST on Clayton's VPS
+ * (`ANALYTICS_UPSTASH_REDIS_REST_URL` + `ANALYTICS_UPSTASH_REDIS_REST_TOKEN`).
+ * Production base: https://vps.clayk.cc/ihatewebp-analytics
  *
- * Server env (Vercel / hosting secrets — never PUBLIC_):
- * - ANALYTICS_STORE_URL — https base URL of the counter service
- * - ANALYTICS_STORE_TOKEN — bearer token for that service
+ * Optional alternate: ANALYTICS_STORE_URL + ANALYTICS_STORE_TOKEN (/v1 API).
  *
- * Optional fallback (not required):
- * - ANALYTICS_UPSTASH_REDIS_REST_URL
- * - ANALYTICS_UPSTASH_REDIS_REST_TOKEN
- *
- * Optional public:
- * - PUBLIC_ANALYTICS_ENABLED — set to "false" to disable client beacons
+ * Optional public: PUBLIC_ANALYTICS_ENABLED=false disables client beacons.
  */
 
 export type AnalyticsPublicConfig = {
