@@ -1,0 +1,92 @@
+<script lang="ts">
+	import FileSelector from '$lib/components/FileSelector.svelte';
+	import ImagePreview from '$lib/components/ImagePreview.svelte';
+	import SaveButton from '$lib/components/SaveButton.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
+	import { Input } from '$lib/components/ui/input';
+	import { ImageUtils } from '$lib/imageUtils';
+	import { applyAdjustments } from '$lib/tools/image-ops';
+
+	let files: FileList | undefined = $state();
+	let src = $state('');
+	let out = $state('');
+	let brightness = $state(0);
+	let contrast = $state(0);
+	let saturation = $state(0);
+
+	$effect(() => {
+		(async () => {
+			if (!files?.length) {
+				src = '';
+				out = '';
+				return;
+			}
+			src = await ImageUtils.readDataURL(files[0]);
+		})();
+	});
+
+	$effect(() => {
+		(async () => {
+			if (!src) {
+				out = '';
+				return;
+			}
+			const b = brightness;
+			const c = contrast;
+			const s = saturation;
+			const { canvas, ctx } = await ImageUtils.toCanvas(src);
+			const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+			applyAdjustments(imageData.data, b, c, s);
+			ctx.putImageData(imageData, 0, 0);
+			out = canvas.toDataURL('image/png');
+			canvas.remove();
+		})();
+	});
+</script>
+
+<svelte:head>
+	<title>Adjust Image - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Change brightness, contrast, and saturation of an image in your browser."
+	/>
+</svelte:head>
+
+<hgroup>
+	<h1 class="text-3xl font-bold">Adjustments</h1>
+	<p class:hidden={files?.length}>Brightness, contrast, and saturation.</p>
+</hgroup>
+
+<br />
+<FileSelector accept="image/*" preview bind:files>
+	{#if out}
+		<br />
+		<ImagePreview src={out} />
+	{/if}
+</FileSelector>
+
+{#if src}
+	<br />
+	<div class="mx-auto grid max-w-md gap-3 text-left">
+		<label class="text-sm"
+			>Brightness ({brightness})
+			<Input type="range" min="-100" max="100" bind:value={brightness} />
+		</label>
+		<label class="text-sm"
+			>Contrast ({contrast})
+			<Input type="range" min="-100" max="100" bind:value={contrast} />
+		</label>
+		<label class="text-sm"
+			>Saturation ({saturation})
+			<Input type="range" min="-100" max="100" bind:value={saturation} />
+		</label>
+	</div>
+
+	<br />
+	<CopyButton dataURL={out} />
+	<br />
+	<SaveButton
+		dataURL={out}
+		filename={'adjust_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'}
+	/>
+{/if}

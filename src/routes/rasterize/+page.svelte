@@ -10,9 +10,18 @@
 	let files: FileList | undefined = $state();
 	let bgColor = $state('#00000000');
 	let vRes = $state(1080);
+	let squircle = $state(false);
 	let src = $state('');
 	$effect(() => {
-		(async () => (src = await ImageUtils.scaleV(files?.[0], vRes, bgColor)))();
+		(async () => {
+			if (!files?.[0]) {
+				src = '';
+				return;
+			}
+			src = squircle
+				? await ImageUtils.rasterizeSquircle(files[0], vRes, bgColor)
+				: await ImageUtils.scaleV(files[0], vRes, bgColor);
+		})();
 	});
 
 	function P(bg: string) {
@@ -58,11 +67,21 @@
 	</div>
 
 	<br />
+	<label class="inline-flex items-center gap-2">
+		<input type="checkbox" bind:checked={squircle} />
+		Clip to squircle
+	</label>
+
+	<br />
+	<br />
 	<CopyButton dataURL={src} />
 	<br />
 	<SaveButton
 		thing="as PNG"
 		dataURL={src}
-		filename={vRes + '_rasterized_' + files![0].name.split('.')[0] + '.png'}
+		filename={vRes +
+			(squircle ? '_squircle_' : '_rasterized_') +
+			files![0].name.split('.')[0] +
+			'.png'}
 	/>
 {/if}
