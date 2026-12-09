@@ -92,6 +92,18 @@
 					</Tooltip.Root>
 				</li>
 				<li><Button variant="outline" href="/compress/">Compress Image</Button></li>
+				<li><Button variant="outline" href="/crop/">Crop</Button></li>
+				<li><Button variant="outline" href="/resize/">Resize</Button></li>
+				<li><Button variant="outline" href="/batch-resize/">Batch Resize</Button></li>
+				<li><Button variant="outline" href="/adjust/">Adjustments</Button></li>
+				<li><Button variant="outline" href="/filters/">Filters</Button></li>
+				<li><Button variant="outline" href="/annotate/">Annotate</Button></li>
+				<li><Button variant="outline" href="/screenshot-frame/">Screenshot Framer</Button></li>
+				<li><Button variant="outline" href="/compress-compare/">Compression Compare</Button></li>
+				<li><Button variant="outline" href="/palette/">Color Palette</Button></li>
+				<li><Button variant="outline" href="/ascii/">ASCII Art</Button></li>
+				<li><Button variant="outline" href="/ela/">Error Level Analysis</Button></li>
+				<li><Button variant="outline" href="/export-formats/">BMP / TIFF / TGA</Button></li>
 				<li><Button variant="outline" href="/video-compress/">Compress Video</Button></li>
 			</ul>
 		</nav>
