@@ -10,6 +10,8 @@
 	import CommandPalette, { openCommandPalette } from '$lib/components/CommandPalette.svelte';
 	import { toolForPath, toolSlug } from '$lib/toolRegistry';
 	import { SITE_NAME, DEFAULT_DESCRIPTION, absoluteUrl, canonicalPath } from '$lib/site';
+	import { toolBreadcrumbJsonLd } from '$lib/jsonLd';
+	import Seo from '$lib/components/Seo.svelte';
 	import SearchIcon from '@lucide/svelte/icons/search';
 	let { children } = $props();
 
@@ -91,6 +93,10 @@
 	<meta name="twitter:description" content={defaultOgDescription} />
 	<meta name="twitter:image" content={ogImage} />
 </svelte:head>
+
+{#if tool}
+	<Seo jsonLd={toolBreadcrumbJsonLd(tool)} />
+{/if}
 
 <ModeWatcher disableTransitions={false} />
 

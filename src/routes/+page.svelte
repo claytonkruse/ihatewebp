@@ -11,6 +11,8 @@
 	import X from '@lucide/svelte/icons/x';
 	import { toolsForDetectedType, type ToolOption } from '$lib/dropRouter';
 	import { stashFile } from '$lib/pendingFile';
+	import Seo from '$lib/components/Seo.svelte';
+	import { homeJsonLd } from '$lib/jsonLd';
 
 	let dropActive = $state(false);
 	let dragDepth = 0;
@@ -93,14 +95,11 @@
 	}
 </script>
 
-<svelte:head>
-	<title>iHATEWebP - Convert .webp to .png for Free</title>
-	<meta
-		name="description"
-		content="A free, private toolbox of {TOOLS.length} small tools: convert WebP to PNG, compress and edit images, PDFs, video, GIFs and more. Nothing leaves your browser."
-	/>
-	<meta name="keywords" content="i,hate,webp,png,convert,compress,flip,rotate" />
-</svelte:head>
+<Seo
+	title="iHATEWebP - Convert .webp to .png for Free"
+	description="A free, private toolbox of {TOOLS.length} small tools: convert WebP to PNG, compress and edit images, PDFs, video, GIFs and more. Nothing leaves your browser."
+	jsonLd={homeJsonLd(TOOLS.length)}
+/>
 
 <svelte:window
 	{onkeydown}
