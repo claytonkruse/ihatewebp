@@ -72,7 +72,6 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                     |
 | **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                         |
 | **Add Caption**          | `/caption/`              | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
-| **Video Compressor**     | `/video-compress/`       | Lower a video's resolution and bitrate. Runs in real time in the browser, so keep the tab visible while it works |
 | **Image Rounder**        | `/round/`                | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                  |
 | **Crop**                 | `/crop/`                 | Free-form crop or fixed ratios (1:1, 16:9, 4:3, 9:16)                                                      |
 | **Resize**               | `/resize/`               | Set width and height in pixels or percent                                                                  |
@@ -86,6 +85,25 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **ASCII Art**            | `/ascii/`                | Turn an image into monospace ASCII art                                                                     |
 | **Error Level Analysis** | `/ela/`                  | Highlight regions that recompress differently                                                              |
 | **BMP / TIFF / TGA**     | `/export-formats/`       | Export formats browsers cannot encode natively                                                             |
+
+### GIFs
+
+| Tool                   | Route              | What it does                                                                 |
+| ---------------------- | ------------------ | ---------------------------------------------------------------------------- |
+| **Video to GIF**       | `/video-to-gif/`   | Sample frames from a video and save them as an animated GIF                  |
+| **GIF Frame Extractor**| `/gif-frames/`     | Save every frame as a PNG inside a ZIP archive                               |
+| **GIF Cropper**        | `/gif-crop/`       | Crop every frame of a GIF to the same rectangle                              |
+| **GIF Optimizer**      | `/gif-optimize/`   | Shrink a GIF by lowering colors, scale, and frame rate                       |
+
+### Video
+
+| Tool                        | Route                 | What it does                                                                                          |
+| --------------------------- | --------------------- | ----------------------------------------------------------------------------------------------------- |
+| **Video Compressor**        | `/video-compress/`    | Lower resolution/bitrate, or target a file size with Discord/WhatsApp/etc. presets. Prefers MP4 when the browser can record it. Runs in real time. |
+| **Video Trimmer**           | `/video-trim/`        | Keep only part of a video                                                                             |
+| **Video Cropper**           | `/video-crop/`        | Crop the video frame                                                                                  |
+| **Thumbnail Grabber**       | `/video-thumbnail/`   | Save a frame as PNG or JPEG                                                                           |
+| **Format Converter**        | `/video-convert/`     | Convert browser-playable video (MOV, MKV, …) to MP4 or WebM                                           |
 
 ### Misc.
 
@@ -361,20 +379,20 @@ Each unchecked line is one tool or one change. Everything runs in the browser, b
 
 ### GIFs
 
-- [ ] Video to GIF
-- [ ] GIF frame extractor: save every frame as a PNG
-- [ ] GIF cropper
-- [ ] GIF optimizer: reduce the file size
+- [x] Video to GIF
+- [x] GIF frame extractor: save every frame as a PNG
+- [x] GIF cropper
+- [x] GIF optimizer: reduce the file size
 
 ### Video
 
-- [ ] Target file size: enter a size in MB, and the bitrate is calculated from the video's length
-- [ ] Platform presets that set the target size: Discord, Telegram, WhatsApp, Gmail, Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Slack, and Reddit (check each platform's current limit when building this)
-- [ ] MP4 output wherever the browser can record MP4, because several platforms reject WebM
-- [ ] Trimmer: keep only part of a video
-- [ ] Cropper: crop the video frame
-- [ ] Thumbnail grabber: save a frame as an image
-- [ ] Format converter: MOV, MKV, and other formats the browser can play, to MP4 or WebM
+- [x] Target file size: enter a size in MB, and the bitrate is calculated from the video's length
+- [x] Platform presets that set the target size: Discord, Telegram, WhatsApp, Gmail, Instagram, TikTok, YouTube, Facebook, X, LinkedIn, Slack, and Reddit (check each platform's current limit when building this)
+- [x] MP4 output wherever the browser can record MP4, because several platforms reject WebM
+- [x] Trimmer: keep only part of a video
+- [x] Cropper: crop the video frame
+- [x] Thumbnail grabber: save a frame as an image
+- [x] Format converter: MOV, MKV, and other formats the browser can play, to MP4 or WebM
 
 ### Audio
 
