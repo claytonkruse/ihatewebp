@@ -17,9 +17,9 @@
 	] as const;
 </script>
 
-<footer class="mt-16 border-t border-border/80 pt-10 pb-8">
+<footer class="mt-16 border-t border-border/80 pt-10 pb-12">
 	<nav class="mx-auto max-w-5xl text-left" aria-label="Site">
-		<div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+		<div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
 			<div class="min-w-0">
 				<Wordmark href="/" class="text-2xl" />
 				<p class="mt-2 max-w-sm text-sm text-muted-foreground">
@@ -34,8 +34,8 @@
 			</div>
 		</div>
 
-		<div class="grid gap-10 sm:grid-cols-3 sm:gap-8">
-			<div>
+		<div class="grid gap-8 sm:grid-cols-12 sm:gap-6">
+			<div class="sm:col-span-3">
 				<p class="mb-3 text-[0.7rem] font-bold tracking-[0.14em] text-muted-foreground uppercase">
 					Popular
 				</p>
@@ -61,11 +61,11 @@
 				</ul>
 			</div>
 
-			<div>
+			<div class="sm:col-span-5">
 				<p class="mb-3 text-[0.7rem] font-bold tracking-[0.14em] text-muted-foreground uppercase">
 					Categories
 				</p>
-				<ul class="flex flex-col gap-2">
+				<ul class="grid grid-cols-2 gap-x-4 gap-y-2">
 					{#each CATEGORIES as category (category.id)}
 						<li>
 							<a
@@ -78,7 +78,7 @@
 				</ul>
 			</div>
 
-			<div>
+			<div class="sm:col-span-4">
 				<p class="mb-3 text-[0.7rem] font-bold tracking-[0.14em] text-muted-foreground uppercase">
 					Site
 				</p>
@@ -101,3 +101,4 @@
 		</div>
 	</nav>
 </footer>
+
