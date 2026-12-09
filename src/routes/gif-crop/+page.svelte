@@ -7,7 +7,6 @@
 	import { cropGifFrames } from '$lib/gif/crop';
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -82,17 +81,6 @@
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
 
-	const faqItems = [
-		{
-			q: 'Does cropping re-encode the GIF?',
-			a: 'Yes. Frames are decoded, cropped, and written back as a new GIF on your device.'
-		},
-		{
-			q: 'Will the animation stay in sync?',
-			a: 'Every frame uses the same crop rectangle so timing stays consistent.'
-		},
-		{ q: 'Is anything uploaded?', a: 'No. The GIF never leaves your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -159,4 +147,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}
 
-<ToolFaq items={faqItems} />

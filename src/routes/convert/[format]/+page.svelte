@@ -7,22 +7,10 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { onMount } from 'svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 
 	let { data }: { data: PageData } = $props();
 	let { name: format, aliases = [], ext = format.toLowerCase() } = data.format;
-	const faqItems = $derived([
-		{
-			q: `Is converting to ${format} private?`,
-			a: 'Yes. Images are converted in your browser and are never uploaded.'
-		},
-		{
-			q: 'Can I convert many files at once?',
-			a: 'Yes. Select multiple images and optionally download them as a ZIP archive.'
-		}
-	]);
-
 	let error: string = $state('');
 	let prefersArchive = $state(false);
 
@@ -179,4 +167,3 @@
 	<Button onclick={reset}>Convert More</Button>
 {/if}
 
-<ToolFaq items={faqItems} />

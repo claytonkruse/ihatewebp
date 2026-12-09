@@ -3,7 +3,6 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { encodeWav } from '$lib/audioProcess';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -70,14 +69,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'What output format is used?', a: 'WAV, decoded locally from the media file.' },
-		{
-			q: 'Can I use audio files too?',
-			a: 'Yes. Video or audio inputs the browser can decode are supported.'
-		},
-		{ q: 'Is the media uploaded?', a: 'No. Extraction happens entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -124,4 +115,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

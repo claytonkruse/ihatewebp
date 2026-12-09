@@ -5,7 +5,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import { buildInvoicePdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let fromName = $state('');
 	let fromAddress = $state('');
@@ -54,20 +53,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Is any invoice data stored?',
-			a: 'No. The PDF is built in your browser from the form fields.'
-		},
-		{
-			q: 'Can I add multiple line items?',
-			a: 'Yes. Add or remove rows before generating the PDF.'
-		},
-		{
-			q: 'What currency formats work?',
-			a: 'Enter a currency code; totals are formatted for the PDF.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -174,4 +159,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

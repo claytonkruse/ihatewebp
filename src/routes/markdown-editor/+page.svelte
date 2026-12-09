@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { renderMarkdown } from '$lib/text/markdown';
 
@@ -9,10 +8,6 @@
 	let source = $state('# Hello\n\nWrite **Markdown** on the left.\n\n- item one\n- item two\n');
 	let html = $derived(renderMarkdown(source));
 
-	const faqItems = [
-		{ q: 'Is there a live preview?', a: 'Yes. The rendered HTML updates as you edit.' },
-		{ q: 'Is Markdown uploaded?', a: 'No. Editing and preview stay in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -43,4 +38,3 @@
 	</div>
 </div>
 
-<ToolFaq items={faqItems} />

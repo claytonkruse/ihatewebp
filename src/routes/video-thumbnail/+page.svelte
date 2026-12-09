@@ -3,7 +3,6 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -77,14 +76,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'What image formats can I save?', a: 'PNG or JPEG, chosen before you download.' },
-		{
-			q: 'Does the video leave my device?',
-			a: 'No. The frame is captured locally in your browser.'
-		},
-		{ q: 'Can I pick any frame?', a: 'Yes. Seek to the time you want, then grab the thumbnail.' }
-	];
 </script>
 
 <svelte:head>
@@ -152,4 +143,3 @@
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Image" />
 {/if}
 
-<ToolFaq items={faqItems} />

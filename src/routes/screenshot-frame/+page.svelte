@@ -63,18 +63,7 @@
 			canvas.remove();
 		})();
 	});
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What can I customize?',
-			a: 'Padding, corner radius, drop shadow, and background color around the screenshot.'
-		},
-		{
-			q: 'Do framed screenshots leave my device?',
-			a: 'No. Framing runs in your browser with no uploads.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -84,8 +73,6 @@
 		content="Frame a screenshot with padding, radius, and shadow in your browser. Free and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Screenshot Framer</h1>
@@ -119,4 +106,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

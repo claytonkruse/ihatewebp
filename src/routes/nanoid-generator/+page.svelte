@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -15,13 +14,6 @@
 		values = generateNanoIds(count, size, alphabet.trim() || undefined);
 	}
 
-	const faqItems = [
-		{
-			q: 'Can I change the alphabet?',
-			a: 'Yes. Use the default URL-friendly set or supply your own.'
-		},
-		{ q: 'Does generation leave my browser?', a: 'No. IDs are created on-device with no uploads.' }
-	];
 </script>
 
 <svelte:head>
@@ -62,4 +54,3 @@
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
 
-<ToolFaq items={faqItems} />

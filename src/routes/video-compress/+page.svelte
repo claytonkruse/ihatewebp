@@ -9,7 +9,6 @@
 	import { PLATFORM_PRESETS, type PlatformPreset } from '$lib/video/platforms';
 	import { encodeVideo } from '$lib/video/encode';
 	import type { Preset } from './encode';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	const QUALITY: Preset[] = [
 		{ label: 'Small', height: 480, bitrate: 1_000_000 },
@@ -98,20 +97,6 @@
 		duration > 0 ? bitrateForTargetSize(megabytesToBytes(targetMB), duration) : 0
 	);
 
-	const faqItems = [
-		{
-			q: 'Does compression upload my video?',
-			a: 'No. Re-encoding happens on your device in real time.'
-		},
-		{
-			q: 'Can I hit a platform size limit?',
-			a: 'Yes. Pick a platform preset or enter a target size before compressing.'
-		},
-		{
-			q: 'Which output formats are used?',
-			a: 'MP4 when the browser can record it; otherwise WebM.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -244,4 +229,3 @@
 	{/if}
 {/if}
 
-<ToolFaq items={faqItems} />

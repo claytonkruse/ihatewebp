@@ -4,7 +4,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { compressPdf } from '$lib/pdf/ops';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -34,20 +33,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'How much smaller will it get?',
-			a: 'Gains vary. Text-heavy PDFs often shrink; already-optimized image PDFs may change little.'
-		},
-		{
-			q: 'Is compression private?',
-			a: 'Yes. The file is processed in your browser and never uploaded.'
-		},
-		{
-			q: 'Does quality change?',
-			a: 'This path re-saves structure with object streams; it is not a heavy image recompressor.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -82,4 +67,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

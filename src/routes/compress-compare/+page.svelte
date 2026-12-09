@@ -33,18 +33,7 @@
 			canvas.remove();
 		})();
 	});
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What qualities are compared?',
-			a: 'The same image is encoded as JPEG at several quality levels so you can compare size and look.'
-		},
-		{
-			q: 'Is comparison private?',
-			a: 'Yes. Encoding runs in your browser. Nothing is uploaded.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -54,8 +43,6 @@
 		content="Compare JPEG qualities and file sizes side by side in your browser. Free and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Compare Image Compression</h1>
@@ -85,4 +72,3 @@
 	</div>
 {/if}
 
-<ToolFaq items={faqItems} />

@@ -42,18 +42,7 @@
 			canvas.remove();
 		})();
 	});
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What can I adjust?',
-			a: 'Brightness, contrast, and saturation with live preview.'
-		},
-		{
-			q: 'Do adjustments upload my photo?',
-			a: 'No. Filters run on a canvas in your browser.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -63,8 +52,6 @@
 		content="Change brightness, contrast, and saturation in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Adjust Image</h1>
@@ -106,4 +93,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

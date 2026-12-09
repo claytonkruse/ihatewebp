@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
@@ -15,13 +14,6 @@
 
 	let result = $derived(redactText(input, { emails, phones, cards }));
 
-	const faqItems = [
-		{
-			q: 'What can be redacted?',
-			a: 'Toggle emails, phone numbers, and payment card numbers independently.'
-		},
-		{ q: 'Is pasted text uploaded?', a: 'No. Redaction runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -63,4 +55,3 @@
 	<CopyTextButton text={result.text} />
 </div>
 
-<ToolFaq items={faqItems} />

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -34,13 +33,6 @@
 		await copy(swatches.map((s) => s.hex).join('\n'));
 	}
 
-	const faqItems = [
-		{
-			q: 'What harmonies can I generate?',
-			a: 'Complementary, analogous, triadic, and related schemes from your base color.'
-		},
-		{ q: 'Does this tool upload colors?', a: 'No. Everything is computed locally in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -103,4 +95,3 @@
 	</div>
 </div>
 
-<ToolFaq items={faqItems} />

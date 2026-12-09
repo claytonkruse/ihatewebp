@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -36,16 +35,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Can I copy the CSS?',
-			a: 'Yes. Use Copy to put a background declaration on your clipboard.'
-		},
-		{
-			q: 'Does anything leave my device?',
-			a: 'No. The generator runs entirely in your browser with no uploads.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -112,4 +101,3 @@
 		></pre>
 </div>
 
-<ToolFaq items={faqItems} />

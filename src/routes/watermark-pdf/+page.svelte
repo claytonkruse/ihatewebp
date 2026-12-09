@@ -7,7 +7,6 @@
 	import { Slider } from '$lib/components/ui/slider';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { watermarkPdf } from '$lib/pdf/ops';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let text = $state('DRAFT');
@@ -32,11 +31,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'Can I choose the watermark text?', a: 'Yes. Enter the text to stamp before saving.' },
-		{ q: 'Is my PDF uploaded?', a: 'No. Watermarking stays on your device.' },
-		{ q: 'Does it cover every page?', a: 'Yes. The stamp is applied across all pages in the file.' }
-	];
 </script>
 
 <svelte:head>
@@ -78,4 +72,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

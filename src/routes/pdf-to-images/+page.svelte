@@ -6,7 +6,6 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBlob, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToImages } from '$lib/pdf/render';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let scale = $state('2');
@@ -51,14 +50,6 @@
 		}
 	}
 
-	const faqItems = [
-		{ q: 'What image format do I get?', a: 'PNG pages, zipped together for multi-page PDFs.' },
-		{ q: 'Is the PDF uploaded?', a: 'No. Rendering uses pdf.js in your browser.' },
-		{
-			q: 'Are scanned pages supported?',
-			a: 'Yes as images; this tool rasterizes pages rather than OCR.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -119,4 +110,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

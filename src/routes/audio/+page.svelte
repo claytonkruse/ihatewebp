@@ -13,7 +13,6 @@
 		sliceChannels,
 		waveformPeaks
 	} from '$lib/audioProcess';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -164,17 +163,6 @@
 		return `${m}:${s}`;
 	}
 
-	const faqItems = [
-		{
-			q: 'What format do I get?',
-			a: 'Export is WAV so edits stay uncompressed and easy to reuse.'
-		},
-		{ q: 'Does my audio get uploaded?', a: 'No. Decoding and processing stay on your device.' },
-		{
-			q: 'Can I fade the ends?',
-			a: 'Yes. Set fade-in and fade-out lengths in seconds before exporting.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -258,4 +246,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

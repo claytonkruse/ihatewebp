@@ -6,7 +6,6 @@
 	import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 	import { Provider as TooltipProvider } from '$lib/components/ui/tooltip/index.js';
 	import Footer from '$lib/components/Footer.svelte';
-	import RelatedTools from '$lib/components/RelatedTools.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import CommandPalette, { openCommandPalette } from '$lib/components/CommandPalette.svelte';
 	import AnalyticsBeacon from '$lib/components/AnalyticsBeacon.svelte';
@@ -165,9 +164,6 @@
 
 		<main class="flex-1 text-center" id="main">
 			{@render children()}
-			{#if tool}
-				<RelatedTools current={tool} />
-			{/if}
 		</main>
 
 		<Footer />

@@ -4,7 +4,6 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToText } from '$lib/pdf/render';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let text = $state('');
@@ -37,14 +36,6 @@
 		await navigator.clipboard.writeText(text);
 	}
 
-	const faqItems = [
-		{
-			q: 'Does this do OCR?',
-			a: 'No. It extracts existing text layers; scanned image-only PDFs may return little text.'
-		},
-		{ q: 'Is extraction private?', a: 'Yes. pdf.js runs locally in your browser.' },
-		{ q: 'Can I copy the result?', a: 'Yes. Extracted text is shown so you can copy or save it.' }
-	];
 </script>
 
 <svelte:head>
@@ -86,4 +77,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

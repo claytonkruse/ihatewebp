@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { countText } from '$lib/text/count';
 
 	const ta =
@@ -8,13 +7,6 @@
 	let input = $state('Type or paste text here.\n\nCount words, characters, lines, and sentences.');
 	let stats = $derived(countText(input));
 
-	const faqItems = [
-		{
-			q: 'What is counted?',
-			a: 'Words, characters, lines, and sentences update as the text changes.'
-		},
-		{ q: 'Does counting upload my draft?', a: 'No. Stats are computed locally in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -58,4 +50,3 @@
 	</ul>
 </div>
 
-<ToolFaq items={faqItems} />

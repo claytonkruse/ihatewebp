@@ -54,18 +54,7 @@
 		if (!files) return;
 		originalSrc = await ImageUtils.readDataURL(files[0]);
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What is letterboxing?',
-			a: 'Adding bars so an image fits a target aspect ratio without cropping the content.'
-		},
-		{
-			q: 'Is letterboxing private?',
-			a: 'Yes. Padding is done in your browser. Nothing is uploaded.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -162,4 +151,3 @@
 	<SaveButton dataURL={src} filename={'letterbox_' + files![0].name.split('.')[0] + '.png'} />
 {/if}
 
-<ToolFaq items={faqItems} />

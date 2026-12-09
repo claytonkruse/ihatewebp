@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -55,10 +54,6 @@
 		generate();
 	});
 
-	const faqItems = [
-		{ q: 'Can I download PNG and SVG?', a: 'Yes. Generate once, then save either format.' },
-		{ q: 'Is the QR content uploaded?', a: 'No. Encoding happens entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -111,4 +106,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

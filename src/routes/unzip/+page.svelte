@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -42,16 +41,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Can I save individual files?',
-			a: 'Yes. Browse the archive contents and save what you need.'
-		},
-		{
-			q: 'Is the ZIP uploaded?',
-			a: 'No. Extraction runs in your browser so the archive never leaves your device.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -91,4 +80,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

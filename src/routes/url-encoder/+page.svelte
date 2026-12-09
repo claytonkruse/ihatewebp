@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeUrl, encodeUrl } from '$lib/dev/codecs';
@@ -28,13 +27,6 @@
 		run();
 	});
 
-	const faqItems = [
-		{
-			q: 'Encode vs decode — which do I need?',
-			a: 'Encode before putting text in a URL; decode to read percent-encoded values.'
-		},
-		{ q: 'Does text leave my device?', a: 'No. Encoding runs entirely in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -69,4 +61,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

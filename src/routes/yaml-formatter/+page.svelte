@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatYaml, yamlToJson } from '$lib/dev/formatters';
@@ -28,13 +27,6 @@
 		run();
 	});
 
-	const faqItems = [
-		{
-			q: 'Can I convert YAML to JSON?',
-			a: 'Yes. Format YAML or emit an equivalent JSON document.'
-		},
-		{ q: 'Does YAML leave my device?', a: 'No. Parsing and conversion stay local.' }
-	];
 </script>
 
 <svelte:head>
@@ -69,4 +61,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

@@ -8,7 +8,6 @@
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { frameToPngBlob } from '$lib/gif/frames-to-png';
 	import { ImageUtils } from '$lib/imageUtils';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -68,20 +67,6 @@
 		}
 	}
 
-	const faqItems = [
-		{
-			q: 'Are frames uploaded to a server?',
-			a: 'No. Decoding and ZIP packaging happen on your device.'
-		},
-		{
-			q: 'What do I get back?',
-			a: 'One PNG per frame, packaged in a ZIP when there is more than one frame.'
-		},
-		{
-			q: 'Does timing matter?',
-			a: 'Frame images are exported as stills; animation delays are not re-encoded into the ZIP.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -133,4 +118,3 @@
 	</div>
 {/if}
 
-<ToolFaq items={faqItems} />

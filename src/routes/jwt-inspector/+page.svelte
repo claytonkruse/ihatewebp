@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { inspectJwt, type JwtInspection } from '$lib/security/jwt';
 
@@ -26,13 +25,6 @@
 		}
 	});
 
-	const faqItems = [
-		{
-			q: 'Does this verify signatures?',
-			a: 'No. It decodes and displays claims only — it does not validate signatures.'
-		},
-		{ q: 'Is my token uploaded?', a: 'No. Decoding happens locally in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -87,4 +79,3 @@
 	{/if}
 </div>
 
-<ToolFaq items={faqItems} />

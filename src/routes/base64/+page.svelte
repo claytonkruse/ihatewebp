@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeBase64, encodeBase64 } from '$lib/dev/codecs';
@@ -28,13 +27,6 @@
 		run();
 	});
 
-	const faqItems = [
-		{
-			q: 'Is UTF-8 supported?',
-			a: 'Yes. Non-ASCII text is handled safely when encoding and decoding.'
-		},
-		{ q: 'Is my text uploaded?', a: 'No. Conversion stays in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -69,4 +61,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

@@ -30,18 +30,7 @@
 			onclick: () => (shape = s)
 		};
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'What shapes can I make?',
-			a: 'Rounded corners with a radius slider, or a hard squircle or circle crop. Output is PNG with transparency.'
-		},
-		{
-			q: 'Do you upload my image?',
-			a: 'No. Rounding runs in your browser.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -51,8 +40,6 @@
 		content="Round image corners or crop to a squircle or circle in your browser. Free, private, no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Round Image Corners</h1>
@@ -96,4 +83,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />

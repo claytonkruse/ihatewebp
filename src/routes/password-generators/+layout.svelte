@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import * as Tabs from '$lib/components/ui/tabs/index.js';
@@ -31,20 +30,6 @@
 
 	const active = $derived(types.find((type) => type.href === page.url.pathname) ?? types[0]);
 
-	const faqItems = [
-		{
-			q: 'Which password type should I use?',
-			a: 'Passphrases are memorable word sequences; passcodes are random character strings; PINs are numeric-only.'
-		},
-		{
-			q: 'Are passwords uploaded?',
-			a: 'No. Generation uses Web Crypto in your browser and nothing is sent to a server.'
-		},
-		{
-			q: 'Is the randomness secure?',
-			a: 'Yes. Values come from crypto.getRandomValues rather than Math.random.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -75,4 +60,3 @@
 	</div>
 </div>
 
-<ToolFaq items={faqItems} />

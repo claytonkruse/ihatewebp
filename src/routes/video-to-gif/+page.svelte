@@ -5,7 +5,6 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
 	import { videoToGif } from '$lib/gif/from-video';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -57,20 +56,6 @@
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
 
-	const faqItems = [
-		{
-			q: 'Does my video get uploaded?',
-			a: 'No. Encoding runs entirely in your browser, so the file never leaves your device.'
-		},
-		{
-			q: 'Which video formats work?',
-			a: 'Any video your browser can play (MP4, WebM, MOV, and more).'
-		},
-		{
-			q: 'Can I control GIF quality?',
-			a: 'Yes. Set frames per second, max height, and color count before converting.'
-		}
-	];
 </script>
 
 <svelte:head>
@@ -135,4 +120,3 @@
 	{/if}
 {/if}
 
-<ToolFaq items={faqItems} />

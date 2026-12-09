@@ -7,18 +7,6 @@
 	import { encodeBmp } from '$lib/formats/bmp';
 	import { encodeTga } from '$lib/formats/tga';
 	import { encodeTiff } from '$lib/formats/tiff';
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
-
-	const faqItems = [
-		{
-			q: 'Why can’t my browser save BMP or TIFF normally?',
-			a: 'Canvas export usually covers PNG, JPEG, WebP, and sometimes AVIF. These less common formats use small encoders that still run locally.'
-		},
-		{
-			q: 'Are my files uploaded?',
-			a: 'No. Encoding happens in your browser. Nothing is sent to a server.'
-		}
-	];
 
 	let files: FileList | undefined = $state();
 	let src = $state('');
@@ -95,4 +83,3 @@
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
 
-<ToolFaq items={faqItems} />

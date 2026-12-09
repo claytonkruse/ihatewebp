@@ -1,5 +1,4 @@
 <script lang="ts">
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeHtmlEntities, encodeHtmlEntities } from '$lib/dev/codecs';
@@ -15,13 +14,6 @@
 		output = mode === 'encode' ? encodeHtmlEntities(input) : decodeHtmlEntities(input);
 	});
 
-	const faqItems = [
-		{
-			q: 'Which entities are handled?',
-			a: 'Common ones including ampersand, angle brackets, double quotes, and apostrophes.'
-		},
-		{ q: 'Is markup uploaded?', a: 'No. Escaping and unescaping happen in your browser.' }
-	];
 </script>
 
 <svelte:head>
@@ -53,4 +45,3 @@
 	<CopyTextButton text={output} disabled={!output} />
 </div>
 
-<ToolFaq items={faqItems} />

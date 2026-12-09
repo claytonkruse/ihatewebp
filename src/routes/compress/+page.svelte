@@ -82,18 +82,7 @@
 			onclick: () => (newFmt = fmt)
 		};
 	}
-	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
-	const faqItems = [
-		{
-			q: 'Will compressing shrink quality?',
-			a: 'You choose format and resolution (or a platform size preset). Fitting under a limit may reduce dimensions or JPEG/WebP quality.'
-		},
-		{
-			q: 'Do you upload images to compress them?',
-			a: 'No. Compression runs in your browser. Files never leave your device.'
-		},
-	];
 </script>
 
 <svelte:head>
@@ -103,8 +92,6 @@
 		content="Compress images in your browser for free. Shrink file size with live readout — no uploads."
 	/>
 </svelte:head>
-
-
 
 <hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Compress Image</h1>
@@ -194,4 +181,3 @@
 	/>
 {/if}
 
-<ToolFaq items={faqItems} />
