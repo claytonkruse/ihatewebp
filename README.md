@@ -104,6 +104,46 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **File Zipper**    | `/zip/`    | Bundle any files into one ZIP archive. Files stay in your browser.                                       |
 | **File Unzipper**  | `/unzip/`  | Open a ZIP archive, then save any file inside it or all of them.                                         |
 
+### QR codes
+
+| Tool               | Route             | What it does                                              |
+| ------------------ | ----------------- | --------------------------------------------------------- |
+| **QR Generator**   | `/qr-generator/`  | Encode text as a PNG or SVG QR code                       |
+| **QR Reader**      | `/qr-reader/`     | Decode a QR code from an image                            |
+
+### Security
+
+| Tool                   | Route              | What it does                                                         |
+| ---------------------- | ------------------ | -------------------------------------------------------------------- |
+| **Secret Key**         | `/secret-key/`     | Generate a 256-bit key in hex, Base64, and Base64URL                 |
+| **Text Redactor**      | `/text-redactor/`  | Hide emails, phones, and card numbers in pasted text                 |
+| **JWT Inspector**      | `/jwt-inspector/`  | Decode a JWT and show claims and expiry (no signature verification)  |
+
+### Developer
+
+| Tool                | Route                 | What it does                                              |
+| ------------------- | --------------------- | --------------------------------------------------------- |
+| **Regex Tester**    | `/regex-tester/`      | Test a regular expression against text                    |
+| **Diff Checker**    | `/diff-checker/`      | Compare two texts line by line                            |
+| **Hash Generator**  | `/hash-generator/`    | SHA-1 / SHA-256 / SHA-512 hashes and HMAC                 |
+| **UUID Generator**  | `/uuid-generator/`    | UUID v4 and v7                                            |
+| **Nano ID**         | `/nanoid-generator/`  | Compact Nano IDs                                          |
+| **Base64**          | `/base64/`            | Encode or decode Base64                                   |
+| **URL Encoder**     | `/url-encoder/`       | Percent-encode or decode URL text                         |
+| **HTML Entities**   | `/html-entities/`     | Escape or unescape HTML entities                          |
+| **JSON Formatter**  | `/json-formatter/`    | Pretty-print or minify JSON                               |
+| **YAML Formatter**  | `/yaml-formatter/`    | Format YAML or convert YAML to JSON                       |
+| **SQL Formatter**   | `/sql-formatter/`     | Pretty-print SQL                                          |
+
+### Text
+
+| Tool                         | Route                 | What it does                                           |
+| ---------------------------- | --------------------- | ------------------------------------------------------ |
+| **Markdown Editor**          | `/markdown-editor/`   | Edit Markdown with a live preview                      |
+| **Text Cleaner**             | `/text-cleaner/`      | Collapse spaces, drop empties/duplicates, sort lines   |
+| **Word Counter**             | `/word-counter/`      | Count words, characters, lines, and sentences          |
+| **Extract URLs & Emails**    | `/extract-contacts/`  | Pull unique URLs and emails from text                  |
+
 ### Quality-of-Life
 
 - **Drag & drop** or **paste from clipboard** (Ctrl/Cmd+V) into any file selector
@@ -354,35 +394,35 @@ These need a PDF library, such as pdf-lib or pdf.js.
 
 ### QR codes
 
-- [ ] QR code generator (PNG and SVG)
-- [ ] QR code reader
+- [x] QR code generator (PNG and SVG)
+- [x] QR code reader
 
 ### Security
 
-- [ ] Secret key generator: 256-bit keys in hex, Base64, and Base64URL
-- [ ] Text redactor: hide emails, phone numbers, and card numbers in pasted text
-- [ ] JWT inspector: decode a token and show its claims and expiry
+- [x] Secret key generator: 256-bit keys in hex, Base64, and Base64URL
+- [x] Text redactor: hide emails, phone numbers, and card numbers in pasted text
+- [x] JWT inspector: decode a token and show its claims and expiry
 
 ### Developer
 
-- [ ] Regex tester
-- [ ] Diff checker
-- [ ] Hash generator (SHA-1, SHA-256, SHA-512, and HMAC)
-- [ ] UUID generator (v4 and v7)
-- [ ] Nano ID generator
-- [ ] Base64 encoder and decoder
-- [ ] URL encoder and decoder
-- [ ] HTML entity encoder and decoder
-- [ ] JSON formatter
-- [ ] YAML formatter and YAML-to-JSON converter
-- [ ] SQL formatter
+- [x] Regex tester
+- [x] Diff checker
+- [x] Hash generator (SHA-1, SHA-256, SHA-512, and HMAC)
+- [x] UUID generator (v4 and v7)
+- [x] Nano ID generator
+- [x] Base64 encoder and decoder
+- [x] URL encoder and decoder
+- [x] HTML entity encoder and decoder
+- [x] JSON formatter
+- [x] YAML formatter and YAML-to-JSON converter
+- [x] SQL formatter
 
 ### Text
 
-- [ ] Markdown editor with live preview
-- [ ] Text cleaner: remove extra spaces and empty lines, remove duplicate lines, sort lines
-- [ ] Word and character counter
-- [ ] Extract URLs and email addresses from text
+- [x] Markdown editor with live preview
+- [x] Text cleaner: remove extra spaces and empty lines, remove duplicate lines, sort lines
+- [x] Word and character counter
+- [x] Extract URLs and email addresses from text
 
 ### Design
 

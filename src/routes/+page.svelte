@@ -127,6 +127,50 @@
 			</ul>
 		</nav>
 
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">QR codes</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/qr-generator/">QR Generator</Button></li>
+				<li><Button variant="outline" href="/qr-reader/">QR Reader</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Security</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/secret-key/">Secret Key</Button></li>
+				<li><Button variant="outline" href="/text-redactor/">Text Redactor</Button></li>
+				<li><Button variant="outline" href="/jwt-inspector/">JWT Inspector</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Developer</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/regex-tester/">Regex Tester</Button></li>
+				<li><Button variant="outline" href="/diff-checker/">Diff Checker</Button></li>
+				<li><Button variant="outline" href="/hash-generator/">Hash Generator</Button></li>
+				<li><Button variant="outline" href="/uuid-generator/">UUID Generator</Button></li>
+				<li><Button variant="outline" href="/nanoid-generator/">Nano ID</Button></li>
+				<li><Button variant="outline" href="/base64/">Base64</Button></li>
+				<li><Button variant="outline" href="/url-encoder/">URL Encoder</Button></li>
+				<li><Button variant="outline" href="/html-entities/">HTML Entities</Button></li>
+				<li><Button variant="outline" href="/json-formatter/">JSON Formatter</Button></li>
+				<li><Button variant="outline" href="/yaml-formatter/">YAML Formatter</Button></li>
+				<li><Button variant="outline" href="/sql-formatter/">SQL Formatter</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Text</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/markdown-editor/">Markdown Editor</Button></li>
+				<li><Button variant="outline" href="/text-cleaner/">Text Cleaner</Button></li>
+				<li><Button variant="outline" href="/word-counter/">Word Counter</Button></li>
+				<li><Button variant="outline" href="/extract-contacts/">Extract URLs & Emails</Button></li>
+			</ul>
+		</nav>
+
 		<!-- <br /><br />
 	<h3 class="mb-0 text-lg font-bold">External Tools (not associated with iHATEWebP)</h3>
 	<nav>
