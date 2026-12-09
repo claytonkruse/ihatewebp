@@ -108,6 +108,29 @@
 		</nav>
 
 		<nav class="mt-4">
+			<h2 class="text-lg font-bold">PDF</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/merge-pdfs/">Merge PDFs</Button></li>
+				<li><Button variant="outline" href="/split-pdf/">Split PDF</Button></li>
+				<li><Button variant="outline" href="/compress-pdf/">Compress PDF</Button></li>
+				<li><Button variant="outline" href="/sign-pdf/">Sign PDF</Button></li>
+				<li><Button variant="outline" href="/watermark-pdf/">Watermark PDF</Button></li>
+				<li><Button variant="outline" href="/password-pdf/">Password-Protect PDF</Button></li>
+				<li><Button variant="outline" href="/pdf-to-images/">PDF to Images</Button></li>
+				<li><Button variant="outline" href="/pdf-to-text/">PDF to Text</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
+			<h2 class="text-lg font-bold">Business</h2>
+			<ul class="flex flex-wrap justify-center gap-1">
+				<li><Button variant="outline" href="/invoice/">Invoice Generator</Button></li>
+				<li><Button variant="outline" href="/receipt/">Receipt Generator</Button></li>
+				<li><Button variant="outline" href="/expense-report/">Expense Report</Button></li>
+			</ul>
+		</nav>
+
+		<nav class="mt-4">
 			<h2 class="text-lg font-bold">General Utilities</h2>
 			<ul class="flex flex-wrap justify-center gap-1">
 				<li><Button variant="outline" href="/zip/">File Zipper</Button></li>
