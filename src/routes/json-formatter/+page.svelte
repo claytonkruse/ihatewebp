@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatJson, minifyJson } from '$lib/dev/formatters';
@@ -35,14 +36,16 @@
 </script>
 
 <svelte:head>
-	<title>JSON Formatter - iHATEWebP</title>
-	<meta name="description" content="Pretty-print or minify JSON in your browser." />
-	<meta name="keywords" content="json,formatter,pretty print,minify" />
+	<title>JSON Formatter and Minifier - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pretty-print or minify JSON and catch errors in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">JSON Formatter</h1>
-	<p>Pretty-print or minify JSON. Invalid input shows a clear error.</p>
+	<p>Pretty-print or minify JSON. Invalid input shows a clear error message.</p>
 </hgroup>
 
 <br />
@@ -58,3 +61,14 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/json-formatter/"
+	faqs={[
+		{
+			question: 'What if my JSON is invalid?',
+			answer: 'The tool shows a clear error so you can fix the syntax.'
+		},
+		{ question: 'Is JSON uploaded?', answer: 'No. Formatting runs entirely in your browser.' }
+	]}
+/>

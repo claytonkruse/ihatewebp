@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { formatSql } from '$lib/dev/formatters';
 
@@ -22,13 +23,15 @@
 
 <svelte:head>
 	<title>SQL Formatter - iHATEWebP</title>
-	<meta name="description" content="Pretty-print SQL queries in your browser." />
-	<meta name="keywords" content="sql,formatter,pretty print" />
+	<meta
+		name="description"
+		content="Pretty-print SQL queries in your browser so they are easier to read. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">SQL Formatter</h1>
-	<p>Pretty-print SQL so it is easier to read and share.</p>
+	<p>Pretty-print SQL so queries are easier to read, share, and review.</p>
 </hgroup>
 
 <br />
@@ -40,3 +43,14 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/sql-formatter/"
+	faqs={[
+		{
+			question: 'Does this run my SQL?',
+			answer: 'No. It only formats the text — nothing is executed against a database.'
+		},
+		{ question: 'Is my query uploaded?', answer: 'No. Formatting happens in your browser.' }
+	]}
+/>

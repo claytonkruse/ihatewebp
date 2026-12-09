@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { Switch } from '$lib/components/ui/switch';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
@@ -26,17 +27,16 @@
 </script>
 
 <svelte:head>
-	<title>Text Cleaner - iHATEWebP</title>
+	<title>Clean and Dedupe Text Lines - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Remove extra spaces and empty lines, drop duplicate lines, and sort text."
+		content="Trim spaces, remove empty or duplicate lines, and sort text in your browser. No upload."
 	/>
-	<meta name="keywords" content="text,cleaner,dedupe,sort,whitespace" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Text Cleaner</h1>
-	<p>Trim extra spaces, remove empty or duplicate lines, and optionally sort.</p>
+	<p>Trim extra spaces, remove empty or duplicate lines, and optionally sort the result.</p>
 </hgroup>
 
 <br />
@@ -64,3 +64,14 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/text-cleaner/"
+	faqs={[
+		{
+			question: 'Can I dedupe and sort?',
+			answer: 'Yes. Remove duplicates and sort lines after cleaning whitespace.'
+		},
+		{ question: 'Is text uploaded?', answer: 'No. Cleaning runs entirely in your browser.' }
+	]}
+/>

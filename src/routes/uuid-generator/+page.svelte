@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -16,9 +17,11 @@
 </script>
 
 <svelte:head>
-	<title>UUID Generator - iHATEWebP</title>
-	<meta name="description" content="Generate UUID v4 and v7 identifiers in your browser." />
-	<meta name="keywords" content="uuid,guid,v4,v7,generator" />
+	<title>UUID Generator v4 and v7 - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Generate UUID v4 (random) and v7 (time-ordered) identifiers in your browser. Free, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
@@ -52,3 +55,14 @@
 	</ul>
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/uuid-generator/"
+	faqs={[
+		{
+			question: 'What is the difference between v4 and v7?',
+			answer: 'v4 is random; v7 is time-ordered, which can sort better in databases.'
+		},
+		{ question: 'Are UUIDs logged?', answer: 'No. They are generated locally and never uploaded.' }
+	]}
+/>

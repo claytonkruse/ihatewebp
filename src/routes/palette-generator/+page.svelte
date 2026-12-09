@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -35,17 +36,16 @@
 </script>
 
 <svelte:head>
-	<title>Palette Generator - iHATEWebP</title>
+	<title>Generate a Color Palette - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Build a color scheme from one color: complementary, analogous, triadic, and more."
+		content="Build complementary, analogous, or triadic color schemes from a base HEX in your browser."
 	/>
-	<meta name="keywords" content="palette,color scheme,complementary,analogous,triadic" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Palette Generator</h1>
-	<p>Pick a base color and a harmony to build a palette.</p>
+	<p>Pick a base color and a harmony mode to build a ready-to-use palette.</p>
 </hgroup>
 
 <br />
@@ -53,7 +53,13 @@
 	<div>
 		<Label for="base">Base color</Label>
 		<div class="flex gap-2">
-			<Input id="base-color" type="color" value={rgbToHex(base)} oninput={(e) => (hex = e.currentTarget.value)} class="h-10 w-16 p-1" />
+			<Input
+				id="base-color"
+				type="color"
+				value={rgbToHex(base)}
+				oninput={(e) => (hex = e.currentTarget.value)}
+				class="h-10 w-16 p-1"
+			/>
 			<Input id="base" bind:value={hex} class="font-mono" />
 		</div>
 	</div>
@@ -87,3 +93,17 @@
 		<Button onclick={copyAll}>Copy all HEX</Button>
 	</div>
 </div>
+
+<ToolOnPageExtras
+	currentHref="/palette-generator/"
+	faqs={[
+		{
+			question: 'What harmonies can I generate?',
+			answer: 'Complementary, analogous, triadic, and related schemes from your base color.'
+		},
+		{
+			question: 'Does this tool upload colors?',
+			answer: 'No. Everything is computed locally in your browser.'
+		}
+	]}
+/>

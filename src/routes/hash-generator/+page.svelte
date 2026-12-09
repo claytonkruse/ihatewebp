@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import * as Select from '$lib/components/ui/select/index.js';
@@ -33,17 +34,16 @@
 </script>
 
 <svelte:head>
-	<title>Hash Generator - iHATEWebP</title>
+	<title>SHA Hash and HMAC Generator - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Generate SHA-1, SHA-256, SHA-512 hashes and HMACs in your browser."
+		content="Generate SHA-1, SHA-256, SHA-512 hashes and HMACs in your browser. Free, private, no upload."
 	/>
-	<meta name="keywords" content="hash,sha256,hmac,sha1,sha512" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Hash Generator</h1>
-	<p>Hash text with SHA-1, SHA-256 or SHA-512. Optional HMAC when you provide a secret.</p>
+	<p>Hash text with SHA-1, SHA-256, or SHA-512. Add a secret for HMAC when you need it.</p>
 </hgroup>
 
 <br />
@@ -82,3 +82,14 @@
 		</div>
 	{/if}
 </div>
+
+<ToolOnPageExtras
+	currentHref="/hash-generator/"
+	faqs={[
+		{
+			question: 'Which algorithms are supported?',
+			answer: 'SHA-1, SHA-256, SHA-512, plus HMAC variants when you provide a secret.'
+		},
+		{ question: 'Is input text uploaded?', answer: 'No. Hashing uses Web Crypto in your browser.' }
+	]}
+/>

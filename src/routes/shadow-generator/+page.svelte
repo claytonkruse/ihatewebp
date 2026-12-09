@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -43,18 +44,22 @@
 </script>
 
 <svelte:head>
-	<title>CSS Shadow Generator - iHATEWebP</title>
-	<meta name="description" content="Tune a CSS box-shadow and copy the code." />
-	<meta name="keywords" content="box-shadow,css,shadow generator" />
+	<title>CSS Box Shadow Generator - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Tune offset, blur, spread, and color to generate a CSS box-shadow. Free in your browser."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">CSS Shadow Generator</h1>
-	<p>Adjust offset, blur, spread and color, then copy the <code>box-shadow</code> rule.</p>
+	<p>Adjust offset, blur, spread, and color, then copy the box-shadow rule.</p>
 </hgroup>
 
 <br />
-<div class="mx-auto mb-6 flex h-48 w-full max-w-lg items-center justify-center rounded-lg border bg-muted/40">
+<div
+	class="mx-auto mb-6 flex h-48 w-full max-w-lg items-center justify-center rounded-lg border bg-muted/40"
+>
 	<div
 		class="h-24 w-40 rounded-lg bg-background"
 		style:box-shadow={css}
@@ -98,7 +103,20 @@
 	<div class="flex justify-center">
 		<Button onclick={copy}>Copy CSS</Button>
 	</div>
-	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code
-			>box-shadow: {css};</code
+	<pre class="overflow-x-auto rounded border bg-muted p-3 text-sm"><code>box-shadow: {css};</code
 		></pre>
 </div>
+
+<ToolOnPageExtras
+	currentHref="/shadow-generator/"
+	faqs={[
+		{
+			question: 'What CSS does this produce?',
+			answer: 'A standard box-shadow declaration you can paste into your stylesheet.'
+		},
+		{
+			question: 'Is this private?',
+			answer: 'Yes. No files or values are uploaded — it runs in your browser.'
+		}
+	]}
+/>

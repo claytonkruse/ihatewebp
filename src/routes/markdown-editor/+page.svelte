@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { renderMarkdown } from '$lib/text/markdown';
 
@@ -10,14 +11,16 @@
 </script>
 
 <svelte:head>
-	<title>Markdown Editor - iHATEWebP</title>
-	<meta name="description" content="Edit Markdown with a live HTML preview in your browser." />
-	<meta name="keywords" content="markdown,editor,preview,gfm" />
+	<title>Markdown Editor with Live Preview - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Write Markdown with a live HTML preview in your browser. Free, private, and no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Markdown Editor</h1>
-	<p>Write Markdown and see a live preview. Nothing leaves your browser.</p>
+	<p>Write Markdown and see a live HTML preview as you type.</p>
 </hgroup>
 
 <br />
@@ -33,3 +36,11 @@
 		</article>
 	</div>
 </div>
+
+<ToolOnPageExtras
+	currentHref="/markdown-editor/"
+	faqs={[
+		{ question: 'Is there a live preview?', answer: 'Yes. The rendered HTML updates as you edit.' },
+		{ question: 'Is Markdown uploaded?', answer: 'No. Editing and preview stay in your browser.' }
+	]}
+/>

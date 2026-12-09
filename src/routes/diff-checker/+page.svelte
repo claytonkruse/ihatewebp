@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Label } from '$lib/components/ui/label';
 	import { diffText, summarizeDiff } from '$lib/dev/diff';
 
@@ -12,14 +13,16 @@
 </script>
 
 <svelte:head>
-	<title>Diff Checker - iHATEWebP</title>
-	<meta name="description" content="Compare two texts and highlight added and removed lines." />
-	<meta name="keywords" content="diff,compare,text,checker" />
+	<title>Text Diff Checker - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Compare two texts line by line in your browser. Free, private, and nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Diff Checker</h1>
-	<p>Compare two blocks of text line by line.</p>
+	<p>Compare two blocks of text line by line to spot additions and removals.</p>
 </hgroup>
 
 <br />
@@ -38,5 +41,18 @@
 <p class="text-sm text-muted-foreground">+{summary.added} / −{summary.removed}</p>
 <pre class="mx-auto max-w-5xl overflow-x-auto rounded-lg border p-3 text-left font-mono text-sm">
 {#each lines as line, i (i)}
-<span class={line.added ? 'bg-green-500/20' : line.removed ? 'bg-red-500/20' : ''}>{line.added ? '+' : line.removed ? '-' : ' '}{line.value}</span>{/each}
+		<span class={line.added ? 'bg-green-500/20' : line.removed ? 'bg-red-500/20' : ''}
+			>{line.added ? '+' : line.removed ? '-' : ' '}{line.value}</span
+		>{/each}
 </pre>
+
+<ToolOnPageExtras
+	currentHref="/diff-checker/"
+	faqs={[
+		{
+			question: 'How is the diff shown?',
+			answer: 'Changes are highlighted line by line so you can scan differences quickly.'
+		},
+		{ question: 'Is compared text uploaded?', answer: 'No. Diffing runs entirely in your browser.' }
+	]}
+/>

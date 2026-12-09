@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -46,9 +47,8 @@
 	<title>Extract a ZIP Archive - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Open a ZIP archive and save the files inside, for free. Everything happens in your browser, so your files are never uploaded."
+		content="Open a ZIP and save the files inside, entirely in your browser. Free, private, no upload."
 	/>
-	<meta name="keywords" content="unzip,unzipper,extract zip,open zip,zip file" />
 </svelte:head>
 
 <hgroup>
@@ -78,3 +78,17 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolOnPageExtras
+	currentHref="/unzip/"
+	faqs={[
+		{
+			question: 'Can I save individual files?',
+			answer: 'Yes. Browse the archive contents and save what you need.'
+		},
+		{
+			question: 'Is the ZIP uploaded?',
+			answer: 'No. Extraction runs in your browser so the archive never leaves your device.'
+		}
+	]}
+/>

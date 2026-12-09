@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import * as zip from '@zip.js/zip.js';
 	import FileSelector from '$lib/components/FileSelector.svelte';
@@ -32,9 +33,8 @@
 	<title>Create a ZIP Archive - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Put files into a ZIP archive for free. Everything happens in your browser, so your files are never uploaded."
+		content="Put files into a ZIP archive in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="zip,zipper,archive,compress files,create zip" />
 </svelte:head>
 
 <hgroup>
@@ -53,3 +53,17 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolOnPageExtras
+	currentHref="/zip/"
+	faqs={[
+		{
+			question: 'Which files can I zip?',
+			answer: 'Any files your browser can read from disk — images, docs, and more.'
+		},
+		{
+			question: 'Are files uploaded to create the ZIP?',
+			answer: 'No. Archiving happens locally; files never leave your device.'
+		}
+	]}
+/>

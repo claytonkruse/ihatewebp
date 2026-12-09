@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import { Button } from '$lib/components/ui/button';
@@ -37,14 +38,16 @@
 </script>
 
 <svelte:head>
-	<title>Gradient Generator - iHATEWebP</title>
-	<meta name="description" content="Build a CSS linear or radial gradient and copy the code." />
-	<meta name="keywords" content="gradient,css,linear-gradient,radial-gradient" />
+	<title>CSS Gradient Generator - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Build linear or radial CSS gradients with color stops and copy the code. Runs in your browser."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Gradient Generator</h1>
-	<p>Build a CSS gradient from color stops. Copy the snippet when it looks right.</p>
+	<p>Build a CSS linear or radial gradient from color stops, then copy the snippet.</p>
 </hgroup>
 
 <br />
@@ -96,3 +99,17 @@
 			>background: {css};</code
 		></pre>
 </div>
+
+<ToolOnPageExtras
+	currentHref="/gradient-generator/"
+	faqs={[
+		{
+			question: 'Can I copy the CSS?',
+			answer: 'Yes. Use Copy to put a background declaration on your clipboard.'
+		},
+		{
+			question: 'Does anything leave my device?',
+			answer: 'No. The generator runs entirely in your browser with no uploads.'
+		}
+	]}
+/>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
 	import {
@@ -36,13 +37,12 @@
 	<title>Compound Interest Calculator - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Calculate compound interest with optional recurring contributions."
+		content="Project savings growth from principal, rate, and compounding in your browser. Free, private."
 	/>
-	<meta name="keywords" content="compound interest,calculator,savings,investment" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Compound Interest</h1>
+	<h1 class="text-3xl font-bold">Compound Interest Calculator</h1>
 	<p>Project growth from a principal, rate, and compounding schedule.</p>
 </hgroup>
 
@@ -100,3 +100,17 @@
 		<p class="text-destructive">Enter valid non-negative numbers.</p>
 	{/if}
 </div>
+
+<ToolOnPageExtras
+	currentHref="/compound-interest/"
+	faqs={[
+		{
+			question: 'What inputs do I need?',
+			answer: 'Principal, interest rate, compounding frequency, and time horizon.'
+		},
+		{
+			question: 'Are my numbers stored?',
+			answer: 'No. Calculations stay in your browser and are not uploaded.'
+		}
+	]}
+/>

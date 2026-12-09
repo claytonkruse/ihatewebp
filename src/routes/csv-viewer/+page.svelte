@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Label } from '$lib/components/ui/label';
@@ -63,17 +64,16 @@
 </script>
 
 <svelte:head>
-	<title>CSV Viewer - iHATEWebP</title>
+	<title>CSV Viewer and Chart Tool - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Open a CSV in your browser: sort columns, clean empty rows, and chart numeric data."
+		content="Open a CSV to sort, clean empty rows, and chart numbers in your browser. Free, no upload."
 	/>
-	<meta name="keywords" content="csv,viewer,sort,chart,spreadsheet" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">CSV Viewer</h1>
-	<p class:hidden={!!table}>Sort, clean, and chart a CSV file. Nothing is uploaded.</p>
+	<p class:hidden={!!table}>Sort columns, clean empty rows, and chart numeric data from a CSV.</p>
 </hgroup>
 
 <br />
@@ -173,3 +173,24 @@
 		<p class="mt-2 text-muted-foreground">No numeric values in the selected column.</p>
 	{/if}
 {/if}
+
+<ToolOnPageExtras
+	currentHref="/csv-viewer/"
+	relatedHrefs={[
+		'/json-viewer/',
+		'/json-formatter/',
+		'/yaml-formatter/',
+		'/text-cleaner/',
+		'/extract-contacts/'
+	]}
+	faqs={[
+		{
+			question: 'Can I chart columns?',
+			answer: 'Yes. Numeric columns can be charted after the file is parsed locally.'
+		},
+		{
+			question: 'Is my spreadsheet uploaded?',
+			answer: 'No. The CSV is read in your browser and never sent to a server.'
+		}
+	]}
+/>

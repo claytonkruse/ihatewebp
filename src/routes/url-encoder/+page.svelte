@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { decodeUrl, encodeUrl } from '$lib/dev/codecs';
@@ -29,14 +30,16 @@
 </script>
 
 <svelte:head>
-	<title>URL Encoder / Decoder - iHATEWebP</title>
-	<meta name="description" content="Encode or decode URL components in your browser." />
-	<meta name="keywords" content="url,encode,decode,percent encoding" />
+	<title>URL Encode and Decode - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Percent-encode or decode URL components in your browser. Free, private, and no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">URL Encoder / Decoder</h1>
-	<p>Percent-encode or decode text for use in URLs.</p>
+	<p>Percent-encode or decode text for safe use in URLs and query strings.</p>
 </hgroup>
 
 <br />
@@ -56,3 +59,17 @@
 	<textarea class={ta} readonly value={output}></textarea>
 	<CopyTextButton text={output} disabled={!output} />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/url-encoder/"
+	faqs={[
+		{
+			question: 'Encode vs decode — which do I need?',
+			answer: 'Encode before putting text in a URL; decode to read percent-encoded values.'
+		},
+		{
+			question: 'Does text leave my device?',
+			answer: 'No. Encoding runs entirely in your browser.'
+		}
+	]}
+/>

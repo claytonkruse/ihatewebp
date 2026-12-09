@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { Label } from '$lib/components/ui/label';
@@ -17,13 +18,15 @@
 
 <svelte:head>
 	<title>Nano ID Generator - iHATEWebP</title>
-	<meta name="description" content="Generate Nano IDs of any length in your browser." />
-	<meta name="keywords" content="nanoid,id,generator" />
+	<meta
+		name="description"
+		content="Generate short, URL-friendly Nano IDs of any length in your browser. Free and private."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Nano ID Generator</h1>
-	<p>Create compact URL-friendly IDs. Optionally override the alphabet.</p>
+	<p>Create compact URL-friendly IDs. Optionally override the alphabet and length.</p>
 </hgroup>
 
 <br />
@@ -49,3 +52,17 @@
 	</ul>
 	<CopyTextButton text={values.join('\n')} label="Copy all" />
 </div>
+
+<ToolOnPageExtras
+	currentHref="/nanoid-generator/"
+	faqs={[
+		{
+			question: 'Can I change the alphabet?',
+			answer: 'Yes. Use the default URL-friendly set or supply your own.'
+		},
+		{
+			question: 'Does generation leave my browser?',
+			answer: 'No. IDs are created on-device with no uploads.'
+		}
+	]}
+/>

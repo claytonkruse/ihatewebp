@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import CopyTextButton from '$lib/components/CopyTextButton.svelte';
 	import { extractContacts } from '$lib/text/extract';
 
@@ -12,14 +13,16 @@
 </script>
 
 <svelte:head>
-	<title>Extract URLs and Emails - iHATEWebP</title>
-	<meta name="description" content="Pull unique URLs and email addresses out of pasted text." />
-	<meta name="keywords" content="extract,email,url,parser" />
+	<title>Extract Emails and URLs from Text - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pull unique emails and URLs out of pasted text in your browser. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Extract URLs and Emails</h1>
-	<p>Find unique email addresses and URLs in pasted text.</p>
+	<p>Find unique email addresses and URLs in pasted text and copy what you need.</p>
 </hgroup>
 
 <br />
@@ -54,3 +57,17 @@
 		{/if}
 	</section>
 </div>
+
+<ToolOnPageExtras
+	currentHref="/extract-contacts/"
+	faqs={[
+		{
+			question: 'Are results unique?',
+			answer: 'Yes. Duplicates are removed so you get a clean list.'
+		},
+		{
+			question: 'Is pasted text uploaded?',
+			answer: 'No. Extraction runs entirely in your browser.'
+		}
+	]}
+/>

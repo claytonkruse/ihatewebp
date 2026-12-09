@@ -1,4 +1,5 @@
 <script lang="ts">
+	import ToolOnPageExtras from '$lib/components/ToolOnPageExtras.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { Input } from '$lib/components/ui/input';
 	import { rollDice } from './roll';
@@ -18,19 +19,16 @@
 </script>
 
 <svelte:head>
-	<title>Dice Roller - iHATEWebP</title>
+	<title>Dice Roller d4 to d100 - iHATEWebP</title>
 	<meta
 		name="description"
-		content="A free dice roller for tabletop games. Roll any number of d4, d6, d8, d10, d12, d20 or d100 dice in your browser."
+		content="Roll d4–d100 dice for tabletop games in your browser using secure randomness. Free, no upload."
 	/>
-	<meta name="keywords" content="dice,roller,d20,d6,dice roller,random,tabletop" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Dice Roller</h1>
-	<p>
-		Roll up to 20 dice at once. Results come from your browser's secure random number generator.
-	</p>
+	<p>Roll up to 20 dice at once, from d4 to d100, using your browser's secure random generator.</p>
 </hgroup>
 
 <br />
@@ -69,3 +67,17 @@
 		Total: <span class="font-bold">{total}</span>
 	</p>
 {/if}
+
+<ToolOnPageExtras
+	currentHref="/dice/"
+	faqs={[
+		{
+			question: 'Which dice are supported?',
+			answer: 'd4, d6, d8, d10, d12, d20, and d100, up to 20 dice per roll.'
+		},
+		{
+			question: 'Is randomness secure?',
+			answer: "Yes. Rolls use the browser's cryptographically strong random number generator."
+		}
+	]}
+/>

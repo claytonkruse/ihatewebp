@@ -848,3 +848,12 @@ export function searchTools(query: string): Tool[] {
 		.sort((a, b) => b.score - a.score)
 		.map((r) => r.tool);
 }
+
+/** Same-category neighbors for on-page “Related tools” blocks. */
+export function relatedTools(currentHref: string, limit = 6): Tool[] {
+	const current = TOOLS.find((tool) => tool.href === currentHref);
+	if (!current) return [];
+	return TOOLS.filter(
+		(tool) => tool.category === current.category && tool.href !== currentHref
+	).slice(0, limit);
+}
