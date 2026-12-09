@@ -66,6 +66,13 @@
 						<Button
 							variant="link"
 							class="h-auto px-0 py-0.5 text-muted-foreground"
+							href="/analytics/">Analytics</Button
+						>
+					</li>
+					<li>
+						<Button
+							variant="link"
+							class="h-auto px-0 py-0.5 text-muted-foreground"
 							href="/contributing/">Contributing</Button
 						>
 					</li>
