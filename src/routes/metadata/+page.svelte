@@ -1,5 +1,6 @@
 <script lang="ts">
 	import FileSelector from '$lib/components/FileSelector.svelte';
+	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
 	import { readMetadata, type MetadataReport } from '$lib/metadata';
 
@@ -92,4 +93,7 @@
 	{#if !report.fields.length}
 		<p class="mt-2">No embedded metadata was found in this file.</p>
 	{/if}
+
+	<br />
+	<Button variant="outline" href="/strip-metadata/">Remove This Metadata</Button>
 {/if}

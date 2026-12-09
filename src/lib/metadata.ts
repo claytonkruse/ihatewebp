@@ -209,3 +209,70 @@ export async function readMetadata(file: File): Promise<MetadataReport> {
 
 	return { format: format ?? 'Unknown', fields: [], hasLocation: false };
 }
+
+const PNG_METADATA_CHUNKS = new Set(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME']);
+
+function concatBytes(pieces: Uint8Array[]): Uint8Array<ArrayBuffer> {
+	const out = new Uint8Array(new ArrayBuffer(pieces.reduce((sum, piece) => sum + piece.length, 0)));
+	let offset = 0;
+	for (const piece of pieces) {
+		out.set(piece, offset);
+		offset += piece.length;
+	}
+	return out;
+}
+
+// Drops the APP1-APP15 and comment segments. The JFIF header (APP0) and the ICC color
+// profile (APP2) stay, because removing the profile would shift how colors display.
+function stripJpeg(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+	const pieces: Uint8Array[] = [bytes.subarray(0, 2)];
+	let pos = 2;
+
+	while (pos + 4 <= bytes.length && bytes[pos] === 0xff) {
+		const marker = bytes[pos + 1];
+		if (marker === 0xda) break; // start of scan: the rest is image data
+
+		if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+			pieces.push(bytes.subarray(pos, pos + 2));
+			pos += 2;
+			continue;
+		}
+
+		const length = (bytes[pos + 2] << 8) | bytes[pos + 3];
+		const segment = bytes.subarray(pos, pos + 2 + length);
+		const isIccProfile = marker === 0xe2 && readString(bytes, pos + 4, 11) === 'ICC_PROFILE';
+		const isMetadata = (marker >= 0xe1 && marker <= 0xef) || marker === 0xfe;
+
+		if (!isMetadata || isIccProfile) pieces.push(segment);
+		pos += 2 + length;
+	}
+
+	pieces.push(bytes.subarray(pos));
+	return concatBytes(pieces);
+}
+
+// Drops the text and time chunks. Pixel data and the other chunks are copied unchanged.
+function stripPng(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+	const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+	const pieces: Uint8Array[] = [bytes.subarray(0, 8)];
+	let pos = 8;
+
+	while (pos + 12 <= bytes.length) {
+		const end = pos + 12 + view.getUint32(pos);
+		const type = readString(bytes, pos + 4, 4);
+		if (!PNG_METADATA_CHUNKS.has(type)) pieces.push(bytes.subarray(pos, end));
+		pos = end;
+		if (type === 'IEND') break;
+	}
+
+	pieces.push(bytes.subarray(pos));
+	return concatBytes(pieces);
+}
+
+// Returns a copy of a JPEG or PNG with its metadata removed. Other formats are rejected.
+export function stripMetadata(bytes: Uint8Array): Uint8Array<ArrayBuffer> {
+	const format = detectFormat(bytes);
+	if (format === 'JPEG') return stripJpeg(bytes);
+	if (format === 'PNG') return stripPng(bytes);
+	throw new Error('Only JPEG and PNG files can be cleaned.');
+}

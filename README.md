@@ -83,6 +83,7 @@ All converters support **bulk conversion**: select many files at once and get a 
 | **Dice Roller**        | `/dice/`               | Roll up to 20 dice with d4, d6, d8, d10, d12, d20 or d100, with a total. Uses `crypto.getRandomValues`.                                                                                             |
 | **Website Icon Maker**  | `/favicon/`            | Turn one image into a favicon pack: `favicon.ico`, PNG icons for browsers, Apple and Android, and a web manifest |
 | **Metadata Viewer**     | `/metadata/`          | Show the camera, dates, software and any GPS location stored in a JPEG or PNG, read straight from the file bytes |
+| **Remove Metadata**     | `/strip-metadata/`    | Remove EXIF, GPS, dates and text from a JPEG or PNG. The pixels are copied unchanged, with no re-encoding          |
 
 ### General Utilities
 
@@ -277,7 +278,7 @@ pnpm preview   # sanity-check the build locally
 - [x] Website icon maker
 - [x] Video compressor
 - [x] Image metadata viewer
-- [ ] Image metadata remover
+- [x] Image metadata remover
 - [x] Dice roller
 
 ---

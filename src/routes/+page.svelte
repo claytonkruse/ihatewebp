@@ -102,6 +102,7 @@
 				<li><Button variant="outline" href="/password-generators/">Password Generator</Button></li>
 				<li><Button variant="outline" href="/dice/">Dice Roller</Button></li>
 				<li><Button variant="outline" href="/metadata/">Metadata Viewer</Button></li>
+				<li><Button variant="outline" href="/strip-metadata/">Remove Metadata</Button></li>
 				<li><Button variant="outline" href="/favicon/">Icon Maker</Button></li>
 			</ul>
 		</nav>
