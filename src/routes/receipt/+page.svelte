@@ -5,6 +5,7 @@
 	import { Label } from '$lib/components/ui/label';
 	import { buildReceiptPdf, formatMoney, sumLines, type LineItem } from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let businessName = $state('');
 	let businessAddress = $state('');
@@ -50,20 +51,29 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'Do receipts upload anywhere?', a: 'No. Generation stays on your device.' },
+		{ q: 'What can I include?', a: 'Business info, items, totals, and notes for the PDF.' },
+		{
+			q: 'Is this for tax filing?',
+			a: 'It produces a simple receipt PDF; check local rules for official records.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Receipt Generator - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Create a simple receipt PDF in your browser. Free, no upload."
+		content="Create a simple receipt PDF in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="receipt generator,receipt pdf,create receipt" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Receipt Generator</h1>
-	<p>Fill in the sale details and download a PDF receipt.</p>
+	<p>Enter business and sale details, then download a clean PDF receipt.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <div class="mx-auto mt-6 max-w-2xl space-y-4 text-left">
@@ -151,3 +161,5 @@
 		<p class="text-center text-destructive">{error}</p>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

@@ -6,6 +6,7 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBlob, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToImages } from '$lib/pdf/render';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let scale = $state('2');
@@ -49,20 +50,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{ q: 'What image format do I get?', a: 'PNG pages, zipped together for multi-page PDFs.' },
+		{ q: 'Is the PDF uploaded?', a: 'No. Rendering uses pdf.js in your browser.' },
+		{
+			q: 'Are scanned pages supported?',
+			a: 'Yes as images; this tool rasterizes pages rather than OCR.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>PDF to Images - iHATEWebP</title>
+	<title>Convert PDF to Images - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Turn every PDF page into a PNG image in your browser. Free, no upload."
+		content="Render every PDF page as a PNG in your browser. Multi-page files download as a ZIP. Free, no upload."
 	/>
-	<meta name="keywords" content="pdf to png,pdf to images,convert pdf pages" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">PDF to Images</h1>
-	<p class:hidden={files?.length}>Select a PDF to render each page as a PNG.</p>
+	<h1 class="text-3xl font-bold">Convert PDF to Images</h1>
+	<p class:hidden={files?.length}>
+		Turn each PDF page into a PNG — ZIP-packed when there is more than one page.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -106,3 +118,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

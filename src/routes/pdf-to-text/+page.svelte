@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { pdfToText } from '$lib/pdf/render';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let text = $state('');
@@ -35,17 +36,31 @@
 		if (!text) return;
 		await navigator.clipboard.writeText(text);
 	}
+
+	const faqItems = [
+		{
+			q: 'Does this do OCR?',
+			a: 'No. It extracts existing text layers; scanned image-only PDFs may return little text.'
+		},
+		{ q: 'Is extraction private?', a: 'Yes. pdf.js runs locally in your browser.' },
+		{ q: 'Can I copy the result?', a: 'Yes. Extracted text is shown so you can copy or save it.' }
+	];
 </script>
 
 <svelte:head>
-	<title>PDF to Text - iHATEWebP</title>
-	<meta name="description" content="Extract text from a PDF in your browser. Free, no upload." />
-	<meta name="keywords" content="pdf to text,extract pdf text,pdf text extractor" />
+	<title>Extract Text from a PDF - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Pull selectable text out of a PDF in your browser. Free, private, and nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">PDF to Text</h1>
-	<p class:hidden={files?.length}>Select a PDF to extract its text content.</p>
+	<h1 class="text-3xl font-bold">Extract Text from a PDF</h1>
+	<p class:hidden={files?.length}>
+		Copy the text content from a PDF without sending the file to a server.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -70,3 +85,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

@@ -6,6 +6,7 @@
 	import { Label } from '$lib/components/ui/label';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { getPageCount, signPdf } from '$lib/pdf/ops';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -42,20 +43,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Is this a legal e-signature service?',
+			a: 'It stamps typed text onto the PDF locally. It is not a certificate-based signing platform.'
+		},
+		{ q: 'Does the PDF leave my device?', a: 'No. Signing runs entirely in your browser.' },
+		{ q: 'Can I pick the page?', a: 'Yes. Choose which page receives the signature stamp.' }
+	];
 </script>
 
 <svelte:head>
 	<title>Sign a PDF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Add a typed signature to a PDF page in your browser. Free, no upload."
+		content="Add a typed signature stamp to a PDF page in your browser. Free, private, and no upload."
 	/>
-	<meta name="keywords" content="sign pdf,pdf signature,e-sign pdf" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Sign a PDF</h1>
-	<p class:hidden={files?.length}>Select a PDF and type a signature to stamp on a page.</p>
+	<p class:hidden={files?.length}>
+		Type a signature and place it on a chosen page before downloading the signed PDF.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -80,3 +92,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

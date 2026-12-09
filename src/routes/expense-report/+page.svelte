@@ -10,6 +10,7 @@
 		type ExpenseRow
 	} from '$lib/pdf/business';
 	import { downloadBytes } from '$lib/pdf/download';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let title = $state('Expense Report');
 	let employeeName = $state('');
@@ -58,20 +59,35 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Is my expense data saved online?',
+			a: 'No. The report PDF is generated locally in your browser.'
+		},
+		{
+			q: 'Can I add many rows?',
+			a: 'Yes. Add expense lines and the total updates before you download.'
+		},
+		{
+			q: 'Who is this for?',
+			a: 'Quick personal or small-business reimbursement PDFs without a spreadsheet.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Expense Report - iHATEWebP</title>
+	<title>Expense Report PDF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Build an expense report PDF in your browser. Free, no upload."
+		content="Build an expense report PDF in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="expense report,expense pdf,reimbursement report" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Expense Report</h1>
-	<p>List expenses and download a PDF report.</p>
+	<h1 class="text-3xl font-bold">Expense Report PDF</h1>
+	<p>List expenses, totals, and notes, then download a PDF report for reimbursement.</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <div class="mx-auto mt-6 max-w-3xl space-y-4 text-left">
@@ -158,3 +174,5 @@
 		<p class="text-center text-destructive">{error}</p>
 	{/if}
 </div>
+
+<ToolFaq items={faqItems} />

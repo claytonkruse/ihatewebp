@@ -6,6 +6,7 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -64,19 +65,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Is trimming lossless?',
+			a: 'This tool re-encodes the selected range in your browser rather than cutting without re-encode.'
+		},
+		{ q: 'Can I set exact times?', a: 'Yes. Choose start and end times after the video loads.' },
+		{ q: 'Do you keep a copy?', a: 'No. Your video never leaves this tab.' }
+	];
 </script>
 
 <svelte:head>
-	<title>Video Trimmer - iHATEWebP</title>
-	<meta name="description" content="Keep only part of a video. Free, private, and no uploads." />
-	<meta name="keywords" content="video trimmer,trim video,cut video,clip video" />
+	<title>Trim a Video - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Cut the start and end of a video in your browser. Free, private, and nothing is uploaded."
+	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video Trimmer</h1>
+	<h1 class="text-3xl font-bold">Trim a Video</h1>
 	<p class:hidden={files?.length}>
-		Keep only a slice of a video. Re-encoding happens on your device.
+		Keep only the slice you want. Re-encoding stays on your device.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -123,3 +136,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
+
+<ToolFaq items={faqItems} />

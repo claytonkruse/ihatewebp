@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { compressPdf } from '$lib/pdf/ops';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -32,22 +33,37 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'How much smaller will it get?',
+			a: 'Gains vary. Text-heavy PDFs often shrink; already-optimized image PDFs may change little.'
+		},
+		{
+			q: 'Is compression private?',
+			a: 'Yes. The file is processed in your browser and never uploaded.'
+		},
+		{
+			q: 'Does quality change?',
+			a: 'This path re-saves structure with object streams; it is not a heavy image recompressor.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Compress a PDF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Shrink a PDF in your browser by re-saving it with object streams. Free, no upload."
+		content="Shrink a PDF in your browser by re-saving with object streams. Free, private, no upload."
 	/>
-	<meta name="keywords" content="compress pdf,shrink pdf,reduce pdf size" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Compress a PDF</h1>
 	<p class:hidden={files?.length}>
-		Select a PDF to re-save it more compactly. Gains vary, especially for image-heavy files.
+		Re-save a PDF more compactly. Size gains vary, especially for image-heavy files.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -65,3 +81,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

@@ -4,6 +4,7 @@
 	import { Button } from '$lib/components/ui/button';
 	import { downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { mergePdfs } from '$lib/pdf/ops';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let working = $state(false);
@@ -27,20 +28,34 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'How many PDFs can I merge?',
+			a: 'Pick two or more files; they are joined in the order you select them.'
+		},
+		{ q: 'Do you upload my documents?', a: 'No. Merging runs with pdf-lib in your browser.' },
+		{
+			q: 'Are bookmarks preserved?',
+			a: 'Page content is combined; advanced PDF features may not carry over.'
+		}
+	];
 </script>
 
 <svelte:head>
 	<title>Merge PDFs - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Combine multiple PDF files into one, for free. Everything happens in your browser."
+		content="Combine multiple PDFs into one file in your browser. Free, private, and nothing is uploaded."
 	/>
-	<meta name="keywords" content="merge pdf,combine pdf,join pdf,pdf merger" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Merge PDFs</h1>
-	<p class:hidden={files?.length}>Select two or more PDFs to combine them into one file.</p>
+	<p class:hidden={files?.length}>
+		Select two or more PDFs and download a single combined document.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -60,3 +75,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

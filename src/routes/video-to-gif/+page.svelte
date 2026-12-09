@@ -5,6 +5,7 @@
 	import { Input } from '$lib/components/ui/input';
 	import { Progress } from '$lib/components/ui/progress';
 	import { videoToGif } from '$lib/gif/from-video';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -55,22 +56,37 @@
 		if (bytes < 1024 * 1024) return Math.ceil(bytes / 1024) + ' KB';
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
+
+	const faqItems = [
+		{
+			q: 'Does my video get uploaded?',
+			a: 'No. Encoding runs entirely in your browser, so the file never leaves your device.'
+		},
+		{
+			q: 'Which video formats work?',
+			a: 'Any video your browser can play (MP4, WebM, MOV, and more).'
+		},
+		{
+			q: 'Can I control GIF quality?',
+			a: 'Yes. Set frames per second, max height, and color count before converting.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Video to GIF - iHATEWebP</title>
+	<title>Convert Video to GIF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Turn a video into a GIF in your browser. Free, private, and no uploads."
+		content="Turn a video into an animated GIF in your browser. Adjust FPS, size, and colors — free, private, no upload."
 	/>
-	<meta name="keywords" content="video to gif,convert video gif,make gif from video" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video to GIF</h1>
+	<h1 class="text-3xl font-bold">Convert Video to GIF</h1>
 	<p class:hidden={files?.length}>
-		Sample frames from a video and save them as an animated GIF. Nothing is uploaded.
+		Sample frames from a video and save them as an animated GIF you can share anywhere.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -118,3 +134,5 @@
 		<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 	{/if}
 {/if}
+
+<ToolFaq items={faqItems} />

@@ -8,6 +8,7 @@
 	import { downloadBlob, downloadBytes, fileToBytes, stem } from '$lib/pdf/download';
 	import { extractPages, getPageCount, splitIntoFiles } from '$lib/pdf/ops';
 	import { chunkPages, parsePageRanges } from '$lib/pdf/ranges';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let pageCount = $state(0);
@@ -59,20 +60,31 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'Can I extract a page range?',
+			a: 'Yes. Choose which pages to keep or how to split the document.'
+		},
+		{ q: 'Is the PDF uploaded?', a: 'No. Splitting happens locally in your browser.' },
+		{ q: 'What do I download?', a: 'One or more PDF files based on the split options you choose.' }
+	];
 </script>
 
 <svelte:head>
 	<title>Split a PDF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Extract pages from a PDF or split it into multiple files, for free, in your browser."
+		content="Extract PDF pages or split a document into multiple files in your browser. Free, no upload."
 	/>
-	<meta name="keywords" content="split pdf,extract pdf pages,pdf splitter" />
 </svelte:head>
 
 <hgroup>
 	<h1 class="text-3xl font-bold">Split a PDF</h1>
-	<p class:hidden={files?.length}>Select a PDF to extract pages or split it into smaller files.</p>
+	<p class:hidden={files?.length}>
+		Pull out page ranges or break a PDF into smaller files without sending it online.
+	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -110,3 +122,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

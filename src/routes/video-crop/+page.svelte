@@ -7,6 +7,7 @@
 	import { formatMegabytes } from '$lib/video/bitrate';
 	import { encodeVideo } from '$lib/video/encode';
 	import { clampCrop } from '$lib/video/size';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	let files: FileList | undefined = $state();
 	let sourceURL = $state('');
@@ -67,19 +68,34 @@
 			working = false;
 		}
 	}
+
+	const faqItems = [
+		{
+			q: 'How do crop coordinates work?',
+			a: 'Values are normalized from 0–1 relative to the video width and height.'
+		},
+		{ q: 'Is the file uploaded?', a: 'No. Cropping and re-encoding run entirely in your browser.' },
+		{
+			q: 'Will audio stay?',
+			a: 'The re-encoded result keeps the soundtrack when the browser pipeline supports it.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Video Cropper - iHATEWebP</title>
-	<meta name="description" content="Crop the frame of a video in your browser. Free and private." />
-	<meta name="keywords" content="video crop,crop video,trim video edges" />
+	<title>Crop a Video - iHATEWebP</title>
+	<meta
+		name="description"
+		content="Crop the video frame in your browser with normalized coordinates. Free, private, no upload."
+	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Video Cropper</h1>
+	<h1 class="text-3xl font-bold">Crop a Video</h1>
 	<p class:hidden={files?.length}>
-		Crop the video frame using normalized coordinates (0–1). Re-encoding stays on your device.
+		Reframe a clip by cropping with coordinates from 0 to 1. Encoding stays local.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -137,3 +153,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="Video" />
 {/if}
+
+<ToolFaq items={faqItems} />

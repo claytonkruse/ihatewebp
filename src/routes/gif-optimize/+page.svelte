@@ -6,6 +6,7 @@
 	import { decodeGifFile } from '$lib/gif/decode';
 	import { encodeGif } from '$lib/gif/encode';
 	import { optimizeHints } from '$lib/gif/optimize';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	type Level = 'light' | 'medium' | 'heavy';
 
@@ -59,22 +60,34 @@
 		if (bytes < 1024 * 1024) return Math.ceil(bytes / 1024) + ' KB';
 		return (bytes / 1024 / 1024).toFixed(1) + ' MB';
 	}
+
+	const faqItems = [
+		{
+			q: 'How does optimization work?',
+			a: 'It lowers color count, scale, and frame rate, then re-encodes the GIF locally.'
+		},
+		{
+			q: 'Will quality drop?',
+			a: 'Heavier presets shrink more and look softer. Start with medium and compare.'
+		},
+		{ q: 'Do you store my GIF?', a: 'No. Processing stays in your browser with nothing uploaded.' }
+	];
 </script>
 
 <svelte:head>
-	<title>GIF Optimizer - iHATEWebP</title>
+	<title>Optimize a GIF - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Shrink a GIF by reducing colors, resolution, and frame count. Free and private."
+		content="Shrink a GIF by lowering colors, resolution, and frame rate in your browser. Free and private."
 	/>
-	<meta name="keywords" content="gif optimizer,compress gif,shrink gif,reduce gif size" />
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">GIF Optimizer</h1>
+	<h1 class="text-3xl font-bold">Optimize a GIF</h1>
 	<p class:hidden={files?.length}>
-		Reduce a GIF's file size by lowering colors, scale, and frame rate. Nothing is uploaded.
+		Reduce GIF file size with light, medium, or heavy optimization presets.
 	</p>
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <br />
@@ -120,3 +133,5 @@
 	<br />
 	<SaveButton dataURL={result!.url} filename={result!.name} thing="GIF" />
 {/if}
+
+<ToolFaq items={faqItems} />
