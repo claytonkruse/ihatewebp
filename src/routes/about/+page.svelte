@@ -145,12 +145,5 @@
 			</p>
 		</div>
 
-		<div class="mt-10 space-y-4 text-muted-foreground">
-			<h3 class="text-lg font-semibold text-foreground">Language</h3>
-			<p>
-				The site is English-only for now (<code class="text-foreground">lang=&quot;en&quot;</code>). There
-				are no translated mirrors and no <code class="text-foreground">hreflang</code> alternates.
-			</p>
-		</div>
 	</section>
 </div>
