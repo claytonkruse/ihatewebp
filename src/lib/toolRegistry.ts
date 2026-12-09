@@ -789,6 +789,7 @@ export const TOOLS: Tool[] = [
 	}
 ];
 
+
 /** A stable slug for view-transition names. */
 export function toolSlug(tool: Tool): string {
 	return tool.href.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'home';

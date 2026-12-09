@@ -29,21 +29,34 @@
 		await navigator.clipboard.writeText(hex);
 		copied = hex;
 	}
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'How are colors chosen?',
+			a: 'Dominant colors are sampled from the image so you can copy hex values for design work.'
+		},
+		{
+			q: 'Is palette extraction private?',
+			a: 'Yes. Analysis stays in your browser. Nothing is uploaded.'
+		},
+	];
 </script>
 
 <svelte:head>
-	<title>Color Palette Extractor - iHATEWebP</title>
+	<title>Extract Color Palette - iHATEWebP</title>
 	<meta
 		name="description"
-		content="List the main colors in an image. Free, private, and in your browser."
+		content="Extract the main colors from an image in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Color Palette Extractor</h1>
-	<p class:hidden={files?.length}>Pull the main colors out of an image.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Extract Color Palette</h1>
+	<p>List the main colors in an image and copy their hex values — no upload needed.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if src}
@@ -78,3 +91,5 @@
 		Copy all hex values
 	</Button>
 {/if}
+
+<ToolFaq items={faqItems} />

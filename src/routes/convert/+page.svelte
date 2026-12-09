@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { formats } from './formats';
 	import { Button } from '$lib/components/ui/button';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
 
 	type SC = {
 		name: string;
@@ -25,19 +26,34 @@
 		}
 	}
 	scs = scs.sort((a, b) => a.name.localeCompare(b.name)); // sort alphabetically
+
+	const faqItems = [
+		{
+			q: 'Do my images get uploaded when I convert?',
+			a: 'No. Conversion runs entirely in your browser. Files never touch a server.'
+		},
+		{
+			q: 'Which formats can I convert between?',
+			a: 'PNG, JPEG, WebP, and AVIF (when your browser can encode AVIF). Pick a destination format below.'
+		}
+	];
 </script>
 
 <svelte:head>
-	<title>Image Converters - iHATEWebP</title>
+	<title>Convert Images - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Free in-browser image converters for PNG, JPEG, WebP, and AVIF. No uploads, accounts, or limits."
+		content="Convert images to PNG, JPEG, WebP, or AVIF in your browser. Free bulk conversion with no uploads or accounts."
 	/>
 </svelte:head>
 
 <hgroup class="mb-2">
-	<h1 class="text-3xl">Image Converters</h1>
-	<h2 class="text-muted-foreground">Free and Unlimited Image Converters</h2>
+	<h1 class="text-3xl font-bold">Convert Images</h1>
+	<p class="text-muted-foreground">
+		Pick a destination format and convert common image types without uploading anything.
+	</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
 </hgroup>
 
 <nav>
@@ -54,14 +70,18 @@
 
 <br />
 <section>
-	<h3 class="mb-1 text-xl font-bold">Specific Converters</h3>
+	<h2 class="mb-1 text-xl font-bold">Specific Converters</h2>
 	<nav>
 		<ul>
 			{#each scs as converter}
-				<Button variant="link" class="block	h-auto py-1" href={converter.link}
-					>{converter.name}</Button
-				>
+				<li>
+					<Button variant="link" class="block h-auto py-1" href={converter.link}
+						>{converter.name}</Button
+					>
+				</li>
 			{/each}
 		</ul>
 	</nav>
 </section>
+
+<ToolFaq items={faqItems} />

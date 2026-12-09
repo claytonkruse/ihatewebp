@@ -63,23 +63,36 @@
 			canvas.remove();
 		})();
 	});
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'What can I customize?',
+			a: 'Padding, corner radius, drop shadow, and background color around the screenshot.'
+		},
+		{
+			q: 'Do framed screenshots leave my device?',
+			a: 'No. Framing runs in your browser with no uploads.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Screenshot Framer - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Place a screenshot on a background with padding, rounded corners, and a shadow."
+		content="Frame a screenshot with padding, radius, and shadow in your browser. Free and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Screenshot Framer</h1>
-	<p class:hidden={files?.length}>
-		Pad a screenshot, round its corners, and drop a soft shadow on a background.
-	</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Screenshot Framer</h1>
+	<p>Place a screenshot on a background with padding, rounded corners, and a shadow.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if out}
@@ -105,3 +118,5 @@
 		filename={'framed_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'}
 	/>
 {/if}
+
+<ToolFaq items={faqItems} />

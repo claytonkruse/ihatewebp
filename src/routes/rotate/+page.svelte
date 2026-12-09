@@ -26,6 +26,19 @@
 	}
 
 	import RotateIcon from '~icons/tabler/rotate-clockwise-2';
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'Can I rotate by arbitrary angles?',
+			a: 'This tool rotates in 90° steps (90, 180, or 270). Processing stays in your browser.'
+		},
+		{
+			q: 'Do you upload my image to rotate it?',
+			a: 'No. Rotation is done client-side. Files never leave your browser.'
+		}
+	];
+
 </script>
 
 <svelte:head>
@@ -36,7 +49,10 @@
 	/>
 </svelte:head>
 
-<h1 class="text-xl font-bold">Rotate Image</h1>
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Rotate Image</h1>
+	<p>Turn a photo in 90° steps without uploading it.</p>
+</hgroup>
 
 {#if src}
 	<br />
@@ -60,3 +76,5 @@
 	<br />
 	<SaveButton dataURL={src} filename={'rotated_' + files![0].name.split('.')[0] + '.png'} />
 {/if}
+
+<ToolFaq items={faqItems} />

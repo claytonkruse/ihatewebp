@@ -59,21 +59,34 @@
 		out = canvas.toDataURL('image/png');
 		canvas.remove();
 	}
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'What can I draw?',
+			a: 'Text labels, arrows, and boxes with a color picker — useful for quick markups.'
+		},
+		{
+			q: 'Is annotation private?',
+			a: 'Yes. Drawing stays in your browser. Nothing is uploaded.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Annotate Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Draw text, arrows, and boxes on an image in your browser."
+		content="Draw text, arrows, and boxes on an image in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Annotate Image</h1>
-	<p class:hidden={files?.length}>Add text, arrows, and boxes.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Annotate Image</h1>
+	<p>Mark up a screenshot with text, arrows, and boxes — all on your device.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if out}
@@ -120,3 +133,5 @@
 		filename={'annotate_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'}
 	/>
 {/if}
+
+<ToolFaq items={faqItems} />

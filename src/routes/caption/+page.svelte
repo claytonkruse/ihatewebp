@@ -28,24 +28,34 @@
 			onclick: () => (style = s)
 		};
 	}
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'What caption styles are available?',
+			a: 'A Polaroid-style frame under the photo, or a caption bar along the bottom edge.'
+		},
+		{
+			q: 'Is captioning private?',
+			a: 'Yes. Text is drawn in your browser. Nothing is uploaded.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Add Caption to Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Add a caption to an image in a Polaroid-style frame or as a bar over the photo. Free and private, everything runs in your browser."
+		content="Add a Polaroid or bar caption to an image in your browser. Free, private, and no uploads."
 	/>
-	<meta name="keywords" content="caption,polaroid,image caption,add text to image,photo caption" />
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Add Caption</h1>
-	<p class:hidden={files?.length}>
-		Write a caption under your photo in a Polaroid-style frame, or over its bottom edge.
-	</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Add Caption to Image</h1>
+	<p>Write a caption under your photo in a Polaroid-style frame, or over its bottom edge.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files {onchange}>
 	{#if files?.length}
@@ -75,3 +85,5 @@
 		thing="PNG"
 	/>
 {/if}
+
+<ToolFaq items={faqItems} />

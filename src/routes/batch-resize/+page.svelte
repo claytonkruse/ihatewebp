@@ -42,21 +42,36 @@
 			working = false;
 		}
 	}
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'How do I get the results?',
+			a: 'Every resized image is packed into one ZIP download when you finish.'
+		},
+		{
+			q: 'Do batch jobs upload my photos?',
+			a: 'No. Each image is resized in your browser before the ZIP is built.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Batch Resize Images - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Resize many images at once and download them as a ZIP. Free and private."
+		content="Resize many images at once and download a ZIP in your browser. Free, private, no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Batch Resize</h1>
-	<p class:hidden={files?.length}>Resize many images and download them as one ZIP.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Batch Resize Images</h1>
+	<p>Resize a whole set of images to one size and download them as a ZIP.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" multiple preview bind:files />
 
@@ -89,3 +104,5 @@
 {#if error}
 	<p class="mt-2 text-destructive">{error}</p>
 {/if}
+
+<ToolFaq items={faqItems} />

@@ -62,21 +62,36 @@
 		height = size.height;
 		out = await ImageUtils.resize(src, size.width, size.height, fmt);
 	}
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'Can I resize by percent?',
+			a: 'Yes. Switch between pixels and percent, and optionally keep the aspect ratio.'
+		},
+		{
+			q: 'Are resized images uploaded?',
+			a: 'No. Resizing runs locally in your browser.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Resize Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Resize an image by pixels or percent. Free, private, and in your browser."
+		content="Resize an image by pixels or percent in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Resize Image</h1>
-	<p class:hidden={files?.length}>Set width and height in pixels or percent.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Resize Image</h1>
+	<p>Set width and height in pixels or percent without uploading your file.</p>
+
+	<p class="mt-1 text-sm text-muted-foreground">Runs in your browser. Nothing is uploaded.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if src}
@@ -166,3 +181,5 @@
 		filename={`resize_${width}x${height}_` + files![0].name.replace(/\.[^.]+$/, '') + '.' + (fmt === 'jpeg' ? 'jpg' : fmt)}
 	/>
 {/if}
+
+<ToolFaq items={faqItems} />

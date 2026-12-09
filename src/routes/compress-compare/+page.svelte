@@ -33,23 +33,34 @@
 			canvas.remove();
 		})();
 	});
+	import ToolFaq from '$lib/components/ToolFaq.svelte';
+
+	const faqItems = [
+		{
+			q: 'What qualities are compared?',
+			a: 'The same image is encoded as JPEG at several quality levels so you can compare size and look.'
+		},
+		{
+			q: 'Is comparison private?',
+			a: 'Yes. Encoding runs in your browser. Nothing is uploaded.'
+		},
+	];
 </script>
 
 <svelte:head>
-	<title>Compression Comparison - iHATEWebP</title>
+	<title>Compare Image Compression - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Compare one image at several JPEG quality levels side by side, with file sizes."
+		content="Compare JPEG qualities and file sizes side by side in your browser. Free and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Compression Comparison</h1>
-	<p class:hidden={files?.length}>
-		See the same image at several JPEG qualities, with approximate file sizes.
-	</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Compare Image Compression</h1>
+	<p>See one image at several JPEG quality levels with file sizes next to each other.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files />
 
@@ -73,3 +84,5 @@
 		{/each}
 	</div>
 {/if}
+
+<ToolFaq items={faqItems} />
