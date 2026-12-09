@@ -82,25 +82,34 @@
 			onclick: () => (newFmt = fmt)
 		};
 	}
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'Will compressing shrink quality?',
+			a: 'You choose format and resolution (or a platform size preset). Fitting under a limit may reduce dimensions or JPEG/WebP quality.'
+		},
+		{
+			q: 'Do you upload images to compress them?',
+			a: 'No. Compression runs in your browser. Files never leave your device.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Compress Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="A quick and simple image compressor. Compress images quickly for free."
-	/>
-	<meta
-		name="keywords"
-		content="image compress,image,photo,picture,compressor,compression,simple"
+		content="Compress images in your browser for free. Shrink file size with live readout — no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Simple Image Compress</h1>
-</hgroup>
-<p class:hidden={files?.length}>Is your picture too large to send? Compress it quickly!</p>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Compress Image</h1>
+	<p>Is your picture too large to send? Compress it quickly without uploading.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if files?.length}
@@ -182,3 +191,5 @@
 		thing={newFmt}
 	/>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/compress/" {faqs} />

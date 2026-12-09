@@ -42,18 +42,34 @@
 		copied = true;
 		setTimeout(() => (copied = false), 1500);
 	}
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'Can I change detail?',
+			a: 'Yes. Adjust the column count to make denser or coarser ASCII art.'
+		},
+		{
+			q: 'Does ASCII conversion upload my image?',
+			a: 'No. Conversion runs entirely in your browser.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>ASCII Art from Image - iHATEWebP</title>
-	<meta name="description" content="Turn an image into ASCII art in your browser." />
+	<meta
+		name="description"
+		content="Turn an image into ASCII art in your browser. Free, private, and no uploads."
+	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">ASCII Art</h1>
-	<p class:hidden={files?.length}>Convert an image into monospace ASCII art.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">ASCII Art from Image</h1>
+	<p>Convert a photo into text art you can copy — processed only on your device.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if src}
@@ -78,3 +94,5 @@
 	<br />
 	<Button onclick={copy}>{copied ? 'Copied' : 'Copy ASCII'}</Button>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/ascii/" {faqs} />

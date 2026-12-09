@@ -4,7 +4,19 @@
 	import FileSelector from '$lib/components/FileSelector.svelte';
 	import { Button } from '$lib/components/ui/button';
 	import { ImageUtils } from '$lib/imageUtils';
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
 	import { buildIco, buildManifest, dataURLToBytes } from './pack';
+
+	const faqs = [
+		{
+			q: 'What is in the favicon pack?',
+			a: 'A multi-size favicon.ico, PNG icons for browsers, Apple, and Android, plus a site.webmanifest — downloaded as a ZIP.'
+		},
+		{
+			q: 'Does icon generation upload my image?',
+			a: 'No. Resizing and packing run entirely in your browser.'
+		}
+	];
 
 	// The PNG icons in the pack. The file names match the ones in static/.
 	const PNG_ICONS = [
@@ -58,22 +70,17 @@
 </script>
 
 <svelte:head>
-	<title>Website Icon Maker - iHATEWebP</title>
+	<title>Favicon Maker - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Make a favicon pack from one image: favicon.ico, PNG icons for browsers, Apple and Android, and a web manifest. Free and private."
-	/>
-	<meta
-		name="keywords"
-		content="favicon,favicon maker,icon generator,apple touch icon,web manifest"
+		content="Build a favicon pack from one image in your browser: ICO, PNG icons, and a web manifest. No uploads."
 	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Website Icon Maker</h1>
+	<h1 class="text-3xl font-bold">Favicon Maker</h1>
 	<p class:hidden={files?.length}>
-		Turn one image into a favicon pack for your website. Any image works. It is cropped to a square
-		from the center.
+		Turn one image into a website icon pack. It is cropped to a square from the center.
 	</p>
 </hgroup>
 
@@ -99,3 +106,5 @@
 	<br />
 	<SaveButton label="Save Icon Pack" busy={working} busyLabel="Creating..." onsave={savePack} />
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/favicon/" {faqs} />

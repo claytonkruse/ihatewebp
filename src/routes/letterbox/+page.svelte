@@ -54,18 +54,30 @@
 		if (!files) return;
 		originalSrc = await ImageUtils.readDataURL(files[0]);
 	}
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'What is letterboxing?',
+			a: 'Adding bars so an image fits a target aspect ratio without cropping the content.'
+		},
+		{
+			q: 'Is letterboxing private?',
+			a: 'Yes. Padding is done in your browser. Nothing is uploaded.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Letterbox Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Pad an image to any aspect ratio with letterbox or pillarbox bars. Free, private, and no uploads."
+		content="Pad an image to any aspect ratio with letterbox bars in your browser. Free and no uploads."
 	/>
 </svelte:head>
 
 <hgroup>
-	<h1 class="text-3xl font-bold">Letterbox</h1>
+	<h1 class="text-3xl font-bold">Letterbox Image</h1>
 	<p>
 		Change the aspect ratio of an image by <a
 			href="https://en.wikipedia.org/wiki/Letterboxing_(filming)">letterboxing</a
@@ -147,3 +159,5 @@
 	<br />
 	<SaveButton dataURL={src} filename={'letterbox_' + files![0].name.split('.')[0] + '.png'} />
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/letterbox/" {faqs} />

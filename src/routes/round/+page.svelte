@@ -30,25 +30,34 @@
 			onclick: () => (shape = s)
 		};
 	}
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'What shapes can I make?',
+			a: 'Rounded corners with a radius slider, or a hard squircle or circle crop. Output is PNG with transparency.'
+		},
+		{
+			q: 'Do you upload my image?',
+			a: 'No. Rounding runs in your browser.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Round Image Corners - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Round the corners of an image, or crop it into a squircle or circle. Free, and everything runs in your browser."
+		content="Round image corners or crop to a squircle or circle in your browser. Free, private, no uploads."
 	/>
-	<meta name="keywords" content="round image,rounded corners,circle crop,squircle,image rounder" />
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Image Rounder</h1>
-	<p class:hidden={files?.length}>
-		Round the corners of an image, or crop it to a squircle or circle. The result is a PNG with
-		transparent corners.
-	</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Round Image Corners</h1>
+	<p>Round corners or crop to a squircle or circle. The result is a PNG with transparent corners.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files {onchange}>
 	{#if files?.length}
@@ -84,3 +93,5 @@
 		thing="PNG"
 	/>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/round/" {faqs} />

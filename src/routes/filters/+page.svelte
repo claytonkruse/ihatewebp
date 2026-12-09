@@ -59,21 +59,34 @@
 			canvas.remove();
 		})();
 	});
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'Which filters are included?',
+			a: 'Grayscale, sepia, blur, and sharpen, plus the original for comparison.'
+		},
+		{
+			q: 'Are filtered images uploaded?',
+			a: 'No. Filters apply locally in your browser.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Image Filters - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Apply grayscale, sepia, blur, or sharpen filters to an image in your browser."
+		content="Apply grayscale, sepia, blur, or sharpen in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Image Filters</h1>
-	<p class:hidden={files?.length}>Grayscale, sepia, blur, and sharpen.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Image Filters</h1>
+	<p>Try grayscale, sepia, blur, or sharpen without uploading your image.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if out}
@@ -107,3 +120,5 @@
 		filename={'filter_' + filter + '_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'}
 	/>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/filters/" {faqs} />

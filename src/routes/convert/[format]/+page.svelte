@@ -7,10 +7,22 @@
 	import { Progress } from '$lib/components/ui/progress';
 	import { onMount } from 'svelte';
 	import FileSelector from '$lib/components/FileSelector.svelte';
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
 	import { ImageUtils } from '$lib/imageUtils';
 
 	let { data }: { data: PageData } = $props();
 	let { name: format, aliases = [], ext = format.toLowerCase() } = data.format;
+	const formatPath = $derived(`/convert/${format.toLowerCase()}/`);
+	const faqs = $derived([
+		{
+			q: `Is converting to ${format} private?`,
+			a: 'Yes. Images are converted in your browser and are never uploaded.'
+		},
+		{
+			q: 'Can I convert many files at once?',
+			a: 'Yes. Select multiple images and optionally download them as a ZIP archive.'
+		}
+	]);
 
 	let error: string = $state('');
 	let prefersArchive = $state(false);
@@ -107,16 +119,18 @@
 	<title>Convert to {format} - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Convert images to {format} in your browser. Bulk convert, free, private, and no uploads."
+		content="Convert images to {format} in your browser. Bulk convert for free with no uploads or accounts."
 	/>
 </svelte:head>
 
 {#if !submitted}
-	<h1 class="text-xl font-bold">Convert Images to {format}</h1>
-	<p>
-		Convert images of any common format into the {format}{#each aliases as alias}/{alias}{/each}
-		format.
-	</p>
+	<hgroup class="mb-2">
+		<h1 class="text-3xl font-bold">Convert to {format}</h1>
+		<p>
+			Turn common image formats into {format}{#each aliases as alias}/{alias}{/each} without
+			uploading a file.
+		</p>
+	</hgroup>
 	<br />
 	<form method="GET" action="/no-js/" onsubmit={handleSubmit}>
 		<input type="hidden" name="from" value={page.url.href} />
@@ -162,4 +176,8 @@
 {:else}
 	<p class="mb-3 text-3xl font-bold">Thank you for using my image converter!</p>
 	<Button onclick={reset}>Convert More</Button>
+{/if}
+
+{#if !submitted}
+	<ToolSeoExtras category="convert" currentHref={formatPath} {faqs} />
 {/if}

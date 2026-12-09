@@ -4,6 +4,19 @@
 	import SaveButton from '$lib/components/SaveButton.svelte';
 	import CopyButton from '$lib/components/CopyButton.svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'Why export JPEG after flattening?',
+			a: 'JPEG has no alpha channel, so transparency must be replaced with a solid color first.'
+		},
+		{
+			q: 'Is flattening private?',
+			a: 'Yes. The fill runs in your browser. Nothing is uploaded.'
+		}
+	];
+
 
 	let files: FileList | undefined = $state();
 	let src = $state('');
@@ -23,13 +36,13 @@
 	<title>Replace Image Transparency - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Flatten transparent pixels onto a solid background color and export as JPEG. Free and private."
+		content="Flatten transparent pixels onto a solid color and export JPEG in your browser. No uploads."
 	/>
 </svelte:head>
 
-<hgroup>
+<hgroup class="mb-2">
 	<h1 class="text-3xl font-bold">Replace Image Transparency</h1>
-	<p>Replace the transparency of an image with the color of your choice.</p>
+	<p>Replace transparent pixels with a solid background color — all on your device.</p>
 </hgroup>
 
 <br />
@@ -61,3 +74,5 @@
 		thing="JPEG"
 	/>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/replace-transparency/" {faqs} />

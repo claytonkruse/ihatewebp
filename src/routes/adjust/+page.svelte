@@ -42,21 +42,34 @@
 			canvas.remove();
 		})();
 	});
+	import ToolSeoExtras from '$lib/components/ToolSeoExtras.svelte';
+
+	const faqs = [
+		{
+			q: 'What can I adjust?',
+			a: 'Brightness, contrast, and saturation with live preview.'
+		},
+		{
+			q: 'Do adjustments upload my photo?',
+			a: 'No. Filters run on a canvas in your browser.'
+		},
+	];
 </script>
 
 <svelte:head>
 	<title>Adjust Image - iHATEWebP</title>
 	<meta
 		name="description"
-		content="Change brightness, contrast, and saturation of an image in your browser."
+		content="Change brightness, contrast, and saturation in your browser. Free, private, and no uploads."
 	/>
 </svelte:head>
 
-<hgroup>
-	<h1 class="text-3xl font-bold">Adjustments</h1>
-	<p class:hidden={files?.length}>Brightness, contrast, and saturation.</p>
-</hgroup>
 
+
+<hgroup class="mb-2">
+	<h1 class="text-3xl font-bold">Adjust Image</h1>
+	<p>Tune brightness, contrast, and saturation without uploading your photo.</p>
+</hgroup>
 <br />
 <FileSelector accept="image/*" preview bind:files>
 	{#if out}
@@ -90,3 +103,5 @@
 		filename={'adjust_' + files![0].name.replace(/\.[^.]+$/, '') + '.png'}
 	/>
 {/if}
+
+<ToolSeoExtras category="edit" currentHref="/adjust/" {faqs} />
