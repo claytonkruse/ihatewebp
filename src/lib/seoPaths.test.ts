@@ -17,6 +17,7 @@ describe('seo path helpers', () => {
 		]);
 		expect(paths[0]).toBe('/');
 		expect(paths).toContain('/about/');
+		expect(paths).toContain('/analytics/');
 		expect(paths).toContain('/privacy/');
 		expect(paths).toContain('/compress/');
 		expect(paths).toContain('/convert/png/');
