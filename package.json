@@ -34,7 +34,6 @@
 		"@types/js-yaml": "^4.0.9",
 		"@types/node": "^25.9.3",
 		"@types/qrcode": "^1.5.6",
-		"@vercel/node": "^37.0.0",
 		"autoprefixer": "^10.5.0",
 		"bits-ui": "^2.18.1",
 		"clsx": "^2.1.1",

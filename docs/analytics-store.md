@@ -59,4 +59,5 @@ Without a durable backend, counters use in-process memory (local `vite dev` / si
 ## Vercel project settings
 
 - Output Directory: `build` (from `adapter-static`)
-- Serverless functions from the repo-root `api/` folder are picked up automatically beside the static export
+- Serverless functions from the repo-root `api/analytics/*.js` (CommonJS) are picked up beside the static export
+- `vercel.json` sets `outputDirectory: "build"` and `framework: null` so the project stays on the static Output Directory used by master (avoids Build Output API / SvelteKit `/api` conflicts)
