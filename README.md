@@ -51,49 +51,59 @@ Ever downloaded an image only to find it's a `.webp` that your software refuses 
 
 ### Convert Images
 
-| Route                                     | Description                                                                                                                               |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| [`/convert/png/`](https://ihatewebp.com/convert/png/)   | Convert any browser-readable image to PNG                                                                                     |
-| [`/convert/jpeg/`](https://ihatewebp.com/convert/jpeg/) | Convert to JPEG (`/convert/jpg/` and `/convert/jpe/` redirect here)                                                           |
-| [`/convert/webp/`](https://ihatewebp.com/convert/webp/) | Convert to WebP 😭                                                                                                            |
-| [`/convert/avif/`](https://ihatewebp.com/convert/avif/) | Convert to AVIF (depends on the browser's encoder support)                                                                   |
+| Route                                                   | Description                                                         |
+| ------------------------------------------------------- | ------------------------------------------------------------------- |
+| [`/convert/png/`](https://ihatewebp.com/convert/png/)   | Convert any browser-readable image to PNG                           |
+| [`/convert/jpeg/`](https://ihatewebp.com/convert/jpeg/) | Convert to JPEG (`/convert/jpg/` and `/convert/jpe/` redirect here) |
+| [`/convert/webp/`](https://ihatewebp.com/convert/webp/) | Convert to WebP 😭                                                  |
+| [`/convert/avif/`](https://ihatewebp.com/convert/avif/) | Convert to AVIF (depends on the browser's encoder support)          |
 
 All converters support **bulk conversion**: select many files at once and get a progress bar while they convert. You can download each file on its own or as a single **ZIP archive** (built with [`@zip.js/zip.js`](https://gildas-lormeau.github.io/zip.js/)). The app remembers which download mode you prefer.
 
 ### Edit Images
 
-| Tool                     | Route                    | What it does                                                                                               |
-| ------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| **Flip**                 | `/flip/`                 | Mirror an image horizontally or vertically                                                                 |
-| **Rotate**               | `/rotate/`               | Rotate in 90° steps                                                                                        |
+| Tool                     | Route                    | What it does                                                                                                                 |
+| ------------------------ | ------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| **Flip**                 | `/flip/`                 | Mirror an image horizontally or vertically                                                                                   |
+| **Rotate**               | `/rotate/`               | Rotate in 90° steps                                                                                                          |
 | **Letterbox**            | `/letterbox/`            | Pad an image to any aspect ratio with a background color. Accepts `?w=` and `?h=` query params (e.g. `/letterbox/?w=16&h=9`) |
-| **Square Image Gen**     | `/letterbox/?w=1&h=1`    | The letterbox tool preset to 1:1                                                                           |
-| **Replace Transparency** | `/replace-transparency/` | Flatten transparent areas onto a solid background color and export as JPEG                                |
-| **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                     |
-| **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                         |
-| **Add Caption**          | `/caption/`            | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                  |
-| **Video Compressor**     | `/video-compress/`     | Lower a video's resolution and bitrate. Runs in real time in the browser, so keep the tab visible while it works      |
-| **Image Rounder**        | `/round/`              | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                  |
+| **Square Image Gen**     | `/letterbox/?w=1&h=1`    | The letterbox tool preset to 1:1                                                                                             |
+| **Replace Transparency** | `/replace-transparency/` | Flatten transparent areas onto a solid background color and export as JPEG                                                   |
+| **Rasterize SVG**        | `/rasterize/`            | Render an `.svg` to a PNG at the resolution you choose                                                                       |
+| **Compress**             | `/compress/`             | Downscale and re-encode an image (PNG / JPEG / WebP) with a live file-size readout                                           |
+| **Add Caption**          | `/caption/`              | Add a caption under the photo in a Polaroid-style frame, or as a bar over its bottom edge                                    |
+| **Video Compressor**     | `/video-compress/`       | Lower a video's resolution and bitrate. Runs in real time in the browser, so keep the tab visible while it works             |
+| **Image Rounder**        | `/round/`                | Round the corners, or crop to a squircle or circle. Outputs a PNG with transparent corners                                   |
 
 ### Misc.
 
-| Tool                   | Route                  | What it does                                                                                                                                                                                         |
-| ---------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Password Generator** | `/password-generators/` | Three modes: **Passphrase** (random words from a curated list, where an entry such as `ab initio` counts as two words, and **Lock Words** keeps chosen words when you regenerate; with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
-| **Dice Roller**        | `/dice/`               | Roll up to 20 dice with d4, d6, d8, d10, d12, d20 or d100, with a total. Uses `crypto.getRandomValues`.                                                                                             |
-| **Website Icon Maker**  | `/favicon/`            | Turn one image into a favicon pack: `favicon.ico`, PNG icons for browsers, Apple and Android, and a web manifest |
-| **Metadata Viewer**     | `/metadata/`          | Show the camera, dates, software and any GPS location stored in a JPEG or PNG, read straight from the file bytes |
-| **Remove Metadata**     | `/strip-metadata/`    | Remove EXIF, GPS, dates and text from a JPEG or PNG. The pixels are copied unchanged, with no re-encoding          |
+| Tool                     | Route                    | What it does                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------------------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Password Generator**   | `/password-generators/`  | Three modes: **Passphrase** (random words from a curated list, where an entry such as `ab initio` counts as two words, and **Lock Words** keeps chosen words when you regenerate; with capitalization, separator and punctuation options and an entropy estimate), **Passcode** (random characters from configurable sets, with rejection sampling to avoid modulo bias) and **PIN** (4–10 digits). All randomness comes from `crypto.getRandomValues`. |
+| **Dice Roller**          | `/dice/`                 | Roll up to 20 dice with d4, d6, d8, d10, d12, d20 or d100, with a total. Uses `crypto.getRandomValues`.                                                                                                                                                                                                                                                                                                                                                 |
+| **Website Icon Maker**   | `/favicon/`              | Turn one image into a favicon pack: `favicon.ico`, PNG icons for browsers, Apple and Android, and a web manifest                                                                                                                                                                                                                                                                                                                                        |
+| **Metadata Viewer**      | `/metadata/`             | Show the camera, dates, software and any GPS location stored in a JPEG or PNG, read straight from the file bytes                                                                                                                                                                                                                                                                                                                                        |
+| **Remove Metadata**      | `/strip-metadata/`       | Remove EXIF, GPS, dates and text from a JPEG or PNG. The pixels are copied unchanged, with no re-encoding                                                                                                                                                                                                                                                                                                                                               |
+| **Reverse Image Search** | `/reverse-image-search/` | Paste a public image URL and open Google, Bing, Yandex, TinEye, Baidu, KarmaDecay, RepostSleuth, iqdb, SauceNAO, ascii2d, trace.moe, PicTriev, and Alamy                                                                                                                                                                                                                                                                                                |
+| **File Type Detector**   | `/file-type/`            | Name a file's real type from its first bytes (magic numbers), not its extension                                                                                                                                                                                                                                                                                                                                                                         |
+
+### Audio
+
+| Tool              | Route             | What it does                                                                                   |
+| ----------------- | ----------------- | ---------------------------------------------------------------------------------------------- |
+| **Audio Editor**  | `/audio/`         | Waveform viewer with trim, volume, and fade in / fade out. Export is WAV.                      |
+| **Extract Audio** | `/audio-extract/` | Pull the audio track out of a video (or audio file the browser can decode) and save it as WAV. |
 
 ### General Utilities
 
-| Tool               | Route      | What it does                                                                                              |
-| ------------------ | ---------- | --------------------------------------------------------------------------------------------------------- |
-| **File Zipper**    | `/zip/`    | Bundle any files into one ZIP archive. Files stay in your browser.                                       |
-| **File Unzipper**  | `/unzip/`  | Open a ZIP archive, then save any file inside it or all of them.                                         |
+| Tool              | Route     | What it does                                                       |
+| ----------------- | --------- | ------------------------------------------------------------------ |
+| **File Zipper**   | `/zip/`   | Bundle any files into one ZIP archive. Files stay in your browser. |
+| **File Unzipper** | `/unzip/` | Open a ZIP archive, then save any file inside it or all of them.   |
 
 ### Quality-of-Life
 
+- **Drop anything** on the home page: detect the file type and open the matching tool, or ask which tool when several fit
 - **Drag & drop** or **paste from clipboard** (Ctrl/Cmd+V) into any file selector
 - Image previews in the file selector
 - Light/dark mode via [`mode-watcher`](https://github.com/svecosystem/mode-watcher)
@@ -146,17 +156,18 @@ The dev server starts at <http://localhost:5173>. Add `-- --open` to open it in 
 
 ## Scripts
 
-| Command            | Description                                              |
-| ------------------ | -------------------------------------------------------- |
-| `pnpm dev`         | Start the Vite dev server with HMR                       |
-| `pnpm build`       | Prerender the whole site to static files in `build/`     |
-| `pnpm preview`     | Serve the production build locally                       |
-| `pnpm check`       | Type-check the project with `svelte-check`               |
-| `pnpm check:watch` | Type-check in watch mode                                 |
-| `pnpm format`      | Format everything with Prettier                          |
-| `pnpm lint`        | Check formatting with Prettier and lint with ESLint      |
+| Command            | Description                                          |
+| ------------------ | ---------------------------------------------------- |
+| `pnpm dev`         | Start the Vite dev server with HMR                   |
+| `pnpm build`       | Prerender the whole site to static files in `build/` |
+| `pnpm preview`     | Serve the production build locally                   |
+| `pnpm check`       | Type-check the project with `svelte-check`           |
+| `pnpm check:watch` | Type-check in watch mode                             |
+| `pnpm format`      | Format everything with Prettier                      |
+| `pnpm lint`        | Check formatting with Prettier and lint with ESLint  |
+| `pnpm test`        | Run Vitest unit tests for pure helpers               |
 
-The project has no automated test suite yet. Use `pnpm check` and `pnpm lint` before committing.
+Use `pnpm check`, `pnpm lint`, and `pnpm test` before committing.
 
 ---
 
@@ -294,7 +305,7 @@ Each unchecked line is one tool or one change. Everything runs in the browser, b
 
 ### Reverse image search
 
-- [ ] Reverse image search page: paste an image URL and get one link per engine: Google, Bing, Yandex, TinEye, Baidu, KarmaDecay (Reddit), RepostSleuth (Reddit), iqdb, SauceNAO, ascii2d, trace.moe (anime), PicTriev (faces), and Alamy (stock). TinEye and Google also list larger copies of the same image. A local file cannot be passed to an engine by link, so the page should tell the member to upload it on the engine's own site.
+- [x] Reverse image search page: paste an image URL and get one link per engine: Google, Bing, Yandex, TinEye, Baidu, KarmaDecay (Reddit), RepostSleuth (Reddit), iqdb, SauceNAO, ascii2d, trace.moe (anime), PicTriev (faces), and Alamy (stock). TinEye and Google also list larger copies of the same image. A local file cannot be passed to an engine by link, so the page should tell the member to upload it on the engine's own site.
 
 ### GIFs
 
@@ -315,16 +326,16 @@ Each unchecked line is one tool or one change. Everything runs in the browser, b
 
 ### Audio
 
-- [ ] Trimmer
-- [ ] Volume changer
-- [ ] Fade in and fade out
-- [ ] Waveform viewer
-- [ ] Extract the audio track from a video
+- [x] Trimmer
+- [x] Volume changer
+- [x] Fade in and fade out
+- [x] Waveform viewer
+- [x] Extract the audio track from a video
 
 ### Files
 
-- [ ] "Drop anything" box on the home page: detect the dropped file's type and open the matching tool, or ask which tool when several fit
-- [ ] File type detector: name a file's real type from its first bytes, not its extension
+- [x] "Drop anything" box on the home page: detect the dropped file's type and open the matching tool, or ask which tool when several fit
+- [x] File type detector: name a file's real type from its first bytes, not its extension
 
 ### PDF
 

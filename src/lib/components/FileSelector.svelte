@@ -4,6 +4,7 @@
 	import { Label } from './ui/label';
 
 	import { ImageUtils } from '$lib/imageUtils';
+	import { consumeStashedFile, fileListFromFile } from '$lib/pendingFile';
 
 	let inputMessage = $state('Loading...');
 	let fileInput: HTMLInputElement | undefined = $state();
@@ -23,6 +24,19 @@
 		children?: any;
 		accept?: string;
 	} = $props();
+
+	function acceptMatches(file: File, acceptAttr: string | undefined): boolean {
+		if (!acceptAttr) return true;
+		const tokens = acceptAttr.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean);
+		if (!tokens.length) return true;
+		const name = file.name.toLowerCase();
+		const type = (file.type || '').toLowerCase();
+		return tokens.some((token) => {
+			if (token.startsWith('.')) return name.endsWith(token);
+			if (token.endsWith('/*')) return type.startsWith(token.slice(0, -1));
+			return type === token;
+		});
+	}
 
 	let canvas: HTMLCanvasElement | undefined = $state();
 
@@ -141,6 +155,10 @@
 	}
 
 	onMount(() => {
+		const stashed = consumeStashedFile();
+		if (stashed && acceptMatches(stashed, accept)) {
+			files = fileListFromFile(stashed);
+		}
 		handleChange();
 	});
 </script>
