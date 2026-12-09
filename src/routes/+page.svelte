@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { tick } from 'svelte';
 	import Button from '$lib/components/ui/button/button.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
 	import ToolCard from '$lib/components/ToolCard.svelte';
@@ -32,7 +33,28 @@
 	const resultCount = $derived(sections.reduce((n, s) => n + s.tools.length, 0));
 	let dropError = $state('');
 	let chooser: { file: File; label: string; tools: ToolOption[] } | undefined = $state();
+	let chooserQuery = $state('');
+	let chooserFilterInput: HTMLInputElement | undefined = $state();
 	let dropInput: HTMLInputElement | undefined = $state();
+
+	const filteredChooserTools = $derived.by(() => {
+		if (!chooser) return [];
+		const q = chooserQuery.trim().toLowerCase();
+		if (!q) return chooser.tools;
+		return chooser.tools.filter((tool) => {
+			const haystack = `${tool.label} ${tool.description}`.toLowerCase();
+			return haystack.includes(q);
+		});
+	});
+
+	$effect(() => {
+		if (!chooser) {
+			chooserQuery = '';
+			return;
+		}
+		chooserQuery = '';
+		tick().then(() => chooserFilterInput?.focus());
+	});
 
 	async function routeDroppedFile(file: File) {
 		dropError = '';
@@ -189,8 +211,28 @@
 				>
 			</div>
 			<h2 class="mt-4 mb-2 text-sm font-bold text-muted-foreground">Open with…</h2>
+			<label class="relative mb-2 block">
+				<span class="sr-only">Filter tool options</span>
+				<SearchIcon
+					class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
+				/>
+				<input
+					bind:this={chooserFilterInput}
+					bind:value={chooserQuery}
+					type="search"
+					placeholder="Filter {chooser.tools.length} options…"
+					class="h-9 w-full rounded-lg border bg-card/60 pr-3 pl-9 text-sm outline-none focus-visible:border-primary"
+					onkeydown={(e) => {
+						if (e.key === 'Escape') chooserQuery = '';
+						if (e.key === 'Enter' && filteredChooserTools[0]) {
+							e.preventDefault();
+							openTool(filteredChooserTools[0]);
+						}
+					}}
+				/>
+			</label>
 			<ul class="grid gap-1.5 sm:grid-cols-2">
-				{#each chooser.tools as option (option.href + option.label)}
+				{#each filteredChooserTools as option (option.href + option.label)}
 					{@const Icon = toolForPath(option.href.split('?')[0])?.icon ?? FileIcon}
 					<li>
 						<button
@@ -208,6 +250,11 @@
 					</li>
 				{/each}
 			</ul>
+			{#if filteredChooserTools.length === 0}
+				<p class="py-4 text-center text-sm text-muted-foreground">
+					No option matches “{chooserQuery}”.
+				</p>
+			{/if}
 		</div>
 	{/if}
 
