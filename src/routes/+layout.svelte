@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import { onNavigate } from '$app/navigation';
 	import Button from '$lib/components/ui/button/button.svelte';
+	import * as Tooltip from '$lib/components/ui/tooltip/index.js';
 	import { Provider as TooltipProvider } from '$lib/components/ui/tooltip/index.js';
 	import Footer from '$lib/components/Footer.svelte';
 	import Wordmark from '$lib/components/Wordmark.svelte';
@@ -11,7 +12,23 @@
 	import SearchIcon from '@lucide/svelte/icons/search';
 	let { children } = $props();
 
-	import { ModeWatcher, toggleMode, mode } from 'mode-watcher';
+	import { ModeWatcher, setMode, resetMode, systemPrefersMode, mode } from 'mode-watcher';
+
+	// Switches between the system setting and its opposite, so one more click always goes back to the system.
+	function toggleMode() {
+		if (mode.current === systemPrefersMode.current) {
+			setMode(systemPrefersMode.current === 'dark' ? 'light' : 'dark');
+		} else {
+			resetMode();
+		}
+	}
+
+	// Describes the current state.
+	const modeLabel = $derived(
+		mode.current === systemPrefersMode.current
+			? `Following system (${mode.current})`
+			: `${mode.current === 'dark' ? 'Dark' : 'Light'} (overriding system)`
+	);
 
 	import Sun from '~icons/line-md/moon-alt-to-sunny-outline-loop-transition';
 	import Moon from '~icons/line-md/sunny-filled-loop-to-moon-filled-alt-loop-transition';
@@ -42,10 +59,7 @@
 
 <TooltipProvider>
 	<div class="flex min-h-svh flex-col px-5">
-		<header
-			class="relative z-40 flex h-14 items-center gap-3"
-			class:mb-4={!isHome}
-		>
+		<header class="relative z-40 flex h-14 items-center gap-3" class:mb-4={!isHome}>
 			{#if !isHome}
 				<Wordmark href="/" class="shrink-0 text-2xl" />
 				{#if tool}
@@ -80,13 +94,26 @@
 						>{isMac ? '⌘' : 'Ctrl'} K</kbd
 					>
 				</Button>
-				<Button variant="ghost" size="icon" onclick={toggleMode} aria-label="Toggle dark mode">
-					{#if mode.current === 'light'}
-						<Sun />
-					{:else}
-						<Moon />
-					{/if}
-				</Button>
+				<Tooltip.Root>
+					<Tooltip.Trigger>
+						{#snippet child({ props })}
+							<Button
+								{...props}
+								variant="ghost"
+								size="icon"
+								onclick={toggleMode}
+								aria-label={modeLabel}
+							>
+								{#if mode.current === 'light'}
+									<Sun />
+								{:else}
+									<Moon />
+								{/if}
+							</Button>
+						{/snippet}
+					</Tooltip.Trigger>
+					<Tooltip.Content side="bottom" sideOffset={6}>{modeLabel}</Tooltip.Content>
+				</Tooltip.Root>
 			</nav>
 		</header>
 
